@@ -5,6 +5,8 @@ const titles = {
   about: 'Meet Brad Hazen | Realty Pro Real Estate Broker',
   communities: 'Clark County, WA Community Guides | Brad Hazen',
   search: 'Search Clark County Homes & Property | Brad Hazen',
+  'fishing-with-brad': 'Fishing With Brad | Columbia River & Pacific Northwest Fishing',
+  'homes-with-boat-storage': 'Homes With Boat & RV Storage in Southwest Washington | Brad Hazen',
   'brads-listings': 'Brad Hazen Listings | Clark County, WA Real Estate',
   'home-valuation': 'Request a Property Assessment | Brad Hazen',
   contact: 'Contact Brad Hazen | Realty Pro, Inc.',
@@ -16,6 +18,7 @@ const titles = {
 };
 export function pageSeo(page, description) {
   const community = page.slug.startsWith('communities/');
+  const photo = page.photo || page.socialPhoto;
   return {
     title: community
       ? `${page.title}, WA Community Guide | Brad Hazen`
@@ -24,8 +27,8 @@ export function pageSeo(page, description) {
       ? `Explore ${page.title}, Washington: local places, property-search questions and official resources. Plan your next move with Brad Hazen.`
       : description,
     url: `https://bradhazen.com/${page.slug}${page.slug ? '/' : ''}`,
-    image: `https://bradhazen.com/assets/${community && page.photo ? page.photo.file : 'river-hero.webp'}`,
-    imageAlt: community && page.photo ? page.photo.caption : 'Illustrative Pacific Northwest river landscape'
+    image: `https://bradhazen.com/assets/${photo?.file || 'river-hero.webp'}`,
+    imageAlt: photo?.caption || 'Illustrative Pacific Northwest river landscape'
   };
 }
 

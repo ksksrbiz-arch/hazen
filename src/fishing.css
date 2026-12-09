@@ -1,0 +1,101 @@
+main .outdoor-hero .hero-image img {
+  object-position: center 54%;
+}
+
+main .outdoor-hero::after {
+  background: linear-gradient(90deg, #0c222cf5 0%, #102932c4 42%, #10293239 100%);
+}
+
+.outdoor-inner-hero {
+  position: relative;
+  background: linear-gradient(#102932cd, #102932a6), url('/assets/columbia-sunrise.webp') center 48% / cover;
+}
+
+.outdoor-photo-credit {
+  position: absolute;
+  right: 5%;
+  bottom: 16px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #102932;
+  color: white;
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+
+.home-outdoors {
+  background: #edf2ee;
+}
+
+.home-outdoors .journey-grid h3 {
+  margin-top: 0;
+}
+
+.fishing-content {
+  max-width: 1000px;
+  margin: 0 auto 2.5rem;
+  text-align: left;
+}
+
+.fishing-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.fishing-topics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c4d1c8;
+  border-radius: 5px;
+  background: #edf2ee;
+  text-underline-offset: 3px;
+}
+
+.fishing-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.fishing-topic-grid section,
+.fishing-property {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #dbe2dc;
+  border-radius: 8px;
+  background: #f7f6f0;
+  scroll-margin-top: 1rem;
+}
+
+.fishing-topic-grid h2,
+.fishing-property h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+}
+
+.fishing-topic-grid p {
+  margin-bottom: 0;
+}
+
+.fishing-property a {
+  margin: 0.3rem 0.6rem 0.3rem 0;
+}
+
+@media (max-width: 700px) {
+  main .outdoor-hero::after {
+    background: linear-gradient(105deg, #0c222cee, #10293288);
+  }
+
+  .fishing-topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .outdoor-inner-hero {
+    background-image: linear-gradient(#102932cd, #102932a6), url('/assets/columbia-sunrise-mobile.webp');
+  }
+}
