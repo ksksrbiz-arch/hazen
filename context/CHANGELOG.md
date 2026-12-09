@@ -326,3 +326,7 @@ Made fishing guides the lead hero action and placed photo-led guide cards direct
 ## December 9, 2026 — Expanded fishing and property guides
 
 Reworked the three fishing articles and boat-storage guide around trip planning and property tours. Added regional photos, reviewed agency sources, quick-reference graphics, jump navigation, checklists and common questions. Added Article markup, complete nested breadcrumbs, distinct descriptions and contextual guide links. The expanded guides remain in the draft preview.
+
+## December 9, 2026 — Fishing With Brad production release
+
+Merged PR #36 and verified the homepage, fishing hub and four guides on bradhazen.com, including production indexing headers and sitemap entries. Checked guide layout, photos and navigation across four viewport widths. Updated the compiled runtime check to compare the homepage before and after the isolated listing database fails, and to support the browser executable override used by the browser suite.

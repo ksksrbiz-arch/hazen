@@ -58,7 +58,7 @@ try {
   const searchHTML = await searchWidget.text();
   assert.ok(searchHTML.includes('search-filters'));
   const {chromium} = await import('@playwright/test');
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({executablePath: process.env.PW_CHROMIUM});
   try {
     const page = await browser.newPage();
     const errors = [];
@@ -237,7 +237,7 @@ try {
   const resilientHome = await mf.dispatchFetch('https://qa.example/'),
     resilientHTML = await resilientHome.text();
   assert.equal(resilientHome.status, 200);
-  assert.ok(resilientHTML.includes('Your next move deserves a clear plan.'));
+  assert.equal(resilientHTML, homepage);
   assert.ok(resilientHTML.includes('id="brad-mls-listings"'));
   assert.ok(resilientHTML.includes('/listing-widget/'));
   assert.ok(!resilientHTML.includes('QA house'));
