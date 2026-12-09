@@ -72,3 +72,11 @@ Source: hf_20261012_030147_4f524d66-aef3-4b04-994c-2da25a463fe1(1).png, supplied
 ## Columbia River sunrise photograph — December 9, 2026
 
 The outdoor homepage, fishing overview and boat storage guide use Jeff Hollett’s January 11, 2023 photograph of the Columbia River and Mount Hood from Vancouver, Washington. [Original photograph and authorship](https://commons.wikimedia.org/wiki/File:Sunrise_at_Columbia_River_in_WA_-_52621439612.jpg). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The 1700 × 1000 desktop and 760 × 850 mobile variants are cropped, resized, converted to WebP and credited in the hero. Brad’s marketing-plan illustrations were used as design references.
+
+## Fishing guide photographs — December 9, 2026
+
+The guide cards and articles use public-domain photographs resized for the site and cropped in the card display. Each article credits its photograph.
+
+- `fishing-chinook.webp` shows fall Chinook underwater. Ryan Hagerty, U.S. Fish & Wildlife Service. [Source and license](https://commons.wikimedia.org/wiki/File:Chinook_Salmon.jpg).
+- `fishing-albacore.webp` shows hooked albacore near the surface. NOAA FishWatch. [Source and license](https://commons.wikimedia.org/wiki/File:Hooked_albacore_tuna.jpg).
+- `fishing-lingcod.webp` shows a close-up of a lingcod. NOAA Fisheries. [Source and license](https://commons.wikimedia.org/wiki/File:Lingcod_closeup.jpg).

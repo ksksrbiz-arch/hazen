@@ -318,3 +318,7 @@ Added the lifestyle-led homepage, Fishing With Brad navigation and fishing overv
 ## December 9, 2026 — Fishing With Brad homepage copy
 
 Adapted Brad’s marketing plan into a first-person homepage introduction, retaining both independently confirmed experience statements and linking the outdoor focus to buyers’ property criteria.
+
+## December 9, 2026 — Fishing guides on the homepage
+
+Made fishing guides the lead hero action and placed photo-led guide cards directly below the hero. Added separate salmon, albacore, and halibut and lingcod guides with links to state agency resources. Added a banner linking to boat storage and community guides. Resized and credited public-domain fishing photographs. Prepared for draft preview review.

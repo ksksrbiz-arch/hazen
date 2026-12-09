@@ -4,8 +4,8 @@ Current implementation and last verified release facts. Historical passes belong
 
 ## Fishing With Brad review branch — December 9
 
-- First build adds the lifestyle-led homepage, Fishing With Brad in shared navigation, an overview of Brad’s fishing interests, and a buyer guide for homes with boat and RV storage. Both new pages have canonical metadata and sitemap entries. The homepage profile uses first-person copy adapted from Brad’s marketing plan. The main branch remains the production release.
-- The preview uses a credited photograph of the Columbia River and Mount Hood from Vancouver. Brad’s own boat and catch photos, dated fishing reports, and full topic articles are still needed. There is no public complimentary-trip copy. That offer requires brokerage and regulatory review under Brad’s plan.
+- The homepage leads with a fishing-guide button and an illustrated Fishing With Brad section above the broker profile. The fishing hub and homepage lead to separate guides on Columbia River salmon, Pacific albacore, and coastal halibut and lingcod. A property banner links to the boat and RV storage guide and community guides. Fishing guide routes have canonical metadata and are included in the production sitemap build. The main branch remains the production release.
+- The preview uses a credited Columbia River sunrise and public-domain USFWS and NOAA fishing photography. Brad’s own boat and catch photos and dated fishing reports are still needed. There is no public complimentary-trip copy. That offer requires brokerage and regulatory review under Brad’s plan.
 - Direct inquiry delivery remains pending an approved sending or CRM route. The existing email-draft flow stays available.
 
 ## Live release

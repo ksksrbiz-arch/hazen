@@ -1,3 +1,5 @@
+import {fishingTopics} from './fishing-topics.mjs';
+
 export const fishingPhoto = {
   file: 'columbia-sunrise.webp',
   caption: 'Sunrise over the Columbia River and Mount Hood from Vancouver, Washington',
@@ -8,23 +10,52 @@ export const fishingPhoto = {
   date: '2023-01-11'
 };
 
-const fishingTopics = [
-  [
-    'columbia-river-salmon',
-    'Columbia River Salmon Fishing',
-    'Spring and fall Chinook are part of what keeps me coming back to the Columbia. Coho and the lower river around Buoy 10 are also part of the region’s salmon fishing story.'
-  ],
-  [
-    'pacific-ocean-tuna',
-    'Pacific Ocean Tuna Fishing',
-    'When I head offshore, albacore tuna is one of the fish I go looking for in the Pacific.'
-  ],
-  [
-    'halibut-and-lingcod',
-    'Halibut & Lingcod Fishing',
-    'Fishing for Pacific halibut and lingcod takes me out to the coast. It’s a different day on the water from chasing salmon on the Columbia.'
-  ]
-];
+const fishingPath = '/fishing-with-brad/';
+const boatStoragePath = '/homes-with-boat-storage/';
+
+const guideCards = `<div class="fishing-card-grid">
+  ${fishingTopics
+    .map(
+      ({id, title, label, summary, photo}) => `<article class="fishing-card" id="${id}">
+        <a href="${fishingPath}${id}/">
+          <img src="/assets/${photo.file}" width="${photo.width}" height="${photo.height}" alt="" loading="lazy" decoding="async">
+          <div class="fishing-card-copy">
+            <p class="fishing-kicker">${label}</p>
+            <h3>${title.replaceAll('&', '&amp;')}</h3>
+            <p>${summary}</p>
+            <span class="fishing-card-action" aria-hidden="true">Read the guide <span>→</span></span>
+          </div>
+        </a>
+      </article>`
+    )
+    .join('')}
+</div>`;
+
+const propertyBanner = `<aside class="fishing-property">
+  <div>
+    <h2>Find a home with room for the boat.</h2>
+    <p>Compare shop clearance, trailer access and the drive to your favorite launch.</p>
+  </div>
+  <div class="fishing-property-links">
+    <a href="${boatStoragePath}">Boat &amp; RV Storage Guide <span aria-hidden="true">→</span></a>
+    <a href="/communities/">Explore Local Communities <span aria-hidden="true">→</span></a>
+  </div>
+</aside>`;
+
+export const fishingHomeSection = `<section class="home-outdoors" id="fishing-guides" aria-labelledby="home-outdoors-title">
+  <div class="fishing-section-wrap">
+    <div class="fishing-section-heading">
+      <div>
+        <p class="fishing-kicker">Pacific Northwest Fishing</p>
+        <h2 id="home-outdoors-title">Fishing With Brad</h2>
+        <p>From Chinook on the Columbia to albacore offshore, find out where to start and what to check before you go.</p>
+      </div>
+      <a href="${fishingPath}">Explore Fishing With Brad <span aria-hidden="true">→</span></a>
+    </div>
+    ${guideCards}
+    ${propertyBanner}
+  </div>
+</section>`;
 
 export const fishingPage = {
   slug: 'fishing-with-brad',
@@ -33,22 +64,22 @@ export const fishingPage = {
     'I’m Brad Hazen, a Southwest Washington real estate broker and Pacific Northwest fisherman. From spring Chinook on the Columbia to albacore offshore, time on the water is a big part of why I love living here.',
   socialPhoto: fishingPhoto,
   sections: [],
-  customBody: `<div class="fishing-content">
-    <nav class="fishing-topics" aria-label="Explore Fishing With Brad">
-      ${fishingTopics.map(([id, title]) => `<a href="#${id}">${title.replaceAll('&', '&amp;')}</a>`).join('')}
-      <a href="/homes-with-boat-storage/">Homes With Boat &amp; RV Storage</a>
-    </nav>
-    <div class="fishing-topic-grid">
-      ${fishingTopics
-        .map(
-          ([id, title, description]) =>
-            `<section id="${id}"><h2>${title.replaceAll('&', '&amp;')}</h2><p>${description}</p></section>`
-        )
-        .join('')}
-    </div>
-    <aside class="fishing-property"><h2>A home that fits life on the water</h2><p>Looking for a shop that fits your boat, acreage with room to turn a trailer, or a home near your favorite launch? Start with the details that matter to you.</p><a class="button" href="/homes-with-boat-storage/">Explore Boat &amp; RV Storage</a> <a href="/communities/">Explore Southwest Washington</a></aside>
-  </div>`
+  customBody: `<section class="fishing-content" aria-labelledby="fishing-guides-title">
+    <h2 id="fishing-guides-title">Start with a fishing guide</h2>
+    ${guideCards}
+    ${propertyBanner}
+  </section>`
 };
+
+export const fishingGuidePages = fishingTopics.map(({id, title, intro, photo, sections}) => ({
+  slug: `fishing-with-brad/${id}`,
+  title,
+  intro,
+  image: photo.file,
+  photo: {...photo, license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/'},
+  socialPhoto: fishingPhoto,
+  sections
+}));
 
 export const boatStoragePage = {
   slug: 'homes-with-boat-storage',
