@@ -1,0 +1,106 @@
+import {guideContent, guideReviewDate} from './guide-content.mjs';
+
+const reviewedDate = new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'}).format(
+  new Date(guideReviewDate)
+);
+
+export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
+  const guide = page.guide;
+  const {hero, sections, questions} = guide;
+  const propertyGuide = page.slug === 'homes-with-boat-storage';
+  const related = Object.entries(guideContent)
+    .map(([id, target]) => [id === 'homes-with-boat-storage' ? id : 'fishing-with-brad/' + id, target])
+    .filter(([slug]) => slug !== page.slug);
+
+  const figure = (photo, heroImage = false) => `<figure class="field-guide-photo">
+    <img src="/assets/${e(photo.file)}" alt="${e(photo.caption)}" width="${photo.width}" height="${photo.height}" ${heroImage ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+    <figcaption>${credit(photo)}</figcaption>
+  </figure>`;
+
+  const sectionLinks = links =>
+    `<ul class="field-guide-source-links">${links
+      .map(([label, url]) => `<li><a href="${e(url)}">${e(label)} <span aria-hidden="true">↗</span></a></li>`)
+      .join('')}</ul>`;
+
+  return `<article class="field-guide">
+    <section class="field-guide-hero">
+      <div class="field-guide-hero-inner">
+        <div class="field-guide-hero-copy">
+          ${breadcrumb}
+          <p class="field-guide-topic">${e(page.guideLabel)}</p>
+          <h1>${e(guide.title)}</h1>
+          <p class="field-guide-intro">${e(guide.intro)}</p>
+          <p class="field-guide-byline">Brad Hazen Real Estate <span aria-hidden="true">·</span> Updated <time datetime="${guideReviewDate}">${reviewedDate}</time></p>
+          <a class="field-guide-jump" href="#${propertyGuide ? 'measure-the-rig' : 'guide-start'}">${propertyGuide ? 'Start with the measurements' : 'Start planning your trip'} <span aria-hidden="true">↓</span></a>
+        </div>
+        ${figure(hero, true)}
+      </div>
+    </section>
+    <div class="field-guide-wrap">
+      <dl class="field-guide-facts" id="guide-start" aria-label="At a glance">
+        ${guide.facts.map(([term, value]) => `<div><dt>${e(term)}</dt><dd>${e(value)}</dd></div>`).join('')}
+      </dl>
+      <div class="field-guide-layout">
+        <nav class="field-guide-contents" aria-label="In this guide">
+          <p>In this guide</p>
+          <ul>${sections.map(section => `<li><a href="#${section.id}">${e(section.title)}</a></li>`).join('')}
+          <li><a href="#common-questions">Common questions</a></li>
+          <li><a href="#related-guides">Related guides</a></li></ul>
+        </nav>
+        <div class="field-guide-reading">
+          ${sections
+            .map(
+              ({
+                id,
+                title,
+                paragraphs,
+                graphic,
+                photo,
+                checklist,
+                links
+              }) => `<section id="${id}" class="field-guide-section">
+                <h2>${e(title)}</h2>
+                ${paragraphs?.map(paragraph => `<p>${e(paragraph)}</p>`).join('') || ''}
+                ${photo ? figure(photo) : ''}
+                ${
+                  graphic
+                    ? `<figure class="field-guide-graphic">
+                  <figcaption><strong>${e(graphic.title)}</strong>${graphic.caption ? `<span>${e(graphic.caption)}</span>` : ''}</figcaption>
+                      ${
+                        graphic.diagram === 'storage'
+                          ? `<div class="field-guide-storage-sketch" aria-hidden="true">
+                        <div class="field-guide-storage-opening"><span class="field-guide-storage-height">↕ Height</span><span class="field-guide-storage-width">↔ Width</span></div>
+                        <div class="field-guide-storage-bay"><span>↔ Length</span></div>
+                      </div>`
+                          : ''
+                      }
+                      <dl>${graphic.items.map(([term, body]) => `<div><dt>${e(term)}</dt><dd>${e(body)}</dd></div>`).join('')}</dl>
+                </figure>`
+                    : ''
+                }
+                ${checklist ? `<ul class="field-guide-checklist">${checklist.map(item => `<li>${e(item)}</li>`).join('')}</ul>` : ''}
+                ${links ? sectionLinks(links) : ''}
+              </section>`
+            )
+            .join('')}
+          <section id="common-questions" class="field-guide-questions field-guide-section">
+            <h2>Common questions</h2>
+            ${questions.map(([question, answer]) => `<div><h3>${e(question)}</h3><p>${e(answer)}</p></div>`).join('')}
+          </section>
+        </div>
+      </div>
+      <section id="related-guides" class="field-guide-related">
+        <h2>Related guides</h2>
+        <div>${related.map(([slug, target]) => `<a href="/${e(slug)}/">${e(target.title)} <span aria-hidden="true">→</span></a>`).join('')}</div>
+      </section>
+      ${
+        propertyGuide
+          ? `<aside class="fishing-property field-guide-property">
+        <div><h2>Have a property in mind?</h2><p>Share the listing and your rig’s dimensions with Brad when you’re ready to look.</p></div>
+        <div class="fishing-property-links"><a href="/contact/#inquiry">Talk With Brad <span aria-hidden="true">→</span></a><a href="/search/">Search Properties <span aria-hidden="true">→</span></a></div>
+      </aside>`
+          : ''
+      }
+    </div>
+  </article>`;
+}

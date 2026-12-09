@@ -310,3 +310,19 @@ User-confirmed profile copy now explicitly states over 22 years as a Clark Count
 ## November 1 — Listing loading and browser recovery
 
 Added parent-side timeout even if the listing frame fails, near-viewport loading status, responsive placeholder cards, retry without full-page reload, offline/reconnected messaging and explicit empty results. Loading frames no longer collapse the area to their initial tiny document height. Deduplicated/batched provider resize messages and added provider connection hints inside the isolated frame. Featured/search links now use native new-tab anchors rather than scripted popups, retaining analytics and noopener. Provider filters, fresh data and isolation remain unchanged. Validation: 139 Node checks, build/routes/format/ICM and compiled runtime; full 106-test browser pass, then targeted gallery/search/analytics checks after native-link changes. Mobile loading/recovery screenshots reviewed. No guaranteed upstream speed improvement is claimed.
+
+## December 9, 2026 — Fishing With Brad first build
+
+Added the lifestyle-led homepage, Fishing With Brad navigation and fishing overview, and a practical Southwest Washington boat and RV storage guide. Added metadata and sitemap coverage. Replaced the homepage hero illustration with a credited Columbia River sunrise photograph. Prepared on a review branch while Brad’s original fishing photos, reports and promotional approvals are pending.
+
+## December 9, 2026 — Fishing With Brad homepage copy
+
+Adapted Brad’s marketing plan into a first-person homepage introduction, retaining both independently confirmed experience statements and linking the outdoor focus to buyers’ property criteria.
+
+## December 9, 2026 — Fishing guides on the homepage
+
+Made fishing guides the lead hero action and placed photo-led guide cards directly below the hero. Added separate salmon, albacore, and halibut and lingcod guides with links to state agency resources. Added a banner linking to boat storage and community guides. Resized and credited public-domain fishing photographs. Prepared for draft preview review.
+
+## December 9, 2026 — Expanded fishing and property guides
+
+Reworked the three fishing articles and boat-storage guide around trip planning and property tours. Added regional photos, reviewed agency sources, quick-reference graphics, jump navigation, checklists and common questions. Added Article markup, complete nested breadcrumbs, distinct descriptions and contextual guide links. The expanded guides remain in the draft preview.

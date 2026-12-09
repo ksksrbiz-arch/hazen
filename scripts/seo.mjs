@@ -1,3 +1,5 @@
+import {guideReviewDate} from './guide-content.mjs';
+
 const titles = {
   '': 'Brad Hazen | Clark County, WA Real Estate',
   buy: 'Buying a Home in Clark County, WA | Brad Hazen',
@@ -5,6 +7,8 @@ const titles = {
   about: 'Meet Brad Hazen | Realty Pro Real Estate Broker',
   communities: 'Clark County, WA Community Guides | Brad Hazen',
   search: 'Search Clark County Homes & Property | Brad Hazen',
+  'fishing-with-brad': 'Fishing With Brad | Columbia River & Pacific Northwest Fishing',
+  'homes-with-boat-storage': 'Homes With Boat & RV Storage in Southwest Washington | Brad Hazen',
   'brads-listings': 'Brad Hazen Listings | Clark County, WA Real Estate',
   'home-valuation': 'Request a Property Assessment | Brad Hazen',
   contact: 'Contact Brad Hazen | Realty Pro, Inc.',
@@ -16,16 +20,17 @@ const titles = {
 };
 export function pageSeo(page, description) {
   const community = page.slug.startsWith('communities/');
+  const photo = page.photo || page.socialPhoto;
   return {
     title: community
       ? `${page.title}, WA Community Guide | Brad Hazen`
       : titles[page.slug] || `${page.title} | Brad Hazen`,
     description: community
       ? `Explore ${page.title}, Washington: local places, property-search questions and official resources. Plan your next move with Brad Hazen.`
-      : description,
+      : page.guide?.description || description,
     url: `https://bradhazen.com/${page.slug}${page.slug ? '/' : ''}`,
-    image: `https://bradhazen.com/assets/${community && page.photo ? page.photo.file : 'river-hero.webp'}`,
-    imageAlt: community && page.photo ? page.photo.caption : 'Illustrative Pacific Northwest river landscape'
+    image: `https://bradhazen.com/assets/${photo?.file || 'river-hero.webp'}`,
+    imageAlt: photo?.caption || 'Illustrative Pacific Northwest river landscape'
   };
 }
 
@@ -61,6 +66,30 @@ export function structuredData(page, seo) {
     inLanguage: 'en-US'
   };
   const graph = [person, website, webpage];
+  if (page.guide) {
+    const publisher = {
+      '@type': 'Organization',
+      '@id': origin + '/#editorial',
+      name: 'Brad Hazen Real Estate',
+      url: origin + '/'
+    };
+    const article = {
+      '@type': 'Article',
+      '@id': seo.url + '#article',
+      mainEntityOfPage: {'@id': webpage['@id']},
+      headline: page.title,
+      description: seo.description,
+      image: seo.image,
+      dateModified: guideReviewDate,
+      author: {'@id': publisher['@id']},
+      publisher: {'@id': publisher['@id']},
+      inLanguage: 'en-US',
+      citation: [...new Set(page.guide.sections.flatMap(section => (section.links || []).map(([, url]) => url)))]
+    };
+    graph.push(publisher, article);
+    delete webpage.about;
+    webpage.mainEntity = {'@id': article['@id']};
+  }
   if (page.slug.startsWith('communities/')) {
     const place = {
       '@type': 'Place',
@@ -89,6 +118,8 @@ export function structuredData(page, seo) {
     const items = [{'@type': 'ListItem', position: 1, name: 'Home', item: origin + '/'}];
     if (page.slug.startsWith('communities/'))
       items.push({'@type': 'ListItem', position: 2, name: 'Communities', item: origin + '/communities/'});
+    if (page.slug.startsWith('fishing-with-brad/'))
+      items.push({'@type': 'ListItem', position: 2, name: 'Fishing With Brad', item: origin + '/fishing-with-brad/'});
     items.push({'@type': 'ListItem', position: items.length + 1, name: page.title, item: seo.url});
     graph.push({'@type': 'BreadcrumbList', '@id': seo.url + '#breadcrumb', itemListElement: items});
     webpage.breadcrumb = {'@id': seo.url + '#breadcrumb'};
