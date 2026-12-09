@@ -330,3 +330,7 @@ Reworked the three fishing articles and boat-storage guide around trip planning 
 ## December 9, 2026 — Fishing With Brad production release
 
 Merged PR #36 and verified the homepage, fishing hub and four guides on bradhazen.com, including production indexing headers and sitemap entries. Checked guide layout, photos and navigation across four viewport widths. Updated the compiled runtime check to compare the homepage before and after the isolated listing database fails, and to support the browser executable override used by the browser suite.
+
+## December 9, 2026 — SEO and AI search discovery pass
+
+Audited all 26 URLs in the live XML sitemap. Prepared location- and intent-specific snippets, Brad’s ProfilePage and portrait metadata, credited Article images, a fishing collection ItemList, and truthful field-guide sitemap dates. Added relevant buyer and riverside community links and a local ramp comparison. Production-only large image previews are allowed on the review branch without changing preview crawl restrictions, private paths or optional analytics.
