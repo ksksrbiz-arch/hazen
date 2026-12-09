@@ -80,3 +80,12 @@ The guide cards and articles use public-domain photographs resized for the site 
 - `fishing-chinook.webp` shows fall Chinook underwater. Ryan Hagerty, U.S. Fish & Wildlife Service. [Source and license](https://commons.wikimedia.org/wiki/File:Chinook_Salmon.jpg).
 - `fishing-albacore.webp` shows hooked albacore near the surface. NOAA FishWatch. [Source and license](https://commons.wikimedia.org/wiki/File:Hooked_albacore_tuna.jpg).
 - `fishing-lingcod.webp` shows a close-up of a lingcod. NOAA Fisheries. [Source and license](https://commons.wikimedia.org/wiki/File:Lingcod_closeup.jpg).
+
+The expanded guides additionally use the following resized WebP adaptations, credited in their captions. Creative Commons adaptations retain their original licenses.
+
+- `guide-baker-bay.webp` shows Baker Bay near Chinook and Ilwaco, photographed by Tedder, CC BY-SA 4.0. [Source and license](https://commons.wikimedia.org/wiki/File:Baker_Bay_-_Columbia_River.jpg).
+- `guide-westport-fishing-boat.webp` shows the fishing boat Patriot off Westport, photographed by Joe Mabel, CC BY-SA 4.0. [Source and license](https://commons.wikimedia.org/wiki/File:Westport,_WA_-_fishing_boat_%27Patriot%27.jpg).
+- `guide-westport-marina.webp` shows Westport Marina, photographed by Drums600 and released into the public domain. [Source and license](https://commons.wikimedia.org/wiki/File:WestportWAmarina.jpg).
+- `guide-pacific-halibut.webp` shows a Pacific halibut on the seafloor. NOAA Fisheries, public domain. [Source](https://www.fisheries.noaa.gov/species/pacific-halibut).
+
+The property guide reuses the existing credited Washougal Harbor photo. Its clearance diagram and the fishing comparison graphics are HTML and CSS.

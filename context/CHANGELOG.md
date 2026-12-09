@@ -322,3 +322,7 @@ Adapted Brad’s marketing plan into a first-person homepage introduction, retai
 ## December 9, 2026 — Fishing guides on the homepage
 
 Made fishing guides the lead hero action and placed photo-led guide cards directly below the hero. Added separate salmon, albacore, and halibut and lingcod guides with links to state agency resources. Added a banner linking to boat storage and community guides. Resized and credited public-domain fishing photographs. Prepared for draft preview review.
+
+## December 9, 2026 — Expanded fishing and property guides
+
+Reworked the three fishing articles and boat-storage guide around trip planning and property tours. Added regional photos, reviewed agency sources, quick-reference graphics, jump navigation, checklists and common questions. Added Article markup, complete nested breadcrumbs, distinct descriptions and contextual guide links. The expanded guides remain in the draft preview.

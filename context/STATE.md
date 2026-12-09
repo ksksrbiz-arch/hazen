@@ -6,6 +6,7 @@ Current implementation and last verified release facts. Historical passes belong
 
 - The homepage leads with a fishing-guide button and an illustrated Fishing With Brad section above the broker profile. The fishing hub and homepage lead to separate guides on Columbia River salmon, Pacific albacore, and coastal halibut and lingcod. A property banner links to the boat and RV storage guide and community guides. Fishing guide routes have canonical metadata and are included in the production sitemap build. The main branch remains the production release.
 - The preview uses a credited Columbia River sunrise and public-domain USFWS and NOAA fishing photography. Brad’s own boat and catch photos and dated fishing reports are still needed. There is no public complimentary-trip copy. That offer requires brokerage and regulatory review under Brad’s plan.
+- The three fishing guides and boat-storage guide now have dedicated editorial layouts with linked contents, field checklists, original comparison graphics, credited photos and section-level official sources. Fishing coverage includes launch geography, species identification, current regulations and safe trip planning. The property guide covers approach geometry, shop clearance, parcel records and public launches. The four articles carry unique descriptions, canonical URLs, breadcrumb and Article markup, and relevant internal links.
 - Direct inquiry delivery remains pending an approved sending or CRM route. The existing email-draft flow stays available.
 
 ## Live release

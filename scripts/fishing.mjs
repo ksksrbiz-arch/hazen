@@ -1,4 +1,5 @@
 import {fishingTopics} from './fishing-topics.mjs';
+import {guideContent} from './guide-content.mjs';
 
 export const fishingPhoto = {
   file: 'columbia-sunrise.webp',
@@ -71,36 +72,21 @@ export const fishingPage = {
   </section>`
 };
 
-export const fishingGuidePages = fishingTopics.map(({id, title, intro, photo, sections}) => ({
-  slug: `fishing-with-brad/${id}`,
-  title,
-  intro,
-  image: photo.file,
-  photo: {...photo, license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/'},
-  socialPhoto: fishingPhoto,
-  sections
-}));
-
-export const boatStoragePage = {
-  slug: 'homes-with-boat-storage',
-  title: 'Homes With Boat & RV Storage in Southwest Washington',
-  intro:
-    'A large shop can look great in a listing. The real test is whether your boat, RV or trailer clears the door and you can get it in and out comfortably.',
-  socialPhoto: fishingPhoto,
-  sections: [
-    [
-      'Measure the whole setup',
-      'Measure the boat on its trailer from the hitch to the farthest point, then measure its height with the tallest fixed gear in place. Compare those numbers with the clear door opening, the usable interior depth and any overhead obstructions.'
-    ],
-    [
-      'Check the route from the road to the shop',
-      'Look at gate width, driveway grade, tight turns and room to back or turn around. If you plan to store a boat or RV outdoors, ask about recorded restrictions and confirm any applicable rules for that address.'
-    ],
-    [
-      'Compare acreage, waterfront and nearby launches',
-      'Think through how often you launch and how far you’re willing to tow. If a property is advertised with water access, verify what that access includes and what rights transfer with the property.'
-    ]
-  ],
-  customBody:
-    '<div class="page-actions"><a class="button" href="/search/">Search Properties</a><a href="/fishing-with-brad/">Fishing With Brad</a></div>'
-};
+export const fishingGuidePages = Object.entries(guideContent).map(([id, content]) => {
+  const topic = fishingTopics.find(item => item.id === id);
+  const propertyGuide = id === 'homes-with-boat-storage';
+  const guide = {
+    ...content,
+    sections: content.sections.map(section =>
+      section.id === topic?.photoSection ? {...section, photo: topic.photo} : section
+    )
+  };
+  return {
+    slug: propertyGuide ? id : `fishing-with-brad/${id}`,
+    title: guide.title,
+    intro: guide.intro,
+    socialPhoto: guide.hero,
+    guideLabel: topic?.label || 'Southwest Washington Property Guide',
+    guide
+  };
+});
