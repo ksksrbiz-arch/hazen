@@ -54,6 +54,12 @@ const groups = [
         'Explore six community guides, compare up to three areas and follow official local resource links.'
       ],
       [
+        '/homes-with-boat-storage/',
+        'Property tour guide',
+        'Check boat and RV storage at a home',
+        'Measure shop clearance, verify permits and compare trailer access to Columbia River launches.'
+      ],
+      [
         '/brads-listings/',
         'Brad’s property collection',
         'Explore featured properties',
@@ -88,6 +94,7 @@ export function relatedResources(page) {
     buy: [
       ['/buyer-checklist/', 'Buyer checklist'],
       ['/communities/', 'Explore and compare communities'],
+      ['/homes-with-boat-storage/', 'Boat and RV storage home guide'],
       ['/brads-listings/', 'Featured properties']
     ],
     'home-valuation': [
@@ -96,7 +103,8 @@ export function relatedResources(page) {
     ],
     about: [
       ['/sell/', 'Planning a sale'],
-      ['/buy/', 'Planning a purchase']
+      ['/buy/', 'Planning a purchase'],
+      ['/fishing-with-brad/', 'Brad’s Columbia River and coastal fishing guides']
     ],
     'buyer-checklist': [
       ['/communities/', 'Explore and compare communities'],
@@ -126,7 +134,10 @@ export function relatedResources(page) {
     ? [
         ['/communities/', 'Explore and compare communities'],
         ['/buyer-checklist/', 'Buyer checklist'],
-        ['/buy/', 'Buying guide']
+        ['/buy/', 'Buying guide'],
+        ...(['communities/vancouver', 'communities/camas', 'communities/washougal'].includes(page.slug)
+          ? [['/homes-with-boat-storage/#launch-access', 'Boat storage and Columbia River launch access']]
+          : [])
       ]
     : byPage[page.slug] || [];
   return items.length

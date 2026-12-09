@@ -2,6 +2,12 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
+## Search visibility review branch — December 9
+
+- Crawled the live sitemap before changes. All 26 entries returned HTTP 200 at their canonical URLs with indexing allowed. Preview robots disallowed crawling.
+- The review branch improves descriptions for buyer, seller, search, community and fishing pages. It identifies Brad’s profile and portrait, ties field guide articles to credited images and sources, and connects the fishing guide collection and related buyer resources with crawlable links.
+- Production marketing pages can show large image previews after this branch is released. The sitemap supplies last-modified dates for the four field guides using their displayed update date. No crawler permissions, tracking or search-account configuration changed. Current index coverage, rankings, impressions and AI citations have not been verified.
+
 ## Fishing With Brad production release — December 9
 
 - PR #36 merged to main at `30488f5`. The live homepage leads with a fishing-guide button and an illustrated Fishing With Brad section above the broker profile. The fishing hub and homepage lead to separate guides on Columbia River salmon, Pacific albacore, and coastal halibut and lingcod. A property banner links to the boat and RV storage guide and community guides. Verified the homepage, hub and four guides return HTTP 200, permit indexing and appear in the production sitemap.

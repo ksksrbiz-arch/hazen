@@ -19,7 +19,7 @@ export async function domainResponse(request, response) {
   return new HTMLRewriter()
     .on('meta[name="robots"]', {
       element(el) {
-        el.setAttribute('content', 'index,follow');
+        el.setAttribute('content', 'index,follow,max-image-preview:large');
       }
     })
     .on('.preview-note', {

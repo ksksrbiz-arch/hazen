@@ -1,14 +1,24 @@
 import {guideReviewDate} from './guide-content.mjs';
+import {fishingTopics} from './fishing-topics.mjs';
+import {siteOrigin} from '../server/site-domain.js';
+
+const portrait = {
+  file: 'brad-hazen-portrait-800.webp',
+  caption: 'Brad Hazen, Southwest Washington real estate broker with Realty Pro, Inc.'
+};
 
 const titles = {
   '': 'Brad Hazen | Clark County, WA Real Estate',
   buy: 'Buying a Home in Clark County, WA | Brad Hazen',
   sell: 'Sell Your Clark County Property | Brad Hazen',
-  about: 'Meet Brad Hazen | Realty Pro Real Estate Broker',
+  about: 'Brad Hazen | Realty Pro Broker in Clark County, WA',
   communities: 'Clark County, WA Community Guides | Brad Hazen',
   search: 'Search Clark County Homes & Property | Brad Hazen',
-  'fishing-with-brad': 'Fishing With Brad | Columbia River & Pacific Northwest Fishing',
-  'homes-with-boat-storage': 'Homes With Boat & RV Storage in Southwest Washington | Brad Hazen',
+  'fishing-with-brad': 'Fishing With Brad | Columbia River & Washington Coast',
+  'fishing-with-brad/columbia-river-salmon': 'Columbia River Salmon & Buoy 10 Guide | Brad Hazen',
+  'fishing-with-brad/pacific-ocean-tuna': 'Washington Albacore Tuna Fishing Guide | Brad Hazen',
+  'fishing-with-brad/halibut-and-lingcod': 'Washington Coast Halibut & Lingcod Guide | Brad Hazen',
+  'homes-with-boat-storage': 'Clark County Boat & RV Storage Home Guide | Brad Hazen',
   'brads-listings': 'Brad Hazen Listings | Clark County, WA Real Estate',
   'home-valuation': 'Request a Property Assessment | Brad Hazen',
   contact: 'Contact Brad Hazen | Realty Pro, Inc.',
@@ -18,30 +28,65 @@ const titles = {
   'listing-marketing': 'Property Presentation & Selling Plan | Brad Hazen',
   'listing-photos': 'Prepare Your Home for Listing Photos | Brad Hazen'
 };
+
+const descriptions = {
+  about:
+    'Meet Brad Hazen, a Realty Pro broker serving Southwest Washington. Learn how his Clark County review engineering and land surveying experience informs his work.',
+  buy: 'Buying in Clark County, Washington? Compare communities, prepare for showings and organize property questions with Realty Pro broker Brad Hazen.',
+  sell: 'Selling a home in Clark County, Washington? See how Brad Hazen helps plan pricing conversations, property preparation and listing presentation.',
+  search:
+    'Search Clark County, WA houses, condos and land by city, price and property type. Open listing details and bring your shortlist to Brad Hazen.',
+  'brads-listings':
+    'Browse homes and land listed by Brad Hazen with Realty Pro, Inc. in Southwest Washington, and open property details for the current listing information.',
+  'home-valuation':
+    'Talk with Brad Hazen about a market assessment for your Clark County, Washington property. Start with the address, property details and your selling plans.',
+  'fishing-with-brad':
+    'Plan fishing on the Columbia River and Washington coast with guides to Buoy 10 salmon, offshore albacore from Westport and Ilwaco, and halibut and lingcod.',
+  'communities/vancouver':
+    'Compare Vancouver, WA neighborhoods and Columbia River waterfront access. Explore Grant Street Pier and the Renaissance Trail, then plan a property visit.',
+  'communities/ridgefield':
+    'Explore Ridgefield, WA before buying a home. Compare downtown and Abrams Park trails, refuge access and what to check in newer subdivisions.',
+  'communities/camas':
+    'Explore Camas, WA around Lacamas Lake, Round Lake and Lacamas Regional Park. Compare trail access, home sites and questions to ask about private access.',
+  'communities/battle-ground':
+    'Compare Battle Ground, WA homes and surrounding land. Explore Fairgrounds Park and Battle Ground Lake, plus questions about utilities and road access.',
+  'communities/brush-prairie':
+    'Research homes and acreage in Brush Prairie, WA. Check parcel and permit records, compare usable outdoor space, and explore Hockinson Meadows.',
+  'communities/washougal':
+    'Compare Washougal, WA homes near the Columbia River waterfront and Steigerwald Lake. Check public trails and what a listing’s waterfront access really includes.'
+};
+
 export function pageSeo(page, description) {
   const community = page.slug.startsWith('communities/');
-  const photo = page.photo || page.socialPhoto;
+  const photo = page.photo || page.socialPhoto || (page.slug === 'about' ? portrait : null);
   return {
     title: community
       ? `${page.title}, WA Community Guide | Brad Hazen`
       : titles[page.slug] || `${page.title} | Brad Hazen`,
-    description: community
-      ? `Explore ${page.title}, Washington: local places, property-search questions and official resources. Plan your next move with Brad Hazen.`
-      : page.guide?.description || description,
-    url: `https://bradhazen.com/${page.slug}${page.slug ? '/' : ''}`,
-    image: `https://bradhazen.com/assets/${photo?.file || 'river-hero.webp'}`,
-    imageAlt: photo?.caption || 'Illustrative Pacific Northwest river landscape'
+    description: page.guide?.description || descriptions[page.slug] || description,
+    url: `${siteOrigin}/${page.slug}${page.slug ? '/' : ''}`,
+    image: `${siteOrigin}/assets/${photo?.file || 'river-hero.webp'}`,
+    imageAlt: photo?.caption || 'Illustrative Pacific Northwest river landscape',
+    openGraphType: page.guide ? 'article' : 'website',
+    lastModified: page.guide ? guideReviewDate : undefined
   };
 }
 
 export function structuredData(page, seo) {
-  const origin = 'https://bradhazen.com';
+  const origin = siteOrigin;
+  const editorial = {
+    '@type': 'Organization',
+    '@id': origin + '/#editorial',
+    name: 'Brad Hazen Real Estate',
+    url: origin + '/'
+  };
   const person = {
     '@type': 'Person',
     '@id': origin + '/#brad',
     name: 'Brad Hazen',
     jobTitle: 'Real Estate Broker',
     url: origin + '/about/',
+    image: origin + '/assets/' + portrait.file,
     telephone: '+1-360-921-9484',
     email: 'b.hazen@hotmail.com',
     sameAs: ['https://www.realtypronw.net/team/brad-hazen'],
@@ -52,43 +97,75 @@ export function structuredData(page, seo) {
     '@id': origin + '/#website',
     url: origin + '/',
     name: 'Brad Hazen Real Estate',
-    publisher: {'@id': person['@id']},
+    publisher: {'@id': editorial['@id']},
     inLanguage: 'en-US'
   };
   const webpage = {
-    '@type': page.slug === 'about' ? 'AboutPage' : page.slug === 'contact' ? 'ContactPage' : 'WebPage',
+    '@type':
+      page.slug === 'about'
+        ? 'ProfilePage'
+        : page.slug === 'contact'
+          ? 'ContactPage'
+          : page.slug === 'fishing-with-brad' || page.slug === 'resources'
+            ? 'CollectionPage'
+            : 'WebPage',
     '@id': seo.url + '#webpage',
     url: seo.url,
     name: seo.title,
     description: seo.description,
     isPartOf: {'@id': website['@id']},
-    about: {'@id': person['@id']},
+    publisher: {'@id': editorial['@id']},
     inLanguage: 'en-US'
   };
-  const graph = [person, website, webpage];
-  if (page.guide) {
-    const publisher = {
-      '@type': 'Organization',
-      '@id': origin + '/#editorial',
-      name: 'Brad Hazen Real Estate',
-      url: origin + '/'
+  const graph = [person, editorial, website, webpage];
+  if (page.slug === 'about' || page.slug === 'contact') webpage.mainEntity = {'@id': person['@id']};
+  if (!page.slug) webpage.about = {'@id': person['@id']};
+
+  const photo = page.photo || page.socialPhoto;
+  if (photo?.source && photo.licenseUrl) {
+    const image = {
+      '@type': 'ImageObject',
+      '@id': seo.url + '#primary-image',
+      contentUrl: seo.image,
+      caption: photo.caption,
+      creditText: `${photo.author} · ${photo.license}`,
+      license: photo.licenseUrl,
+      isBasedOn: photo.source,
+      ...(photo.width && photo.height ? {width: photo.width, height: photo.height} : {})
     };
+    graph.push(image);
+    webpage.primaryImageOfPage = {'@id': image['@id']};
+  }
+  if (page.guide) {
     const article = {
       '@type': 'Article',
       '@id': seo.url + '#article',
       mainEntityOfPage: {'@id': webpage['@id']},
       headline: page.title,
       description: seo.description,
-      image: seo.image,
-      dateModified: guideReviewDate,
-      author: {'@id': publisher['@id']},
-      publisher: {'@id': publisher['@id']},
+      image: webpage.primaryImageOfPage || seo.image,
+      dateModified: seo.lastModified,
+      author: {'@id': editorial['@id']},
+      publisher: {'@id': editorial['@id']},
       inLanguage: 'en-US',
       citation: [...new Set(page.guide.sections.flatMap(section => (section.links || []).map(([, url]) => url)))]
     };
-    graph.push(publisher, article);
-    delete webpage.about;
+    graph.push(article);
     webpage.mainEntity = {'@id': article['@id']};
+  }
+  if (page.slug === 'fishing-with-brad') {
+    const guideList = {
+      '@type': 'ItemList',
+      '@id': seo.url + '#fishing-guides',
+      itemListElement: fishingTopics.map(({id, title}, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: title,
+        url: seo.url + id + '/'
+      }))
+    };
+    graph.push(guideList);
+    webpage.mainEntity = {'@id': guideList['@id']};
   }
   if (page.slug.startsWith('communities/')) {
     const place = {
@@ -99,20 +176,6 @@ export function structuredData(page, seo) {
     };
     graph.push(place);
     webpage.about = {'@id': place['@id']};
-    webpage.publisher = {'@id': person['@id']};
-    if (page.photo) {
-      const image = {
-        '@type': 'ImageObject',
-        '@id': seo.url + '#primary-image',
-        contentUrl: seo.image,
-        caption: page.photo.caption,
-        creditText: `${page.photo.author} · ${page.photo.license}`,
-        license: page.photo.licenseUrl,
-        isBasedOn: page.photo.source
-      };
-      graph.push(image);
-      webpage.primaryImageOfPage = {'@id': image['@id']};
-    }
   }
   if (page.slug) {
     const items = [{'@type': 'ListItem', position: 1, name: 'Home', item: origin + '/'}];

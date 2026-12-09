@@ -30,7 +30,7 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
           <p class="field-guide-topic">${e(page.guideLabel)}</p>
           <h1>${e(guide.title)}</h1>
           <p class="field-guide-intro">${e(guide.intro)}</p>
-          <p class="field-guide-byline">Brad Hazen Real Estate <span aria-hidden="true">·</span> Updated <time datetime="${guideReviewDate}">${reviewedDate}</time></p>
+          <p class="field-guide-byline"><a href="/about/">Brad Hazen Real Estate</a> <span aria-hidden="true">·</span> Updated <time datetime="${guideReviewDate}">${reviewedDate}</time></p>
           <a class="field-guide-jump" href="#${propertyGuide ? 'measure-the-rig' : 'guide-start'}">${propertyGuide ? 'Start with the measurements' : 'Start planning your trip'} <span aria-hidden="true">↓</span></a>
         </div>
         ${figure(hero, true)}

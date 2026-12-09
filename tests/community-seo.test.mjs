@@ -8,6 +8,7 @@ import {publishedPosts} from '../scripts/blog.mjs';
 test('six community guides have distinct sourced content and usable search metadata', () => {
   assert.equal(Object.keys(communityGuides).length, 6);
   const titles = new Set();
+  const descriptions = new Set();
   for (const [slug, sections] of Object.entries(communityGuides)) {
     assert.ok(sections.length >= 4);
     assert.ok(sections.filter(section => section[2]).length >= 2);
@@ -15,11 +16,13 @@ test('six community guides have distinct sourced content and usable search metad
     const title = slug.replaceAll('-', ' ');
     const seo = pageSeo({slug: `communities/${slug}`, title}, 'fallback');
     assert.ok(seo.title.includes('WA Community Guide'));
-    assert.ok(seo.description.includes(title));
+    assert.ok(seo.description.toLowerCase().includes(title));
     assert.ok(seo.title.length < 75);
     titles.add(seo.title);
+    descriptions.add(seo.description);
   }
   assert.equal(titles.size, 6);
+  assert.equal(descriptions.size, 6);
 });
 
 test('researched blog drafts cannot publish without Brad approval', async () => {
@@ -70,7 +73,7 @@ test('community structured data describes the community and preserves the actual
     const subject = graph.find(node => node['@id'] === webpage.about['@id']);
     assert.equal(subject['@type'], 'Place');
     assert.equal(subject.name, `${slug}, Washington`);
-    assert.equal(graph.find(node => node['@id'] === webpage.publisher['@id']).name, 'Brad Hazen');
+    assert.equal(graph.find(node => node['@id'] === webpage.publisher['@id']).name, 'Brad Hazen Real Estate');
     const image = graph.find(node => node['@id'] === webpage.primaryImageOfPage['@id']);
     assert.equal(image.contentUrl, seo.image);
     assert.equal(image.caption, photo.caption);

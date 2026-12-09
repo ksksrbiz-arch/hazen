@@ -62,7 +62,7 @@ export const fishingPage = {
   slug: 'fishing-with-brad',
   title: 'Fishing With Brad',
   intro:
-    'I’m Brad Hazen, a Southwest Washington real estate broker and Pacific Northwest fisherman. From spring Chinook on the Columbia to albacore offshore, time on the water is a big part of why I love living here.',
+    'I’m Brad Hazen, a Southwest Washington real estate broker and Pacific Northwest fisherman. Start here to plan a Columbia River salmon trip around Buoy 10, compare Westport and Ilwaco for albacore, or look up coastal halibut and lingcod rules.',
   socialPhoto: fishingPhoto,
   sections: [],
   customBody: `<section class="fishing-content" aria-labelledby="fishing-guides-title">

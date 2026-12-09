@@ -419,6 +419,25 @@ export const guideContent = {
           'The City of Vancouver operates a boat launch at Marine Park on Southeast Columbia Way. The Port of Camas-Washougal operates the public launch at Parker’s Landing Marina, farther upriver. For a west-side search, use the nearest public ramp suitable for your rig as the starting point for comparison instead of assuming that the closest patch of riverbank is usable.',
           'Drive the route at the hour you normally leave. Check turns and grades with a trailer in mind, then look at trailer parking, launch fees, hours and how the ramp operates in changing conditions. A home a little farther from the water can work better if its driveway is easy to use and the tow to your usual ramp is predictable.'
         ],
+        graphic: {
+          title: 'Two public launches to compare from a property',
+          caption:
+            'Confirm hours, parking or launch fees and any temporary restrictions with the operator before touring or towing.',
+          items: [
+            [
+              'Marine Park · Vancouver',
+              'The City of Vancouver’s launch on Southeast Columbia Way. Check the city’s launch parking information.'
+            ],
+            [
+              'Parker’s Landing · Washougal',
+              'A four-lane launch at the Port of Camas-Washougal’s marina. Check the port’s launch permit information.'
+            ],
+            [
+              'Compare from the driveway',
+              'Drive the route at your normal departure time and check tight turns, ramp staging and trailer parking.'
+            ]
+          ]
+        },
         links: [
           ['City of Vancouver Marine Park', launchVancouver],
           ['Port of Camas-Washougal public ramp', launchWashougal],

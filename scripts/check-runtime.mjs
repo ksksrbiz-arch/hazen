@@ -76,7 +76,7 @@ try {
   const liveHome = await mf.dispatchFetch('https://bradhazen.com/');
   assert.equal(liveHome.headers.get('x-robots-tag'), 'index, follow');
   const liveHTML = await liveHome.text();
-  assert.ok(liveHTML.includes('content="index,follow"'));
+  assert.ok(liveHTML.includes('content="index,follow,max-image-preview:large"'));
   assert.ok(liveHTML.includes('rel="canonical" href="https://bradhazen.com/"'));
   assert.ok(!liveHTML.includes('Design preview'));
   const previewHome = await mf.dispatchFetch('https://hazen-ci5.pages.dev/');
@@ -93,6 +93,10 @@ try {
     if (host === 'bradhazen.com') {
       const xml = await sitemap.text();
       assert.ok(xml.includes('https://bradhazen.com/brads-listings/'));
+      assert.match(
+        xml,
+        /<loc>https:\/\/bradhazen\.com\/fishing-with-brad\/columbia-river-salmon\/<\/loc><lastmod>2026-12-09<\/lastmod>/
+      );
       for (const excluded of ['/studio/', '/properties/', '/listing-widget/', '/agent-login/', '/blog/'])
         assert.ok(!xml.includes(excluded));
     }
