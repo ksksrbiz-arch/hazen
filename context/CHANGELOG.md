@@ -314,3 +314,7 @@ Added parent-side timeout even if the listing frame fails, near-viewport loading
 ## December 9, 2026 — Fishing With Brad first build
 
 Added the lifestyle-led homepage, Fishing With Brad navigation and fishing overview, and a practical Southwest Washington boat and RV storage guide. Added metadata and sitemap coverage. Replaced the homepage hero illustration with a credited Columbia River sunrise photograph. Prepared on a review branch while Brad’s original fishing photos, reports and promotional approvals are pending.
+
+## December 9, 2026 — Fishing With Brad homepage copy
+
+Adapted Brad’s marketing plan into a first-person homepage introduction, retaining both independently confirmed experience statements and linking the outdoor focus to buyers’ property criteria.

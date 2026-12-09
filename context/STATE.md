@@ -4,7 +4,7 @@ Current implementation and last verified release facts. Historical passes belong
 
 ## Fishing With Brad review branch — December 9
 
-- First build adds the lifestyle-led homepage, Fishing With Brad in shared navigation, an overview of Brad’s fishing interests, and a buyer guide for homes with boat and RV storage. Both new pages have canonical metadata and sitemap entries. The main branch remains the production release.
+- First build adds the lifestyle-led homepage, Fishing With Brad in shared navigation, an overview of Brad’s fishing interests, and a buyer guide for homes with boat and RV storage. Both new pages have canonical metadata and sitemap entries. The homepage profile uses first-person copy adapted from Brad’s marketing plan. The main branch remains the production release.
 - The preview uses a credited photograph of the Columbia River and Mount Hood from Vancouver. Brad’s own boat and catch photos, dated fishing reports, and full topic articles are still needed. There is no public complimentary-trip copy. That offer requires brokerage and regulatory review under Brad’s plan.
 - Direct inquiry delivery remains pending an approved sending or CRM route. The existing email-draft flow stays available.
 
