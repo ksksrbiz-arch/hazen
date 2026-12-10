@@ -1,7 +1,7 @@
 import {contact} from '../src/contact.js';
 import {fishingPhoto} from './fishing.mjs';
 
-export function aboutStory({intro, portrait, breadcrumb, profiles, brokerSources, escape: e}) {
+export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark, licenseLookup, escape: e}) {
   return `<article class="brad-story">
     ${breadcrumb}
     <div class="brad-intro">
@@ -15,9 +15,10 @@ export function aboutStory({intro, portrait, breadcrumb, profiles, brokerSources
       ${portrait}
     </div>
     <section class="brad-credentials" id="broker-details" aria-labelledby="broker-details-heading">
-      <h2 id="broker-details-heading">My brokerage and credentials</h2>
-      <p>I work with Realty Pro, Inc. You can follow a property back to my brokerage’s search site or look me up by name with Washington’s Department of Licensing.</p>
-      ${brokerSources}
+      ${brokerageMark}
+      <div><h2 id="broker-details-heading">My brokerage and credentials</h2>
+      <p>I work with Realty Pro, Inc. You can find my real estate license by searching for Brad Hazen in Washington’s public records.</p>
+      <a href="${licenseLookup}">Look up my Washington license</a></div>
     </section>
     <div class="brad-walk">
       <section>
