@@ -1,3 +1,4 @@
+import {bradPhoto} from './brad-photos.mjs';
 import {fishingTopics} from './fishing-topics.mjs';
 import {guideContent} from './guide-content.mjs';
 
@@ -53,6 +54,10 @@ export const fishingHomeSection = `<section class="home-outdoors" id="fishing-gu
       </div>
       <a href="${fishingPath}">Explore Fishing With Brad <span aria-hidden="true">→</span></a>
     </div>
+    <div class="brad-photo-story">
+      ${bradPhoto('buoy-10-salmon')}
+      <div><h3>Salmon at the mouth of the Columbia</h3><p>Buoy 10 is one of the places I go for fall salmon. The choice of ramp and the stretch of water you plan to fish shape the whole day.</p><a href="${fishingPath}columbia-river-salmon/#river-reaches">Read the Columbia River salmon guide →</a></div>
+    </div>
     ${guideCards}
     ${propertyBanner}
   </div>
@@ -66,8 +71,16 @@ export const fishingPage = {
   socialPhoto: fishingPhoto,
   sections: [],
   customBody: `<section class="fishing-content" aria-labelledby="fishing-guides-title">
+    <div class="brad-photo-story">
+      ${bradPhoto('buoy-10-marina')}
+      <div><h2>From the Columbia to the Pacific</h2><p>I’ve fished Buoy 10 for fall salmon in my Stabicraft 2250 SC and taken my 20-foot Duckworth out below Bonneville Dam. When I head offshore, the launch, weather and what we’re after change the plan entirely.</p><a href="${fishingPath}columbia-river-salmon/#launch-planning">See how to pick a launch →</a></div>
+    </div>
     <h2 id="fishing-guides-title">Start with a fishing guide</h2>
     ${guideCards}
+    <div class="brad-photo-story">
+      ${bradPhoto('newport-halibut-side')}
+      <div><h2>Offshore for halibut</h2><p>One of my trips out of Newport took me about 25 miles offshore. If you’re planning your own, start by checking the marine area and the rules for the date you’ll be on the water.</p><a href="${fishingPath}halibut-and-lingcod/#trip-checklist">Use the coastal trip checklist →</a></div>
+    </div>
     ${propertyBanner}
   </section>`
 };

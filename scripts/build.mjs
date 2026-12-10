@@ -1,3 +1,4 @@
+import {bradPhoto} from './brad-photos.mjs';
 import {brokerageMark, licenseLookup, listingSourceNote} from './broker-sources.mjs';
 import {aboutStory} from './about.mjs';
 import {publicSearchPath} from '../server/site-domain.js';
@@ -133,7 +134,7 @@ const pageSections = page =>
   processPages.has(page.slug)
     ? `<section class="process-guide" id="guide"><p class="eyebrow">A place to begin</p><h2>${page.slug === 'buy' ? 'Your path to a home purchase' : page.slug === 'sell' ? 'Plan your home sale' : 'Prepare for your assessment'}</h2><div class="process-grid">${page.sections.map(([title, text], i) => `<article><span class="process-number" aria-hidden="true">0${i + 1}</span><h3>${e(title)}</h3><p>${e(text)}</p></article>`).join('')}</div></section>`
     : page.sections.length
-      ? `<div class="reading-sections">${page.sections.map(([title, text, source], i) => `<article class="content-section" id="guide-section-${i + 1}"><h2>${e(title)}</h2><p>${e(text)}</p>${source ? `<p class="guide-citation"><a href="${e(source)}" target="_blank" rel="noopener noreferrer">Official source for this section ↗</a></p>` : ''}</article>`).join('')}</div>`
+      ? `<div class="reading-sections">${page.sections.map(([title, text, source], i) => `<article class="content-section" id="guide-section-${i + 1}"><h2>${e(title)}</h2><p>${e(text)}</p>${page.slug === 'communities/battle-ground' && i === page.sections.length - 1 ? bradPhoto('battle-ground-home') : ''}${source ? `<p class="guide-citation"><a href="${e(source)}" target="_blank" rel="noopener noreferrer">Official source for this section ↗</a></p>` : ''}</article>`).join('')}</div>`
       : '';
 const pageLinks = page =>
   page.slug === 'listing-marketing'

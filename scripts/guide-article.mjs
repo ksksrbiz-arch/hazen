@@ -1,3 +1,4 @@
+import {bradPhotos} from './brad-photos.mjs';
 import {guideContent, guideReviewDate} from './guide-content.mjs';
 
 const reviewedDate = new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'}).format(
@@ -58,11 +59,12 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
                 paragraphs,
                 graphic,
                 photo,
+                fieldPhotos,
                 checklist,
                 links
               }) => `<section id="${id}" class="field-guide-section">
                 <h2>${e(title)}</h2>
-                ${paragraphs?.map(paragraph => `<p>${e(paragraph)}</p>`).join('') || ''}
+                ${(paragraphs || []).map((paragraph, index) => `<p>${e(paragraph)}</p>${index === 0 && fieldPhotos ? bradPhotos(fieldPhotos) : ''}`).join('')}
                 ${photo ? figure(photo) : ''}
                 ${
                   graphic

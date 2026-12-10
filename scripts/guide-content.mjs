@@ -64,6 +64,7 @@ export const guideContent = {
       {
         id: 'runs-and-identification',
         title: 'Spring Chinook, fall Chinook and coho',
+        fieldPhotos: ['columbia-river-salmon'],
         paragraphs: [
           'Spring Chinook are a reason to watch early-season announcements for the mainstem. Late summer and fall draw attention back to the river mouth as ocean fish begin moving inland. Buoy 10 can offer both Chinook and coho fishing, but those species can have different retention rules on the same date. A seasonal pattern tells you what to research. The current rules tell you what is legal.',
           'Learn identification before you need to make a decision at the boat. WDFW’s reference shows differences in mouth, gum line and tail markings. An intact or clipped adipose fin is a separate observation from the species ID. Check the day’s hatchery or wild-fish rules before deciding what you can retain.'
@@ -77,10 +78,21 @@ export const guideContent = {
         ]
       },
       {
+        id: 'north-fork-lewis',
+        title: 'A spring trip on the North Fork Lewis River',
+        fieldPhotos: ['lewis-river-salmon'],
+        paragraphs: [
+          'The North Fork Lewis is a separate stop from the mainstem Columbia. If you’re following up on Brad’s spring trip, check the rules and emergency changes for the North Fork reach you plan to fish.'
+        ],
+        links: [['Washington fishing regulations', regulations]]
+      },
+      {
         id: 'launch-planning',
         title: 'Pick a launch that fits the trip',
+        fieldPhotos: ['boat-salmon'],
         paragraphs: [
           'On the estuary, ramp convenience is only part of the decision. Check the marine forecast, current predictions, wind, visibility and the return window. The Oregon Department of Fish and Wildlife’s Buoy 10 guide explains how strong currents and changing conditions can affect the trip. Start with a licensed local charter if you want to learn the fishery without operating an unfamiliar boat in the estuary.',
+          'Brad has fished Buoy 10 in his Stabicraft 2250 SC and used his 20-foot Duckworth Pacific Navigator below Bonneville Dam.',
           'For a Vancouver-area trip, start with the published hours, fees and parking layout at the ramp you plan to use. Think through where you can stage without blocking the ramp, whether the return route is practical for your trailer, and how busy the ramp may be at your planned recovery time.',
           'Tides and currents are different pieces of information. Tide predictions describe water level. Current predictions describe how fast and in which direction the water is expected to move at a station. Look up the station and local time for the area you will fish, then compare the prediction with observed conditions.'
         ],
@@ -95,6 +107,10 @@ export const guideContent = {
       {
         id: 'before-you-go',
         title: 'The night-before and launch-day checklist',
+        fieldPhotos: ['river-boat-catch'],
+        paragraphs: [
+          'Before the boat goes in, assign someone to check the current rules and someone to check conditions. Then run through the list together.'
+        ],
         checklist: [
           'Match the named boundary, the fishing date and target species to the current rules and emergency changes.',
           'Verify your license, catch-record requirements and which jurisdiction’s rules apply to your planned activity.',
@@ -316,6 +332,10 @@ export const guideContent = {
       {
         id: 'trip-checklist',
         title: 'What to check before a coastal bottomfish trip',
+        fieldPhotos: ['newport-halibut'],
+        paragraphs: [
+          'Brad’s catch pictured here came from an Oregon trip out of Newport. Use this checklist to look up the marine area and rules for your own departure point.'
+        ],
         checklist: [
           'Identify the marine area and the exact subarea or depth boundaries relevant to the trip.',
           'Check the species-specific opening and any emergency changes for the date and area.',
@@ -369,7 +389,9 @@ export const guideContent = {
       {
         id: 'measure-the-rig',
         title: 'Measure the boat, trailer or RV before you tour',
+        fieldPhotos: ['cabin-boat-trailer', 'duckworth'],
         paragraphs: [
+          'Look at the two boats below. Their cabin equipment, trailer tongue and motor are good reminders that the length of the hull is only one measurement.',
           'Record travel length from the trailer coupler to its farthest rear point. Include the engine or swim platform where it actually sits in storage. Measure travel height from level ground to the highest fixed item, such as a radar dome, rooftop air conditioner, vent or rack. For width, use the widest trailer point or mirrors, whichever controls. Keep a separate measurement for the tow vehicle and trailer coupled together.',
           'Take the same measurements at the property with the door fully open. Compare the lowest opening point and the narrowest clear width. Check the door frame, tracks, opener, lights, beams and any equipment that projects into the bay. Floor-to-ceiling height and an advertised door size do not tell you the usable opening by themselves.',
           'For example, if a rig is 10 ft 8 in high and the measured opening is 10 ft 10 in, the two-inch difference on paper leaves little room for driveway slope, a threshold or a measurement error. A level-ground measurement is a starting point. Check the actual approach and leave a practical margin for your setup.'

@@ -1,5 +1,5 @@
 import {contact} from '../src/contact.js';
-import {fishingPhoto} from './fishing.mjs';
+import {bradPhoto} from './brad-photos.mjs';
 
 export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark, licenseLookup, escape: e}) {
   return `<article class="brad-story">
@@ -34,11 +34,12 @@ export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark
         <a href="/sell/">Talk through a sale with me <span aria-hidden="true">→</span></a>
       </section>
     </div>
+    <section class="brad-photo-story brad-home-story">
+      ${bradPhoto('battle-ground-home')}
+      <div><h2>The home I built in Battle Ground</h2><p>Building on acreage gave me a first-hand look at how much access, utilities and where you place a house matter. When we tour land, bring your plans for how you want to use it and we’ll look at those details together.</p><a href="/communities/battle-ground/#guide-section-4">Compare property details in Battle Ground →</a></div>
+    </section>
     <section class="brad-river">
-      <figure>
-        <img src="/assets/${fishingPhoto.file}" alt="${e(fishingPhoto.caption)}" width="1700" height="1000" loading="lazy" decoding="async">
-        <figcaption><a href="${e(fishingPhoto.source)}">Columbia River sunrise · ${e(fishingPhoto.author)}</a></figcaption>
-      </figure>
+      ${bradPhoto('salmon-closeup')}
       <div>
         <h2>Why there’s fishing on my real estate site.</h2>
         <p>I fish for Chinook on the Columbia and head offshore for albacore, halibut and lingcod. So if you tell me the next house needs room for your boat, I have a question for you. How long is your rig from the trailer tongue to the back of the motor?</p>

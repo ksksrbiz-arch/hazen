@@ -2,6 +2,11 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
+## Brad’s photos review branch — December 9
+
+- The review branch adds 12 photos supplied by Brad to the current public design. The homepage leads into the salmon guide with a Buoy 10 catch. The fishing hub uses his marina portrait and Newport halibut. The salmon, coastal and boat-storage guides use his photos alongside trip and property details. About and the Battle Ground guide show the home he built.
+- Captions use Brad’s account or describe the visible scene. The images use optimized WebP derivatives with embedded source metadata removed. This branch is for review. The production release below remains the live baseline.
+
 ## Brokerage wordmark release
 
 PR #40 pairs Brad’s name with the gold Realty Pro, Inc. artwork shown on his supplied business card. The shared header and footer carry the mark. About links to the state broker lookup and listings retain MLS attribution near the results. Keith approved the reviewed design for release to main.

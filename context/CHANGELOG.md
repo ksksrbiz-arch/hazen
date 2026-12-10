@@ -374,3 +374,7 @@ Matched the Realty Pro, Inc. mark on Brad’s business card to the brokerage’s
 ## December 9, 2026 — Brokerage wordmark release
 
 Keith approved PR #40 for main after the mobile comparison. The release uses the reviewed header, footer, license lookup and listing attribution.
+
+## December 9, 2026 — Brad’s fishing and acreage photographs
+
+Added 12 contextual photos supplied by Brad to the current redesign on a review branch. The homepage, fishing hub, three field guides, About page and Battle Ground guide use the photos beside local guidance and first-hand details. The original 3024 × 4032 marina image has a smaller WebP derivative for the fishing hub. Text-message photos retain their original proportions.
