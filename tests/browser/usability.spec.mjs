@@ -13,22 +13,27 @@ test('resource category history keeps the visible guides aligned with the destin
 });
 
 for (const kind of ['buyer', 'seller']) {
-  test(kind + ' reset returns to the first guided step and restores useful focus', async ({page}) => {
+  test(kind + ' clear and undo preserve notes and checks until the next edit', async ({page}) => {
     await page.goto(`/${kind}-checklist/`);
     await page.locator('.worksheet-card:visible input').first().check();
     await page.getByRole('button', {name: 'Next step →', exact: true}).click();
     await page.locator('#worksheet-notes').fill('Questions to clear');
-    page.once('dialog', dialog => dialog.dismiss());
-    await page.locator('[data-reset-worksheet]').click();
-    await expect(page.locator('[data-plan-position]')).toContainText('Step 2');
-    await expect(page.locator('.worksheet-card input:checked')).toHaveCount(1);
-    await expect(page.locator('#worksheet-notes')).toHaveValue('Questions to clear');
-    page.once('dialog', dialog => dialog.accept());
-    await page.locator('[data-reset-worksheet]').click();
+    const clear = page.locator('[data-reset-worksheet]');
+    const undo = page.getByRole('button', {name: 'Undo clear'});
+    await clear.click();
     await expect(page.locator('[data-plan-position]')).toContainText('Step 1');
-    await expect(page.locator('#worksheet-section-0 input').first()).toBeFocused();
+    await expect(undo).toBeFocused();
     await expect(page.locator('.worksheet-card input:checked')).toHaveCount(0);
     await expect(page.locator('#worksheet-notes')).toHaveValue('');
+    await clear.click();
+    await undo.click();
+    await expect(clear).toBeFocused();
+    await expect(page.locator('.worksheet-card input:checked')).toHaveCount(1);
+    await expect(page.locator('#worksheet-notes')).toHaveValue('Questions to clear');
+    await clear.click();
+    await page.locator('#worksheet-notes').fill('New plan');
+    await expect(undo).toBeHidden();
+    await expect(page.locator('#worksheet-notes')).toHaveValue('New plan');
   });
 }
 

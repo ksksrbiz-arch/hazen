@@ -8,6 +8,8 @@ Current implementation and last verified release facts. Historical passes belong
 - The release includes both browser QA repairs. The photo-guide introduction and listing locations have higher text contrast, and property links include their visible text and address in their accessible names.
 - On review build `5aef097`, all 148 unit tests and 119 browser tests passed. Chromium, Firefox and WebKit covered 31 public routes at six viewport sizes. The preview briefly rate-limited concurrent checks. Each affected route passed its paced retest. Physical-device, manual screen-reader and signed-in Studio acceptance are still open. Inquiry forms prepare email drafts.
 
+The trust and feedback update links Realty Pro, RMLS and Washington’s public license lookup from the homepage, About, listings and search. The badges use descriptive text. Official logo files and Brad’s confirmed license number remain open. Search distinguishes unapplied filters. Checklist resets can be undone until the next edit and inquiries confirm a successful clipboard copy on the button.
+
 ## Search visibility release — December 9
 
 - Crawled the live sitemap before changes. All 26 entries returned HTTP 200 at their canonical URLs with indexing allowed. Preview robots disallowed crawling.

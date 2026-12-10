@@ -16,6 +16,10 @@ export function searchWidgetResponse() {
   body{padding:8px;margin:0}h1{font:600 26px/1.3 system-ui;color:#173f47;margin:0 0 8px}.intro{color:#526269;margin:0 0 24px}
   .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:24px;background:#fff;border:1px solid #dce3df;border-radius:14px}
   label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:14px}input,select,button{font:inherit;min-height:48px;border:1px solid #a4b5b5;border-radius:6px;padding:10px 12px;width:100%;background:#fff;color:#173f47;min-width:0}button{cursor:pointer;font-weight:700}.primary{background:#173f47;color:#fff;border-color:#173f47}button:hover{filter:brightness(.94)}.actions{display:flex;align-items:end;gap:10px}.actions button{width:auto;flex:1}input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #967323;outline-offset:3px}
+  #filter-changes{grid-column:1/-1;font-size:14px;line-height:1.5;color:#23473c;margin:0;padding-left:10px;border-left:3px solid #9b762e}
+  #filter-changes:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0}
+  .primary[data-pending]{box-shadow:0 0 0 2px white,0 0 0 4px #92713b}
+  @media(prefers-reduced-motion:no-preference){.filters .primary{transition:box-shadow .16s ease,background-color .16s ease}.filters button:active{transform:translateY(1px)}}
   #search-status{font-weight:600;font-size:18px;margin:28px 0 8px}#search-summary,.provider-note{font-size:14px;color:#526269}.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.result-actions button{width:auto}.provider-links{padding:20px;background:#eaf0ed;border-radius:10px;margin-top:20px}.provider-links a{font-weight:600}.YLOPO-widget .gallery-card-b-image-container img{object-fit:cover;width:100%!important}.YLOPO-widget .gallery-card-b-image-container>div{width:100%!important}
   .YLOPO-widget .gallery-card-b-image-container{width:100%!important}
   .YLOPO-widget .gallery-card-b-image-container>a{display:block;height:100%}
@@ -34,7 +38,7 @@ export function searchWidgetResponse() {
   <label>Maximum price ($)<input name="max" type="number" inputmode="numeric" min="0" max="1000000000" step="1" placeholder="No maximum"></label>
   <label>Property type<select name="type" aria-label="Property type"><option value="">All types, including land</option><option value="house">Single-family home</option><option value="condo">Condo</option><option value="townhouse">Townhouse</option><option value="manuf">Manufactured home</option><option value="apt">Multi-family</option></select></label>
   <label>Bedrooms<select name="beds" aria-label="Bedrooms"><option value="">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
-  <div class="actions"><button type="submit" class="primary">Search properties</button><button type="reset">Reset</button></div></form>
+  <div class="actions"><button type="submit" class="primary">Search properties</button><button type="reset">Reset</button></div><p id="filter-changes" role="status"></p></form>
   <p id="search-status" role="status" aria-live="polite">Loading property search…</p><p id="search-summary"></p>
   <div id="search-results" class="YLOPO_resultsWidget" aria-busy="true" data-search='${JSON.stringify(query)}'></div>
   <div class="result-actions"><button id="search-more" class="primary" hidden>Show more properties</button><button id="search-retry" hidden>Try again</button></div>

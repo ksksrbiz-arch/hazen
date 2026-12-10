@@ -362,3 +362,7 @@ Added pointer and keyboard feedback to property and fishing cards. The four long
 ## December 9, 2026 — Realty redesign production release
 
 Keith authorized the complete review branch for bradhazen.com in PR #38. The reviewed build includes the listing photo and location contrast fixes, property link accessible names, the first-person About page and four guides with optional night reading. Preview QA passed on 31 public routes in three browser engines at six viewport sizes, including a paced retest of the temporarily rate-limited requests.
+
+## December 9, 2026 — Brokerage references and interaction feedback
+
+Linked Brad’s Realty Pro site, the regional listing service and Washington’s license lookup in three clearly labeled badges. Added a credential section on About and a sitewide footer link. Search now flags unapplied edits while leaving the current results identified. Both checklists support undo after clearing. The mobile menu shows its open state, and the inquiry copy button confirms successful clipboard access. No license number or endorsement is asserted.

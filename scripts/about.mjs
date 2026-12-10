@@ -1,7 +1,7 @@
 import {contact} from '../src/contact.js';
 import {fishingPhoto} from './fishing.mjs';
 
-export function aboutStory({intro, portrait, breadcrumb, profiles, escape: e}) {
+export function aboutStory({intro, portrait, breadcrumb, profiles, brokerSources, escape: e}) {
   return `<article class="brad-story">
     ${breadcrumb}
     <div class="brad-intro">
@@ -14,6 +14,11 @@ export function aboutStory({intro, portrait, breadcrumb, profiles, escape: e}) {
       </div>
       ${portrait}
     </div>
+    <section class="brad-credentials" id="broker-details" aria-labelledby="broker-details-heading">
+      <h2 id="broker-details-heading">My brokerage and credentials</h2>
+      <p>I work with Realty Pro, Inc. You can follow a property back to my brokerage’s search site or look me up by name with Washington’s Department of Licensing.</p>
+      ${brokerSources}
+    </section>
     <div class="brad-walk">
       <section>
         <h2>Walk the driveway with me.</h2>

@@ -10,6 +10,16 @@ export const searchWidgetClient = `(function searchWidgetClient() {
   const summary = document.querySelector('#search-summary');
   const more = document.querySelector('#search-more');
   const retry = document.querySelector('#search-retry');
+  const changes = document.querySelector('#filter-changes');
+  const submit = form.querySelector('[type="submit"]');
+  const filterValues = () => new URLSearchParams(new FormData(form)).toString();
+  let appliedFilters = filterValues();
+  const showFilterChanges = () => {
+    const edited = filterValues() !== appliedFilters;
+    submit.toggleAttribute('data-pending', edited);
+    const message = edited ? 'Filters changed. Choose Search properties to update your results.' : '';
+    if (changes.textContent !== message) changes.textContent = message;
+  };
   let current = JSON.parse(results.dataset.search),
     timer,
     settled = false;
@@ -30,7 +40,7 @@ export const searchWidgetClient = `(function searchWidgetClient() {
     clearTimeout(timer);
     results.hidden = true;
     results.setAttribute('aria-busy', 'true');
-    status.textContent = 'Finding matching properties…';
+    status.textContent = 'Finding matching properties in ' + current.locations[0].city + '…';
     summary.textContent = '';
     retry.hidden = true;
     more.hidden = true;
@@ -87,6 +97,8 @@ export const searchWidgetClient = `(function searchWidgetClient() {
     const maxField = form.elements.namedItem('max');
     maxField.setCustomValidity(max && min > max ? 'Maximum price must be at least the minimum price.' : '');
     if (!form.reportValidity()) return;
+    appliedFilters = filterValues();
+    showFilterChanges();
     measureListing('property_search');
     current = {
       locations: [{city: fields.get('city'), state: 'WA'}],
@@ -98,7 +110,10 @@ export const searchWidgetClient = `(function searchWidgetClient() {
     if (fields.get('beds')) current.beds = Number(fields.get('beds'));
     run();
   });
-  form.addEventListener('input', () => form.elements.namedItem('max').setCustomValidity(''));
+  form.addEventListener('input', () => {
+    form.elements.namedItem('max').setCustomValidity('');
+    showFilterChanges();
+  });
   form.addEventListener('reset', () => {
     measureListing('search_reset');
     form.elements.namedItem('max').setCustomValidity('');
