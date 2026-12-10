@@ -334,3 +334,31 @@ Merged PR #36 and verified the homepage, fishing hub and four guides on bradhaze
 ## December 9, 2026 — SEO and AI search discovery pass
 
 Audited all 26 URLs in the live XML sitemap. Prepared location- and intent-specific snippets, Brad’s ProfilePage and portrait metadata, credited Article images, a fishing collection ItemList, and truthful field-guide sitemap dates. Added relevant buyer and riverside community links and a local ramp comparison. Production-only large image previews are allowed on the review branch without changing preview crawl restrictions, private paths or optional analytics.
+
+## December 9, 2026 — Realty homepage redesign preview
+
+Rebuilt the homepage around the credited Columbia River photo, a lighter masthead, rounded cards and a shared visual treatment for real estate and fishing. Brought search, home valuation and Brad’s own featured listings into the primary browsing paths. Kept all three fishing guide links and the boat-storage guide together near the top. Consolidated duplicate buying and selling sections into one set of links, and retained community guides, preparation tools and the existing listing and contact integrations.
+
+## December 9, 2026 — Review branch spacing and navigation
+
+Published the redesign on the Cloudflare Pages review branch. Reduced reserved space before Realty Pro returns featured listings, tightened the homepage layout and replaced the tall contact banner with a direct inquiry and call panel. Fishing field guides and other marketing pages now share the light masthead and rounded title treatment. The provider still sets the gallery height once listing cards arrive.
+
+## December 9, 2026 — Compact community, fishing and planning sections
+
+Replaced the six tall community cards with linked, labeled photos in a two-column phone layout. At a 390px viewport the homepage community grid measured 403px tall, down from 2,180px. Reworked the three preparation tools into descriptive links and made the two coastal fishing stories compact illustrated rows beneath the featured Columbia River guide on phones. Checked all six town destinations were present and followed the Battle Ground card at four viewport widths.
+
+## December 9, 2026 — Meet Brad on the review branch
+
+Rewrote the About page in the first person and connected Brad’s separately confirmed review engineering and surveying experience to concrete land, selling and boat-storage questions. Used his existing portrait, credited Columbia River photo, direct contact details and public directory links. The homepage introduction leads into the new page. Prepared for Brad’s voice review.
+
+## December 9, 2026 — Review branch browser QA
+
+Corrected the listing-photo guide’s low-contrast introduction and added the route to the browser accessibility suite. Checked the featured gallery and the Yacolt detail on the deployed review site.
+
+## December 9, 2026 — Motion, depth and live listing accessibility
+
+Added pointer and keyboard feedback to property and fishing cards. The four long field guides show reading progress and the current section, and offer a night palette that follows the system until the visitor chooses one. Reduced motion and print receive separate treatments. The two Realty Pro widgets now share accessible card labels and legible location text.
+
+## December 9, 2026 — Realty redesign production release
+
+Keith authorized the complete review branch for bradhazen.com in PR #38. The reviewed build includes the listing photo and location contrast fixes, property link accessible names, the first-person About page and four guides with optional night reading. Preview QA passed on 31 public routes in three browser engines at six viewport sizes, including a paced retest of the temporarily rate-limited requests.

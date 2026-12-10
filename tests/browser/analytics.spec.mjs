@@ -71,7 +71,7 @@ test('only trusted result frames can report listing activity and missing attribu
   expect(await page.evaluate(() => window.dataLayer.filter(e => e.event === 'listing_click'))).toHaveLength(0);
   await page
     .frameLocator('.property-search-frame')
-    .getByRole('link', {name: /View Example property details/})
+    .getByRole('link', {name: /View property details for Example property/})
     .first()
     .click();
   await expect

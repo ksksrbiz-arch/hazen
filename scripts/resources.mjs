@@ -81,7 +81,20 @@ export function resourceHub() {
 }
 
 export function resourceOverview() {
-  return `<section class="section home-preparation" aria-labelledby="home-preparation-heading"><div class="home-preparation-heading"><div><p class="eyebrow">Before your first conversation</p><h2 id="home-preparation-heading">Bring a clearer picture of your next move.</h2><p>Organize the details you know and the questions you want to ask. These tools are open to everyone.</p></div><a href="/resources/">All Guides and Tools →</a></div><nav class="home-preparation-grid" aria-label="Conversation preparation"><a href="/seller-checklist/"><span class="preparation-number" aria-hidden="true">01</span><div><span class="resource-type">Preparing to sell</span><h3>Seller Conversation Checklist</h3><p>Review your property details, goals and questions. Build your plan, one step at a time.</p><span class="resource-action">Open seller checklist →</span></div></a><a href="/buyer-checklist/"><span class="preparation-number" aria-hidden="true">02</span><div><span class="resource-type">Planning a purchase</span><h3>Buyer Conversation Checklist</h3><p>Clarify your priorities, places to explore and questions for your next home.</p><span class="resource-action">Open buyer checklist →</span></div></a><a href="/listing-photos/"><span class="preparation-number" aria-hidden="true">03</span><div><span class="resource-type">Presenting a property</span><h3>Listing Photo Preparation</h3><p>Plan the photos, prepare rooms and organize an accurate property presentation.</p><span class="resource-action">Open photo guide →</span></div></a></nav></section>`;
+  const tools = [
+    ['/buyer-checklist/', 'Buyer checklist', 'Organize your budget, priorities and questions for a showing.'],
+    ['/seller-checklist/', 'Seller checklist', 'Gather property details and outline your timing.'],
+    ['/listing-photos/', 'Listing photo planner', 'Plan the rooms, exterior views and details to photograph.']
+  ];
+  return `<section class="home-toolkit home-wrap" aria-labelledby="home-preparation-heading">
+    <div class="home-section-heading">
+      <h2 id="home-preparation-heading">Buyer &amp; seller tools</h2>
+      <a href="/resources/">All guides and tools <span aria-hidden="true">→</span></a>
+    </div>
+    <nav class="home-tool-links" aria-label="Conversation preparation">
+      ${tools.map(([href, title, detail]) => `<a href="${href}"><div><strong>${title}</strong><span>${detail}</span></div><b aria-hidden="true">→</b></a>`).join('')}
+    </nav>
+  </section>`;
 }
 
 export function relatedResources(page) {
@@ -100,11 +113,6 @@ export function relatedResources(page) {
     'home-valuation': [
       ['/seller-checklist/', 'Organize your property details'],
       ['/listing-marketing/', 'Explore the listing approach']
-    ],
-    about: [
-      ['/sell/', 'Planning a sale'],
-      ['/buy/', 'Planning a purchase'],
-      ['/fishing-with-brad/', 'Brad’s Columbia River and coastal fishing guides']
     ],
     'buyer-checklist': [
       ['/communities/', 'Explore and compare communities'],

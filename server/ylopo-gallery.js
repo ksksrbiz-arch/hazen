@@ -1,3 +1,4 @@
+import {listingCardClient} from '../src/listing-card-client.js';
 import {listingAnalyticsClient} from '../src/listing-analytics.js';
 // Verified against Ylopo listing attribution and positive/negative controls, 2026-10-29.
 // HAZENB is not this ID. Omitting propertyTypes reinstates residential defaults and hides Brad's land.
@@ -12,16 +13,21 @@ export const widgetStyle = `
 .YLOPO-widget .gallery-card-b-image-container{height:260px!important}
 .YLOPO-widget .gallery-card-b-address-block{padding:20px 16px 12px!important;font:600 23px/1.35 system-ui!important;text-align:left}
 .YLOPO-widget .locality{font:400 15px/1.6 system-ui!important;color:#526269}
+.YLOPO-widget .locality span{color:#526269!important}
 .YLOPO-widget .summary-info{padding:10px 16px!important;font-family:system-ui!important}
 .YLOPO-widget .info-block{font-size:16px!important}.YLOPO-widget .info-block .label{color:#526269!important;font-size:12px!important}
 .YLOPO-widget .gallery-card-b-generate-sort-block{padding:12px!important;font:14px system-ui!important}
 .YLOPO-widget .idx-compliance{display:flex!important;align-items:center;justify-content:center;gap:14px;padding:14px!important;font:14px system-ui!important;border-top:1px solid #e5e9e6}
 .YLOPO-widget .idx-compliance img{width:90px!important;max-width:90px!important;height:auto!important;object-fit:contain}
 body .YLOPO-widget a.gallery-detail-link{display:block;padding:15px 20px;background:#173f47;color:white!important;text-decoration:none;font-weight:600;text-align:center}body .YLOPO-widget a.gallery-detail-link:hover{background:#27565f}a:focus-visible,button:focus-visible{outline:3px solid #967323;outline-offset:-4px}
+.YLOPO-widget .gallery-card-b:focus-within{box-shadow:0 0 0 2px #427568,0 8px 22px #142f3518}
+@media(hover:hover) and (pointer:fine){.YLOPO-widget .gallery-card-b:hover{border-color:#8fa99c!important;box-shadow:0 10px 25px #142f351e}}
+@media(prefers-reduced-motion:no-preference){.YLOPO-widget .gallery-card-b{transition:box-shadow 180ms ease,border-color 180ms ease}}
 @media(max-width:620px){.YLOPO-widget .widget-gallery-container{grid-template-columns:1fr;gap:20px}.YLOPO-widget .gallery-card-b-image-container{height:230px!important}}
 `;
 const widgetClient = `
 ${listingAnalyticsClient}
+${listingCardClient}
 window.YLOPO_WIDGETS={domain:'bradhazen.realtypronw.net',openInNewTab:true};
 let ready=false,empty=false,lastMessage='',resizePending=false;
 const send=(state)=>{const height=document.body.offsetHeight+16;const key=state+':'+height;if(key===lastMessage)return;lastMessage=key;parent.postMessage({type:'brad-listing-gallery',height,state},'*');};
@@ -29,14 +35,7 @@ new ResizeObserver(()=>{if(resizePending)return;resizePending=true;requestAnimat
 window.YLOPO_WIDGETS.widgetOnloadCallback=(type,listings)=>{if(type==='listings' && Array.isArray(listings) && !listings.length){ready=true;empty=true;send('empty');}};
 new MutationObserver(()=>{
  const cards=[...document.querySelectorAll('.grid-view-item')];
- for(const card of cards){
-  const link=card.querySelector('a[href]'),address=card.querySelector('.gallery-card-b-address-block');
-  if(!link || !address)continue;
-  link.target='_blank';link.rel='noopener';
-  link.setAttribute('aria-label','View '+address.textContent.trim()+' property details (opens in a new tab)');
-  const map=card.querySelector('button.card-icon');if(map)map.setAttribute('aria-label','Switch property photo and map');
-  if(!card.querySelector('.gallery-detail-link')){const detail=document.createElement('a');detail.href=link.href;detail.className='gallery-detail-link';detail.target='_blank';detail.rel='noopener';detail.textContent='View property details ↗';detail.setAttribute('aria-label',link.getAttribute('aria-label'));card.querySelector('.gallery-card-b').append(detail);}
- }
+ cards.forEach(decorateListingCard);
  // Group only this verified cross-listed property; never infer identity from photos or addresses.
  const findCard=id=>cards.find(card=>[...card.querySelectorAll('a[href]')].some(a=>new URL(a.href).pathname==='/search/detail/'+id));
  const land=findCard('210989090'),commercial=findCard('210973857');
@@ -45,12 +44,13 @@ new MutationObserver(()=>{
   const primary=land.querySelector('.gallery-detail-link');
   let alternate=land.querySelector('[data-commercial-details]');
   if(commercial && primary){
-   if(primary.textContent!=='Land listing details ↗'){primary.textContent='Land listing details ↗';primary.setAttribute('aria-label','East Yacolt Road land listing details (opens in a new tab)');}
-   if(!alternate){alternate=document.createElement('a');alternate.className='gallery-detail-link';alternate.target='_blank';alternate.rel='noopener';alternate.dataset.commercialDetails='';alternate.textContent='Commercial listing details ↗';alternate.setAttribute('aria-label','East Yacolt Road commercial listing details (opens in a new tab)');land.querySelector('.gallery-card-b').append(alternate);}
+   if(primary.textContent!=='Land listing details ↗')primary.textContent='Land listing details ↗';
+   primary.setAttribute('aria-label','Land listing details ↗ for East Yacolt Road (opens in a new tab)');
+   if(!alternate){alternate=document.createElement('a');alternate.className='gallery-detail-link';alternate.target='_blank';alternate.rel='noopener';alternate.dataset.commercialDetails='';alternate.textContent='Commercial listing details ↗';alternate.setAttribute('aria-label','Commercial listing details ↗ for East Yacolt Road (opens in a new tab)');land.querySelector('.gallery-card-b').append(alternate);}
    alternate.href=commercial.querySelector('a[href]').href;
   }else{
    if(alternate)alternate.remove();
-   if(primary && primary.textContent!=='View property details ↗')primary.textContent='View property details ↗';
+   if(primary && primary.textContent!=='View property details ↗'){primary.textContent='View property details ↗';decorateListingCard(land);}
   }
  }
  if(cards.length && (!ready || empty)){ready=true;empty=false;send('ready');}

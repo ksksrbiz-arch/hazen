@@ -1,0 +1,174 @@
+@media screen {
+  .realty-site {
+    --card-rest: 0 0 0 1px #173e3014, 0 3px 10px #14352a0c;
+    --card-raised: 0 0 0 1px #44695878, 0 8px 20px #14352a1c;
+  }
+
+  .realty-site :is(.home-paths a, .fishing-card a, .area-card) {
+    box-shadow: var(--card-rest);
+  }
+
+  .realty-site :is(.home-paths a, .fishing-card a, .area-card, .home-tool-links a, .outdoor-hero-actions a, .brad-call, .guide-theme-toggle):focus-visible {
+    outline: 3px solid #0c604f;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff8df;
+  }
+
+  .brad-intro, .brad-river {
+    box-shadow: var(--card-rest);
+  }
+
+  .guide-related-heading {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+    min-height: 0;
+    margin-bottom: 14px;
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .guide-related-heading h2 { margin: 0; }
+  .field-guide-related .guide-related-heading a {
+    align-items: center;
+    min-height: 44px;
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .guide-reading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    margin-top: 10px;
+  }
+
+  .guide-reading-actions .field-guide-jump {
+    margin: 0;
+  }
+
+  .guide-theme-toggle {
+    min-height: 44px;
+    padding: 7px 14px;
+    border: 1px solid #829e97;
+    border-radius: 999px;
+    background: #123b3c;
+    color: #fff;
+    font: inherit;
+    font-size: .88rem;
+    cursor: pointer;
+  }
+
+  .guide-theme-toggle[aria-pressed="true"] {
+    background: #f3d595;
+    border-color: #f3d595;
+    color: #17332e;
+  }
+
+  .guide-progress {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    height: 3px;
+    margin-bottom: -3px;
+    pointer-events: none;
+  }
+
+  .guide-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #9b6c1f;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .field-guide-contents a[aria-current="location"] {
+    padding-inline-start: 9px;
+    box-shadow: inset 3px 0 currentColor;
+    text-decoration-thickness: 2px;
+    font-weight: 700;
+  }
+
+  .night-reading {
+    --guide-ink: #edf3e9;
+    --guide-muted: #bed0c5;
+    --guide-line: #496052;
+    background: #132720;
+  }
+
+  .night-reading .guide-progress span {
+    background: #f2ce82;
+  }
+
+  .night-reading :is(.field-guide-facts > div, .field-guide-checklist, .field-guide-source-links, .field-guide-related a) {
+    background: #203a30;
+  }
+
+  .night-reading :is(.field-guide-facts dt, .field-guide-contents a, .field-guide-source-links a, .field-guide-related a) {
+    color: #e7d195;
+  }
+
+  .night-reading .field-guide-related a:hover {
+    background: #304b3e;
+  }
+}
+
+@media screen and (hover: hover) and (pointer: fine) {
+  .realty-site :is(.home-paths a, .fishing-card a, .area-card):hover {
+    box-shadow: var(--card-raised);
+  }
+}
+
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .realty-site :is(.home-paths a, .fishing-card a, .area-card) {
+    transition: transform 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .realty-site :is(.home-paths a, .fishing-card a, .area-card):hover {
+    transform: translateY(-2px);
+  }
+
+  .realty-site :is(.home-path-arrow, .home-tool-links b, .outdoor-hero-actions a span, .field-guide-jump span) {
+    display: inline-flex;
+    transition: transform 160ms ease-out;
+  }
+
+  .realty-site :is(.home-paths a:hover .home-path-arrow, .home-tool-links a:hover b, .outdoor-hero-primary:hover span) {
+    transform: translateX(3px);
+  }
+
+  .realty-site :is(.field-guide-jump:hover span, .outdoor-hero-secondary:hover span) {
+    transform: translateY(3px);
+  }
+
+  .realty-site :is(.home-paths a, .fishing-card a, .area-card):active {
+    transform: translateY(0);
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .realty-site .fishing-card a img, .realty-site .area-card img, .realty-site .area-card:hover {
+    scale: none;
+    transform: none;
+  }
+  .guide-progress {
+    display: none;
+  }
+}
+
+@media print {
+  .guide-theme-toggle, .guide-progress {
+    display: none;
+  }
+}

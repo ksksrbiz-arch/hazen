@@ -43,10 +43,13 @@ test('cross-listed Yacolt shares one card and follows provider changes', async (
   await page.goto('/listing-widget/');
   await expect(page.locator('.grid-view-item:visible')).toHaveCount(2);
   await expect(
-    page.getByRole('link', {name: 'East Yacolt Road commercial listing details (opens in a new tab)', exact: true})
+    page.getByRole('link', {
+      name: 'Commercial listing details ↗ for East Yacolt Road (opens in a new tab)',
+      exact: true
+    })
   ).toHaveAttribute('href', /210973857/);
   await expect(
-    page.getByRole('link', {name: 'East Yacolt Road land listing details (opens in a new tab)', exact: true})
+    page.getByRole('link', {name: 'Land listing details ↗ for East Yacolt Road (opens in a new tab)', exact: true})
   ).toHaveAttribute('href', /210989090/);
   await page.evaluate(() => window.renderGallery(['210973857', '205684283']));
   await expect(page.locator('.grid-view-item:visible')).toHaveCount(2);
@@ -93,11 +96,13 @@ test('listing detail links retain native new-tab browser behavior', async ({page
   await page.route('https://bradhazen.realtypronw.net/build/js/widgets-1.0.0.js', route =>
     route.fulfill({
       contentType: 'text/javascript',
-      body: `document.querySelector('.YLOPO_resultsWidget').innerHTML='<div class="grid-view-item"><div class="gallery-card-b"><a href="https://bradhazen.realtypronw.net/search/detail/210989090"><span class="gallery-card-b-address-block">Test property</span></a></div></div>';`
+      body: `document.querySelector('.YLOPO_resultsWidget').innerHTML='<div class="grid-view-item"><div class="gallery-card-b"><a href="https://bradhazen.realtypronw.net/search/detail/210989090"><span class="listing-status-flag">Featured</span></a><span class="gallery-card-b-address-block">Test property</span></div></div>';`
     })
   );
   await page.goto('/listing-widget/');
   const link = page.locator('.gallery-detail-link');
+  await expect(link).toHaveAccessibleName(/View property details.*Test property/);
+  await expect(page.locator('.gallery-card-b a').first()).toHaveAccessibleName(/Featured.*Test property/);
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', 'noopener');
   const popup = page.waitForEvent('popup');

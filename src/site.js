@@ -872,3 +872,60 @@ if (shotPlan) {
   shotPlan.addEventListener('change', update);
   update();
 }
+
+const fieldGuide = document.querySelector('.field-guide');
+if (fieldGuide) {
+  const themeButton = fieldGuide.querySelector('.guide-theme-toggle');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  let choice;
+  try {
+    choice = localStorage.getItem('hazen-guide-theme');
+  } catch {}
+  function applyGuideTheme() {
+    const dark = choice === 'dark' || (choice !== 'light' && systemDark.matches);
+    fieldGuide.classList.toggle('night-reading', dark);
+    themeButton.setAttribute('aria-pressed', String(dark));
+  }
+  applyGuideTheme();
+  themeButton.hidden = false;
+  systemDark.addEventListener('change', applyGuideTheme);
+  themeButton.addEventListener('click', () => {
+    choice = fieldGuide.classList.contains('night-reading') ? 'light' : 'dark';
+    applyGuideTheme();
+    try {
+      localStorage.setItem('hazen-guide-theme', choice);
+    } catch {}
+  });
+
+  const progress = fieldGuide.querySelector('.guide-progress');
+  const fill = progress.firstElementChild;
+  const contents = [...fieldGuide.querySelectorAll('.field-guide-contents a')].map(link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))
+  }));
+  let activeLink;
+  let scheduled = false;
+  function updateReadingPosition() {
+    scheduled = false;
+    const bounds = fieldGuide.getBoundingClientRect();
+    const fraction = Math.min(1, Math.max(0, -bounds.top / Math.max(1, bounds.height - innerHeight)));
+    fill.style.transform = 'scaleX(' + fraction + ')';
+    const threshold = Math.min(180, innerHeight * 0.3);
+    const current = contents.findLast(item => item.section.getBoundingClientRect().top <= threshold)?.link;
+    if (current !== activeLink) {
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    }
+  }
+  function scheduleReadingPosition() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(updateReadingPosition);
+  }
+  progress.hidden = false;
+  updateReadingPosition();
+  window.addEventListener('scroll', scheduleReadingPosition, {passive: true});
+  window.addEventListener('resize', scheduleReadingPosition);
+  new ResizeObserver(scheduleReadingPosition).observe(fieldGuide);
+}

@@ -1,0 +1,712 @@
+.realty-site {
+  --home-ink: #183731;
+  --home-muted: #47615a;
+  --home-paper: #faf8f2;
+  --home-line: #dce3d8;
+  --home-accent: #f7d591;
+  --home-gutter: clamp(14px, 4vw, 56px);
+  --home-radius: clamp(16px, 2.1vw, 30px);
+  --home-display: Georgia, 'Times New Roman', serif;
+}
+
+.home-page {
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.realty-site body > header.public-header {
+  position: relative;
+  min-height: 72px;
+  padding: 12px var(--home-gutter);
+  gap: 16px;
+  border-bottom: 1px solid var(--home-line);
+  background: #fff;
+  color: var(--home-ink);
+}
+
+.realty-site .public-header .agent-name {
+  color: var(--home-ink);
+  font: 700 clamp(21px, 2.1vw, 30px)/1.1 var(--home-display);
+  letter-spacing: .01em;
+}
+
+.realty-site .public-header .brokerage {
+  color: var(--home-muted);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+.realty-site .desktop-nav {
+  gap: clamp(10px, 1.45vw, 23px);
+}
+
+.realty-site .desktop-nav a {
+  white-space: nowrap;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.realty-site .desktop-nav a:hover {
+  color: #775119;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.realty-site .desktop-nav a[href="/contact/"],
+.realty-site .mobile-nav summary {
+  padding: 9px 15px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: #edf2e8;
+  color: var(--home-ink);
+}
+
+.realty-site .mobile-nav nav {
+  margin-top: 7px;
+  border-radius: 14px !important;
+}
+
+.realty-site .skip:focus {
+  z-index: 6;
+}
+
+.home-page main .outdoor-hero {
+  width: min(1500px, calc(100% - 2 * var(--home-gutter)));
+  min-height: clamp(440px, 36vw, 560px);
+  margin: clamp(12px, 1.7vw, 24px) auto 0;
+  padding: clamp(32px, 4.8vw, 68px);
+  place-items: center start;
+  overflow: hidden;
+  border-radius: var(--home-radius);
+  background: #1c3736;
+  text-align: left;
+}
+
+.home-page main .outdoor-hero::after {
+  background: linear-gradient(90deg, #102724f0, #152c28b8 48%, #132a2733 80%, #132a2722);
+}
+
+.home-page main .outdoor-hero .hero-image img {
+  object-position: center 56%;
+}
+
+.home-page main .outdoor-hero h1 {
+  max-width: none;
+  margin: 0 0 20px;
+  font: 400 clamp(55px, 6.7vw, 106px)/.99 var(--home-display);
+  letter-spacing: -.055em;
+  text-wrap: initial;
+}
+
+.home-page .outdoor-hero h1 em {
+  color: var(--home-accent);
+}
+
+.home-page main .outdoor-hero .hero-content > p {
+  margin-inline: 0;
+  letter-spacing: 0;
+}
+
+.home-page main .outdoor-hero .hero-content > .outdoor-hero-kicker {
+  margin-bottom: 18px;
+  color: var(--home-accent);
+  font-size: .76rem;
+  letter-spacing: .14em;
+}
+
+.home-page main .outdoor-hero .hero-content > .outdoor-hero-intro {
+  max-width: 42ch;
+  margin-bottom: 26px;
+  color: #fff;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.55;
+}
+
+.home-page .outdoor-hero-actions a,
+.home-page .fishing-property-links a,
+.home-page .fishing-section-heading > a,
+.home-page main .button {
+  border-radius: 999px;
+}
+
+.home-page .outdoor-hero-primary,
+.home-page .fishing-property-links a:first-child {
+  background: var(--home-accent);
+  color: #192f2a;
+}
+
+.home-page .outdoor-hero-primary:hover,
+.home-page .fishing-property-links a:first-child:hover {
+  background: #ffe4af;
+}
+
+.home-page .outdoor-hero-actions .outdoor-hero-secondary {
+  background: #132c28dd;
+}
+
+.home-page .outdoor-photo-credit {
+  right: 17px;
+  bottom: 12px;
+  background: #19312e;
+}
+
+.home-wrap,
+.home-page .featured-listings,
+.home-page .areas,
+.home-page .seller-feature,
+.home-page .home-agent-card {
+  width: min(1200px, calc(100% - 2 * var(--home-gutter)));
+  max-width: none;
+  margin-inline: auto;
+}
+
+.home-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-block: clamp(12px, 1.6vw, 22px);
+}
+
+.home-paths a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(15px, 2vw, 25px);
+  border: 1px solid var(--home-line);
+  border-radius: 18px;
+  background: #fffdf9;
+  text-decoration: none;
+}
+
+.home-paths a:hover,
+.home-section-heading > a:hover {
+  background: #edf2e8;
+}
+
+.home-paths strong,
+.home-paths a div span {
+  display: block;
+}
+
+.home-paths strong {
+  font: 400 clamp(22px, 2.05vw, 30px)/1.15 var(--home-display);
+}
+
+.home-paths a div span {
+  margin-top: 4px;
+  color: var(--home-muted);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.home-path-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e7eee3;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.home-page .home-outdoors {
+  width: min(1500px, calc(100% - 2 * var(--home-gutter)));
+  margin-inline: auto;
+  padding: clamp(20px, 2.6vw, 38px);
+  border-radius: var(--home-radius);
+  background: #eaf0e7;
+  color: var(--home-ink);
+}
+
+.home-page .fishing-section-wrap {
+  max-width: 1200px;
+}
+
+.home-page .fishing-section-heading {
+  margin-bottom: 22px;
+}
+
+.home-page .fishing-card-grid {
+  gap: 16px;
+}
+
+.home-page .fishing-card a,
+.home-page .fishing-property,
+.home-page .area-card {
+  border-radius: 20px;
+}
+
+.home-page .fishing-card h3,
+.home-page .fishing-property h2,
+.home-page main h2 {
+  font-family: var(--home-display);
+  font-weight: 400;
+}
+
+.home-page .fishing-section-heading h2,
+.home-page .home-section-heading h2,
+.home-page .home-agent h2 {
+  margin: 0 0 8px;
+  font-size: clamp(36px, 4.3vw, 61px);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.home-page .fishing-card a {
+  min-height: 244px;
+}
+
+.home-page .fishing-property {
+  background: #193b33;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 23px;
+  text-align: left;
+}
+
+.home-section-heading > a,
+.home-page .home-agent-actions > a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--home-ink);
+  font-size: .9rem;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.home-section-heading > a {
+  padding: 7px 15px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.home-page .featured-listings,
+.home-page .areas {
+  padding: clamp(26px, 3.5vw, 48px) 0;
+  background: transparent;
+}
+
+.home-page .area-grid {
+  max-width: none;
+  margin-top: 0;
+}
+
+.home-page .home-agent {
+  padding: 0;
+  background: transparent;
+}
+
+.home-page .home-agent-card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(22px, 4vw, 64px);
+  padding: clamp(18px, 3vw, 42px);
+  border: 1px solid var(--home-line);
+  border-radius: var(--home-radius);
+  background: #fffdf9;
+}
+
+.home-page .home-agent .agent-portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6/5;
+  border-radius: max(12px, calc(var(--home-radius) - 6px));
+}
+
+.home-page .home-agent-role {
+  color: var(--home-muted);
+}
+
+.home-page main .button {
+  background: #285246;
+  color: #fff;
+}
+
+.home-page main .button:hover {
+  background: #183b32;
+}
+
+.home-page .seller-feature {
+  margin-top: clamp(24px, 4vw, 48px);
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: var(--home-radius);
+  background: #f2eadb;
+}
+
+.home-page .seller-feature figcaption {
+  color: var(--home-muted);
+}
+
+.home-page .seller-feature img {
+  border-radius: 15px;
+}
+
+.realty-site .mobile-contact a {
+  border-radius: 999px;
+}
+
+.realty-site .mobile-contact a:first-child {
+  border-color: #285246;
+  color: #285246;
+}
+
+.realty-site .mobile-contact a:last-child {
+  background: #285246;
+  color: #fff;
+}
+
+
+.realty-site .desktop-nav a[aria-current] {
+  color: #285246;
+  border-color: #285246;
+}
+
+.home-page .featured-listings .listing-experience {
+  max-width: none;
+  margin-top: 0;
+}
+
+.home-page .seller-feature-copy,
+.home-page .seller-feature ul {
+  text-align: left;
+}
+
+.home-page .seller-feature-copy > p:not(.eyebrow) {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-reach,
+.home-reach-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.home-reach {
+  justify-content: space-between;
+  margin-block: clamp(20px, 3vw, 40px);
+  padding: clamp(22px, 3vw, 42px);
+  border-radius: var(--home-radius);
+  background: var(--home-ink);
+  color: white;
+}
+
+.home-reach h2 {
+  margin: 0;
+  color: white;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.1;
+}
+
+.home-reach p {
+  margin: 8px 0 0;
+}
+
+.home-page .home-reach .button {
+  background: var(--home-accent);
+  color: var(--home-ink);
+}
+
+.home-reach-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+
+@media screen {
+  .realty-site footer .footer-destinations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    column-gap: 14px;
+  }
+
+  .realty-site .footer-destinations h3 {
+    grid-column: 1 / -1;
+  }
+
+  .realty-site .footer-grid .footer-destinations a {
+    min-height: 44px;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .realty-site .inner-hero,
+  .realty-site .field-guide-hero {
+    width: min(1500px, calc(100% - 2 * var(--home-gutter)));
+    margin: clamp(10px, 1.5vw, 20px) auto 0;
+    padding: clamp(26px, 3.8vw, 50px) clamp(18px, 4vw, 64px);
+    border: 0;
+    border-radius: var(--home-radius);
+  }
+
+  .realty-site .outdoor-inner-hero {
+    padding-bottom: 48px;
+  }
+
+  .realty-site .inner-hero h1,
+  .realty-site .field-guide h1 {
+    font-family: var(--home-display);
+    font-weight: 400;
+    letter-spacing: -.035em;
+  }
+
+  .realty-site .field-guide {
+    padding-top: 1px;
+  }
+
+  .realty-site .inner-content {
+    padding-top: clamp(18px, 2vw, 32px);
+  }
+}
+
+@media (max-width: 1080px) {
+  .realty-site .desktop-nav {
+    display: none;
+  }
+
+  .realty-site .mobile-nav {
+    position: relative;
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .realty-site body > header.public-header {
+    min-height: 68px;
+  }
+
+  .home-page main .outdoor-hero {
+    min-height: 390px;
+    padding: 34px clamp(17px, 5vw, 40px) 62px;
+  }
+
+  .home-page main .outdoor-hero::after {
+    background: linear-gradient(90deg, #112824ed, #112824a1 68%, #11282470);
+  }
+
+  .home-page main .outdoor-hero h1 {
+    font-size: clamp(40px, 8.1vw, 62px);
+  }
+
+  .home-page .home-outdoors {
+    padding: 21px max(14px, 3.2vw);
+  }
+
+  .home-paths {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .home-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-page .home-agent-card {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .home-agent .agent-portrait {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 420px) {
+  .realty-site .public-header .brokerage {
+    font-size: 9px;
+  }
+
+  .home-page main .outdoor-hero h1 {
+    font-size: clamp(35px, 10vw, 43px);
+  }
+
+  .home-page .outdoor-hero-actions {
+    max-width: 290px;
+  }
+
+  .home-page .fishing-section-heading > a {
+    flex: auto;
+  }
+}
+
+/* Keep the town name on its photo so each choice is visible at a glance. */
+.realty-site .area-grid {
+  gap: clamp(8px, 1.2vw, 16px);
+}
+
+.realty-site .area-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: 130px;
+  aspect-ratio: 1.85;
+  border: 0;
+  border-radius: clamp(12px, 1.6vw, 20px);
+  background: #294038;
+}
+
+.realty-site .area-card img,
+.realty-site .area-card::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.realty-site .area-card::after {
+  content: '';
+  background: linear-gradient(0deg, #102821f5, #102821a8 30%, transparent 74%);
+  pointer-events: none;
+}
+
+.realty-site .area-card span {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 5px;
+  padding: clamp(12px, 1.7vw, 23px);
+  background: transparent;
+  color: #fff;
+  font: 400 clamp(19px, 2.2vw, 32px)/1.07 var(--home-display);
+  letter-spacing: -.025em;
+}
+
+.area-card span b,
+.home-tool-links b {
+  font: 500 18px/1.2 system-ui, sans-serif;
+}
+
+.home-toolkit {
+  padding-block: 8px clamp(16px, 3vw, 40px);
+}
+
+.home-tool-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #c3cec2;
+}
+
+.home-tool-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  color: var(--home-ink);
+  text-decoration: none;
+}
+
+.home-tool-links a + a {
+  border-left: 1px solid #c3cec2;
+}
+
+.home-tool-links strong,
+.home-tool-links span {
+  display: block;
+}
+
+.home-tool-links strong {
+  font: 400 clamp(21px, 2vw, 29px)/1.2 var(--home-display);
+}
+
+.home-tool-links span {
+  margin-top: 4px;
+  color: var(--home-muted);
+  font-size: .925rem;
+  line-height: 1.45;
+}
+
+.home-tool-links a:hover strong,
+.area-card:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .realty-site .area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .realty-site .area-card {
+    min-height: 114px;
+    aspect-ratio: 1.36;
+  }
+
+  .home-tool-links {
+    grid-template-columns: 1fr;
+  }
+
+  .home-tool-links a {
+    padding: 14px 4px;
+  }
+
+  .home-tool-links a + a {
+    border-left: 0;
+    border-top: 1px solid #c3cec2;
+  }
+
+  .home-page .fishing-card:not(:first-child) a {
+    display: grid;
+    grid-template-columns: clamp(62px, 21vw, 135px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    padding: 0 12px 0 0;
+    min-height: 0;
+    color: var(--home-ink);
+    background: #fffdf8;
+    border: 1px solid var(--home-line);
+    border-radius: 15px;
+  }
+
+  .home-page .fishing-card:not(:first-child) a::after {
+    display: none;
+  }
+
+  .home-page .fishing-card:not(:first-child) img {
+    position: static;
+    z-index: auto;
+    align-self: stretch;
+    min-height: 100%;
+    height: 0;
+  }
+
+  .home-page .fishing-card:not(:first-child) .fishing-card-copy {
+    align-self: center;
+    padding-block: 14px;
+  }
+
+  .home-page .fishing-card:not(:first-child) h3 {
+    margin-bottom: 4px;
+    font-size: clamp(20px, 4vw, 26px);
+  }
+
+  .home-page .fishing-card:not(:first-child) .fishing-kicker {
+    margin-bottom: 4px;
+    color: var(--home-muted);
+    font-size: .68rem;
+  }
+
+  .home-page .fishing-card:not(:first-child) p:not(.fishing-kicker) {
+    margin: 0;
+    font-size: .875rem;
+  }
+
+  .home-page .fishing-card:not(:first-child) .fishing-card-action {
+    display: none;
+  }
+}

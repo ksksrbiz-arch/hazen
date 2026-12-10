@@ -1,7 +1,9 @@
+import {listingCardClient} from './listing-card-client.js';
 import {listingAnalyticsClient} from './listing-analytics.js';
 // Literal browser source: bundler helpers must not leak into the isolated frame.
 export const searchWidgetClient = `(function searchWidgetClient() {
   ${listingAnalyticsClient}
+  ${listingCardClient}
   const form = document.querySelector('#search-filters');
   const results = document.querySelector('#search-results');
   const status = document.querySelector('#search-status');
@@ -35,27 +37,7 @@ export const searchWidgetClient = `(function searchWidgetClient() {
     timer = setTimeout(failed, 15000);
   };
   const decorate = () => {
-    for (const card of results.querySelectorAll('.grid-view-item')) {
-      const link = card.querySelector('a[href]');
-      const address = card.querySelector('.gallery-card-b-address-block');
-      if (!link || !address) continue;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      const label = address.textContent.trim();
-      link.setAttribute('aria-label', \`View \${label} details (opens in a new tab)\`);
-      const map = card.querySelector('button.card-icon');
-      if (map) map.setAttribute('aria-label', \`Switch photo and map for \${label}\`);
-      if (!card.querySelector('.gallery-detail-link')) {
-        const detail = document.createElement('a');
-        detail.href = link.href;
-        detail.target = '_blank';
-        detail.rel = 'noopener';
-        detail.className = 'gallery-detail-link';
-        detail.textContent = 'View property details ↗';
-        detail.setAttribute('aria-label', link.getAttribute('aria-label'));
-        card.querySelector('.gallery-card-b').append(detail);
-      }
-    }
+    results.querySelectorAll('.grid-view-item').forEach(decorateListingCard);
   };
   new MutationObserver(() => {
     decorate();

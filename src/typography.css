@@ -24,6 +24,7 @@ button,input,select,textarea{font-family:var(--font-body)}
  .reading-sections .content-section{max-width:760px}
  .reading-sections .content-section p{max-width:70ch}
  .resource-card p,.home-preparation-heading p,.home-preparation-grid p,.worksheet-toolbar p,.worksheet-card>p,.photo-guide p,.photo-guide li,.photo-shot-grid li,.collection-next-steps p,.seller-conversation a p,.seller-marketing-link p,.faq-section .faq-intro,.faq-section details p,.inquiry-intro>p:not(.eyebrow),.agent-public-profiles p:not(.eyebrow){font-size:16px;line-height:1.75;color:#46515b}
+ .photo-guide-intro p{color:inherit}
  .resource-type,.resource-group>.eyebrow,.resource-next .eyebrow,.faq-heading-row .eyebrow,.home-preparation-heading .eyebrow,.inquiry-intro>.eyebrow,.worksheet-number{font-size:12px;letter-spacing:.07em}
  .worksheet-card label{font-size:16px;line-height:1.65}
  .worksheet-actions button,.worksheet-actions a,.worksheet-topic-nav a,.worksheet-progress-panel .worksheet-progress,.resource-action,.resource-next a,.home-preparation-heading>a,.page-sections a,.faq-section summary,.faq-heading-row button,.related-communities a{font-size:14px;line-height:1.65}

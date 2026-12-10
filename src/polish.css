@@ -64,7 +64,7 @@ footer .analytics-settings{background:transparent;color:inherit;font-size:13px}
 @media screen {
  :root{--surface-warm:#f7f6f0;--surface-line:#dbe2dc;--brand-deep:#173f47;--card-shadow:0 12px 32px #173f470b}
  body:not(.studio-body){color:#243b40}
- body>header:not(.studio-header):not(.agent-login-header):not(.recovery-header){border-bottom:1px solid #ffffff26;background:linear-gradient(180deg,#102932e8,#10293288)}
+ body>header.public-header{border-bottom:1px solid #ffffff26;background:linear-gradient(180deg,#102932e8,#10293288)}
  .desktop-nav a{font-size:13px;letter-spacing:.025em}
  .desktop-nav a[aria-current]{color:#f2cf7c;border-bottom:2px solid #f2cf7c}
  .mobile-nav nav a[aria-current]{background:#f5eddc;color:#173f47;font-weight:700}
