@@ -226,7 +226,9 @@ const css = fingerprint(
     '\n' +
     (await readFile(path.join(root, 'src/home.css'), 'utf8')) +
     '\n' +
-    (await readFile(path.join(root, 'src/about.css'), 'utf8'))
+    (await readFile(path.join(root, 'src/about.css'), 'utf8')) +
+    '\n' +
+    (await readFile(path.join(root, 'src/motion.css'), 'utf8'))
 );
 const cssName = 'styles.' + createHash('sha256').update(css).digest('hex').slice(0, 12) + '.css';
 await writeFile(path.join(root, 'dist', cssName), css);

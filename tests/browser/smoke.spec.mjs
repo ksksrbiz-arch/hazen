@@ -92,9 +92,11 @@ test('mobile menu links navigate when clicked with the mouse', async ({page}) =>
 test('mobile menu closes on outside click and when keyboard focus leaves it', async ({page}) => {
   await page.setViewportSize({width: 390, height: 800});
   await page.goto('/');
+  const startURL = page.url();
   const menu = page.locator('details.mobile-nav');
   await menu.locator('summary').click();
-  await page.mouse.click(20, 700);
+  await page.locator('header.public-header').click({position: {x: 2, y: 2}});
+  await expect(page).toHaveURL(startURL);
   await expect(menu).toHaveJSProperty('open', false);
   await menu.locator('summary').focus();
   await page.keyboard.press('Enter');

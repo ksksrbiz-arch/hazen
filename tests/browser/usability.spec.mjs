@@ -56,3 +56,22 @@ test('community comparison enforces the limit and clear restores all choices', a
   await expect(page.locator('[data-compare-card]:visible')).toHaveCount(0);
   await expect(page.locator('[data-compare-contact]')).toBeHidden();
 });
+
+test('guide reading mode follows the system and remembers an explicit choice across guides', async ({page}) => {
+  await page.emulateMedia({colorScheme: 'dark', reducedMotion: 'reduce'});
+  await page.goto('/fishing-with-brad/columbia-river-salmon/');
+  const toggle = page.getByRole('button', {name: 'Night reading'});
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.guide-progress')).toBeHidden();
+  await toggle.click();
+  await page.goto('/homes-with-boat-storage/');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  const link = page.locator('.field-guide-contents a[href="#common-questions"]');
+  await link.click();
+  await expect(link).toHaveAttribute('aria-current', 'location');
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await expect(page.locator('.guide-progress')).toBeVisible();
+  await expect
+    .poll(() => page.locator('.guide-progress span').evaluate(el => el.getBoundingClientRect().width))
+    .toBeGreaterThan(30);
+});

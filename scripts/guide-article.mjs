@@ -23,6 +23,7 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
       .join('')}</ul>`;
 
   return `<article class="field-guide">
+    <div class="guide-progress" aria-hidden="true" hidden><span></span></div>
     <section class="field-guide-hero">
       <div class="field-guide-hero-inner">
         <div class="field-guide-hero-copy">
@@ -31,7 +32,8 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
           <h1>${e(guide.title)}</h1>
           <p class="field-guide-intro">${e(guide.intro)}</p>
           <p class="field-guide-byline"><a href="/about/">Brad Hazen Real Estate</a> <span aria-hidden="true">·</span> Updated <time datetime="${guideReviewDate}">${reviewedDate}</time></p>
-          <a class="field-guide-jump" href="#${propertyGuide ? 'measure-the-rig' : 'guide-start'}">${propertyGuide ? 'Start with the measurements' : 'Start planning your trip'} <span aria-hidden="true">↓</span></a>
+          <div class="guide-reading-actions"><a class="field-guide-jump" href="#${propertyGuide ? 'measure-the-rig' : 'guide-start'}">${propertyGuide ? 'Start with the measurements' : 'Start planning your trip'} <span aria-hidden="true">↓</span></a>
+          <button class="guide-theme-toggle" type="button" aria-pressed="false" hidden>Night reading</button></div>
         </div>
         ${figure(hero, true)}
       </div>
@@ -41,7 +43,7 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
         ${guide.facts.map(([term, value]) => `<div><dt>${e(term)}</dt><dd>${e(value)}</dd></div>`).join('')}
       </dl>
       <div class="field-guide-layout">
-        <nav class="field-guide-contents" aria-label="In this guide">
+        <nav class="field-guide-contents" id="guide-contents" aria-label="In this guide">
           <p>In this guide</p>
           <ul>${sections.map(section => `<li><a href="#${section.id}">${e(section.title)}</a></li>`).join('')}
           <li><a href="#common-questions">Common questions</a></li>
@@ -90,7 +92,7 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
         </div>
       </div>
       <section id="related-guides" class="field-guide-related">
-        <h2>Related guides</h2>
+        <header class="guide-related-heading"><h2>Related guides</h2><a href="#guide-contents">Back to contents <span aria-hidden="true">↑</span></a></header>
         <div>${related.map(([slug, target]) => `<a href="/${e(slug)}/">${e(target.title)} <span aria-hidden="true">→</span></a>`).join('')}</div>
       </section>
       ${

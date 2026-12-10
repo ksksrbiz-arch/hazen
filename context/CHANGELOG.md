@@ -354,3 +354,7 @@ Rewrote the About page in the first person and connected Brad’s separately con
 ## December 9, 2026 — Review branch browser QA
 
 Corrected the listing-photo guide’s low-contrast introduction and added the route to the browser accessibility suite. Checked the featured gallery and the Yacolt detail on the deployed review site.
+
+## December 9, 2026 — Motion, depth and live listing accessibility
+
+Added pointer and keyboard feedback to property and fishing cards. The four long field guides show reading progress and the current section, and offer a night palette that follows the system until the visitor chooses one. Reduced motion and print receive separate treatments. The two Realty Pro widgets now share accessible card labels and legible location text.

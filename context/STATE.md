@@ -13,6 +13,8 @@ The review branch now has a first-person Meet Brad page linking his Clark County
 
 The photo guide’s introduction now uses light text on its dark panel, with the page included in the automated accessibility checks. A live preview visit confirmed that Brad’s featured listings render and the Yacolt detail opens on Realty Pro.
 
+Field guides include optional night reading and section tracking. The property, fishing and community cards provide focus and hover feedback with reduced-motion support. Featured and market results use a shared label treatment for loaded listing cards.
+
 ## Search visibility review branch — December 9
 
 - Crawled the live sitemap before changes. All 26 entries returned HTTP 200 at their canonical URLs with indexing allowed. Preview robots disallowed crawling.
