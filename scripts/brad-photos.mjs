@@ -1,0 +1,88 @@
+import {escapeHTML as e} from './collections.mjs';
+
+const images = {
+  'battle-ground-home': [
+    600,
+    450,
+    'The gabled home Brad built, viewed from the front lawn',
+    'The home I built on two acres in Battle Ground about 30 years ago.'
+  ],
+  'boat-salmon': [
+    450,
+    600,
+    'Brad aboard a fishing boat holding up two salmon',
+    'Two salmon aboard the boat in a photo from Brad’s fishing trips.'
+  ],
+  'lewis-river-salmon': [
+    450,
+    600,
+    'Brad with a fish beside a wooded riverbank',
+    'A spring trip on the North Fork Lewis River.'
+  ],
+  'salmon-closeup': [
+    600,
+    450,
+    'Brad holds up a salmon aboard a boat',
+    'A closer view of a salmon Brad brought aboard.'
+  ],
+  'columbia-river-salmon': [
+    450,
+    600,
+    'Brad holding a salmon on the Columbia River',
+    'Fall salmon fishing on the Columbia above Bonneville Dam.'
+  ],
+  'river-boat-catch': [
+    450,
+    600,
+    'Brad holding a catch on a boat under a cloudy sky',
+    'A catch aboard the boat on one of Brad’s trips.'
+  ],
+  'cabin-boat-trailer': [
+    600,
+    450,
+    'A cabin boat seen from the bow on its trailer',
+    'The bow, trailer tongue and equipment above the cabin all affect the space a boat needs.'
+  ],
+  duckworth: [
+    600,
+    450,
+    'The stern of Brad’s Duckworth Pacific Navigator on a trailer',
+    'The 20-foot Duckworth Brad used below Bonneville Dam, with the motor and trailer in view.'
+  ],
+  'newport-halibut-side': [
+    450,
+    600,
+    'Side view of Brad holding a large halibut on deck',
+    'Brad aboard the boat with his halibut off Newport, Oregon.'
+  ],
+  'newport-halibut': [
+    450,
+    600,
+    'Brad holding a large Pacific halibut offshore',
+    'Brad reported a 55-pound halibut about 25 miles off Newport, Oregon.'
+  ],
+  'buoy-10-marina': [
+    825,
+    1100,
+    'Brad aboard a boat at a marina with a bright orange vessel behind him',
+    'From Brad’s Buoy 10 fishing photos near the mouth of the Columbia.'
+  ],
+  'buoy-10-salmon': [
+    600,
+    450,
+    'Brad displaying a salmon horizontally with blue water behind him',
+    'A salmon from one of Brad’s Buoy 10 trips.'
+  ]
+};
+
+export function bradPhoto(key) {
+  const [width, height, alt, caption] = images[key];
+  return `<figure class="brad-field-photo">
+    <img src="/assets/brad-${e(key)}.webp" width="${width}" height="${height}" alt="${e(alt)}" loading="lazy" decoding="async">
+    <figcaption>${e(caption)} <span>Photo supplied by Brad Hazen</span></figcaption>
+  </figure>`;
+}
+
+export function bradPhotos(keys) {
+  return keys.length === 1 ? bradPhoto(keys[0]) : `<div class="brad-field-pair">${keys.map(bradPhoto).join('')}</div>`;
+}

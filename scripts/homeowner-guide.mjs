@@ -35,6 +35,7 @@ export const homeownerPage = {
       {
         id: 'start-at-the-road',
         title: 'Start where the driveway meets the road',
+        fieldPhotos: ['battle-ground-home'],
         paragraphs: [
           'I spent more than 22 years as a Clark County review engineer and have more than 22 years of land surveying experience. A line across a drawing might indicate access. Standing in the driveway, you’ll have different questions. Can two cars pass? Who orders gravel? If a delivery truck needs to turn around, whose ground is it using?',
           'Picture coming home in the dark with a car behind you while someone is opening the gate. Walk that stretch. If neighbors share it, ask the seller for the recorded easement and any road maintenance agreement. Have the title company identify the recorded documents and take questions about their meaning to a real estate attorney.',

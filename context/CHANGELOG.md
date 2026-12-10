@@ -386,3 +386,7 @@ Replaced each service-page opening with a full-width regional photograph, a shor
 ## December 9, 2026 — Homeowner guide, service pages and Field Notes release
 
 Merged PR #41 and deployed the Buy, Sell and Home Value pages and the Battle Ground homeowner guide. Applied the newsletter schema to a dedicated production D1 database and connected it to the Pages project. Verified separate production and preview newsletter bindings and preserved listing storage and editor settings.
+
+## December 9, 2026 — Brad’s photo release
+
+Keith approved PR #42 for main. Added 12 of Brad’s photos to eight public pages, with captions tied to the fishing guides, boat-storage measurements and Battle Ground acreage advice. Verified all photos on the reviewed preview and checked the placements at four screen widths.

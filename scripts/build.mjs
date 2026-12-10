@@ -1,3 +1,4 @@
+import {bradPhoto} from './brad-photos.mjs';
 import {brokerageMark, licenseLookup, listingSourceNote} from './broker-sources.mjs';
 import {homeownerPage} from './homeowner-guide.mjs';
 import {serviceBody} from './service-pages.mjs';
@@ -132,7 +133,7 @@ const communityLinks = page =>
     : '';
 const pageSections = page =>
   page.sections.length
-    ? `<div class="reading-sections">${page.sections.map(([title, text, source], i) => `<article class="content-section" id="guide-section-${i + 1}"><h2>${e(title)}</h2><p>${e(text)}</p>${source ? `<p class="guide-citation"><a href="${e(source)}" target="_blank" rel="noopener noreferrer">Official source for this section ↗</a></p>` : ''}</article>`).join('')}</div>`
+    ? `<div class="reading-sections">${page.sections.map(([title, text, source], i) => `<article class="content-section" id="guide-section-${i + 1}"><h2>${e(title)}</h2><p>${e(text)}</p>${page.slug === 'communities/battle-ground' && i === page.sections.length - 1 ? bradPhoto('battle-ground-home') : ''}${source ? `<p class="guide-citation"><a href="${e(source)}" target="_blank" rel="noopener noreferrer">Official source for this section ↗</a></p>` : ''}</article>`).join('')}</div>`
     : '';
 const pageLinks = page =>
   page.slug === 'listing-marketing'
