@@ -25,11 +25,7 @@ export const homeownerPage = {
     description:
       'Brad Hazen built his own home in Battle Ground. Walk a Clark County property with him and learn what to check about water, access, permits and upkeep.',
     jump: ['start-at-the-road', 'Walk the property with me'],
-    related: [
-      ['communities/battle-ground/', 'Explore the Battle Ground area'],
-      ['buyer-checklist/', 'Take your questions to a showing'],
-      ['contact/#inquiry', 'Ask me about a property']
-    ],
+    related: [],
     facts: [
       ['Before the visit', 'Bring the listing, the parcel number and one thing you hope to do with the land.'],
       ['On the walk', 'Start at the road. Follow the driveway and look for where rainwater goes.'],

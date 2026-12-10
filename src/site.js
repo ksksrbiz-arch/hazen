@@ -1,3 +1,16 @@
+const serviceBar = document.querySelector('.service-mobile-action');
+if (serviceBar && 'IntersectionObserver' in window) {
+  const hero = document.querySelector('.service-hero'),
+    inquiryPanel = document.querySelector('#inquiry');
+  const update = () => {
+    serviceBar.hidden =
+      hero.getBoundingClientRect().bottom > 0 || inquiryPanel.getBoundingClientRect().top < innerHeight;
+  };
+  const observer = new IntersectionObserver(update);
+  observer.observe(hero);
+  observer.observe(inquiryPanel);
+}
+
 const menu = document.querySelector('.mobile-nav');
 if (menu) {
   document.addEventListener('keydown', event => {

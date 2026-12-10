@@ -55,7 +55,7 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
           <p>In this guide</p>
           <ul>${sections.map(section => `<li><a href="#${section.id}">${e(section.title)}</a></li>`).join('')}
           <li><a href="#common-questions">Common questions</a></li>
-          <li><a href="#related-guides">Related guides</a></li></ul>
+          ${related.length ? '<li><a href="#related-guides">Related guides</a></li>' : '<li><a href="#field-notes">Get my next field note</a></li>'}</ul>
         </nav>
         <div class="field-guide-reading">
           ${sections
@@ -99,10 +99,14 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
           </section>
         </div>
       </div>
-      <section id="related-guides" class="field-guide-related">
+      ${
+        related.length
+          ? `<section id="related-guides" class="field-guide-related">
         <header class="guide-related-heading"><h2>Related guides</h2><a href="#guide-contents">Back to contents <span aria-hidden="true">↑</span></a></header>
         <div>${related.map(([slug, title]) => `<a href="/${e(slug)}">${e(title)} <span aria-hidden="true">→</span></a>`).join('')}</div>
-      </section>
+      </section>`
+          : ''
+      }
       ${
         propertyGuide
           ? `<aside class="fishing-property field-guide-property">
