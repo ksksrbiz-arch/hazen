@@ -1,4 +1,4 @@
-.home-page {
+.realty-site {
   --home-ink: #183731;
   --home-muted: #47615a;
   --home-paper: #faf8f2;
@@ -7,13 +7,16 @@
   --home-gutter: clamp(14px, 4vw, 56px);
   --home-radius: clamp(16px, 2.1vw, 30px);
   --home-display: Georgia, 'Times New Roman', serif;
+}
+
+.home-page {
   background: var(--home-paper);
   color: var(--home-ink);
 }
 
-.home-page > header.public-header {
+.realty-site body > header.public-header {
   position: relative;
-  min-height: 82px;
+  min-height: 72px;
   padding: 12px var(--home-gutter);
   gap: 16px;
   border-bottom: 1px solid var(--home-line);
@@ -21,37 +24,37 @@
   color: var(--home-ink);
 }
 
-.home-page .public-header .agent-name {
+.realty-site .public-header .agent-name {
   color: var(--home-ink);
   font: 700 clamp(21px, 2.1vw, 30px)/1.1 var(--home-display);
   letter-spacing: .01em;
 }
 
-.home-page .public-header .brokerage {
+.realty-site .public-header .brokerage {
   color: var(--home-muted);
   font-size: 10px;
   letter-spacing: .06em;
 }
 
-.home-page .desktop-nav {
+.realty-site .desktop-nav {
   gap: clamp(10px, 1.45vw, 23px);
 }
 
-.home-page .desktop-nav a {
+.realty-site .desktop-nav a {
   white-space: nowrap;
   font-size: 13px;
   text-transform: none;
   letter-spacing: 0;
 }
 
-.home-page .desktop-nav a:hover {
+.realty-site .desktop-nav a:hover {
   color: #775119;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.home-page .desktop-nav a[href="/contact/"],
-.home-page .mobile-nav summary {
+.realty-site .desktop-nav a[href="/contact/"],
+.realty-site .mobile-nav summary {
   padding: 9px 15px;
   border: 1px solid var(--home-line);
   border-radius: 999px;
@@ -59,20 +62,20 @@
   color: var(--home-ink);
 }
 
-.home-page .mobile-nav nav {
+.realty-site .mobile-nav nav {
   margin-top: 7px;
   border-radius: 14px !important;
 }
 
-.home-page .skip:focus {
+.realty-site .skip:focus {
   z-index: 6;
 }
 
 .home-page main .outdoor-hero {
   width: min(1500px, calc(100% - 2 * var(--home-gutter)));
-  min-height: clamp(510px, 45vw, 690px);
+  min-height: clamp(440px, 36vw, 560px);
   margin: clamp(12px, 1.7vw, 24px) auto 0;
-  padding: clamp(34px, 6.4vw, 110px);
+  padding: clamp(32px, 4.8vw, 68px);
   place-items: center start;
   overflow: hidden;
   border-radius: var(--home-radius);
@@ -162,7 +165,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  padding-block: clamp(18px, 2.8vw, 36px);
+  padding-block: clamp(12px, 1.6vw, 22px);
 }
 
 .home-paths a {
@@ -212,7 +215,7 @@
 .home-page .home-outdoors {
   width: min(1500px, calc(100% - 2 * var(--home-gutter)));
   margin-inline: auto;
-  padding: clamp(24px, 4vw, 56px);
+  padding: clamp(20px, 2.6vw, 38px);
   border-radius: var(--home-radius);
   background: #eaf0e7;
   color: var(--home-ink);
@@ -290,7 +293,7 @@
 
 .home-page .featured-listings,
 .home-page .areas {
-  padding: clamp(42px, 6vw, 84px) 0;
+  padding: clamp(26px, 3.5vw, 48px) 0;
   background: transparent;
 }
 
@@ -352,38 +355,150 @@
   display: none;
 }
 
-.home-page .mobile-contact a {
+.realty-site .mobile-contact a {
   border-radius: 999px;
 }
 
-.home-page .mobile-contact a:first-child {
+.realty-site .mobile-contact a:first-child {
   border-color: #285246;
   color: #285246;
 }
 
-.home-page .mobile-contact a:last-child {
+.realty-site .mobile-contact a:last-child {
   background: #285246;
   color: #fff;
 }
 
+
+.realty-site .desktop-nav a[aria-current] {
+  color: #285246;
+  border-color: #285246;
+}
+
+.home-page .featured-listings .listing-experience {
+  max-width: none;
+  margin-top: 0;
+}
+
+.home-page .seller-feature-copy,
+.home-page .seller-feature ul {
+  text-align: left;
+}
+
+.home-page .seller-feature-copy > p:not(.eyebrow) {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-page .home-preparation {
+  padding-block: clamp(24px, 3vw, 42px);
+}
+
+.home-reach,
+.home-reach-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.home-reach {
+  justify-content: space-between;
+  margin-block: clamp(20px, 3vw, 40px);
+  padding: clamp(22px, 3vw, 42px);
+  border-radius: var(--home-radius);
+  background: var(--home-ink);
+  color: white;
+}
+
+.home-reach h2 {
+  margin: 0;
+  color: white;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.1;
+}
+
+.home-reach p {
+  margin: 8px 0 0;
+}
+
+.home-page .home-reach .button {
+  background: var(--home-accent);
+  color: var(--home-ink);
+}
+
+.home-reach-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+
+@media screen {
+  .realty-site footer .footer-destinations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    column-gap: 14px;
+  }
+
+  .realty-site .footer-destinations h3 {
+    grid-column: 1 / -1;
+  }
+
+  .realty-site .footer-grid .footer-destinations a {
+    min-height: 44px;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .realty-site .inner-hero,
+  .realty-site .field-guide-hero {
+    width: min(1500px, calc(100% - 2 * var(--home-gutter)));
+    margin: clamp(10px, 1.5vw, 20px) auto 0;
+    padding: clamp(26px, 3.8vw, 50px) clamp(18px, 4vw, 64px);
+    border: 0;
+    border-radius: var(--home-radius);
+  }
+
+  .realty-site .outdoor-inner-hero {
+    padding-bottom: 48px;
+  }
+
+  .realty-site .inner-hero h1,
+  .realty-site .field-guide h1 {
+    font-family: var(--home-display);
+    font-weight: 400;
+    letter-spacing: -.035em;
+  }
+
+  .realty-site .field-guide {
+    padding-top: 1px;
+  }
+
+  .realty-site .inner-content {
+    padding-top: clamp(18px, 2vw, 32px);
+  }
+}
+
 @media (max-width: 1080px) {
-  .home-page .desktop-nav {
+  .realty-site .desktop-nav {
     display: none;
   }
 
-  .home-page .mobile-nav {
+  .realty-site .mobile-nav {
     position: relative;
     display: block;
   }
 }
 
 @media (max-width: 760px) {
-  .home-page > header.public-header {
+  .realty-site body > header.public-header {
     min-height: 68px;
   }
 
   .home-page main .outdoor-hero {
-    min-height: 465px;
+    min-height: 390px;
     padding: 34px clamp(17px, 5vw, 40px) 62px;
   }
 
@@ -419,7 +534,7 @@
 }
 
 @media (max-width: 420px) {
-  .home-page .public-header .brokerage {
+  .realty-site .public-header .brokerage {
     font-size: 9px;
   }
 

@@ -5,7 +5,7 @@ Current implementation and last verified release facts. Historical passes belong
 ## Realty homepage redesign review branch — December 9
 
 - The first design pass introduces an inset Columbia River hero, a light navigation bar, a rounded layout and direct paths to property search, buying, selling and home valuation. Fishing With Brad and the boat-storage guide are followed by Brad’s automatic featured listings, profile, seller presentation, community guides and preparation tools.
-- The redesign is staged for review. The public site and its fishing articles continue to use the current production release.
+- The redesign is deployed on the review branch. Its follow-up tightens the listings loading area, aligns inner-page navigation and guide headers, and shortens the homepage contact section. The public site and its fishing articles continue to use the current production release.
 
 ## Search visibility review branch — December 9
 

@@ -338,3 +338,7 @@ Audited all 26 URLs in the live XML sitemap. Prepared location- and intent-speci
 ## December 9, 2026 — Realty homepage redesign preview
 
 Rebuilt the homepage around the credited Columbia River photo, a lighter masthead, rounded cards and a shared visual treatment for real estate and fishing. Brought search, home valuation and Brad’s own featured listings into the primary browsing paths. Kept all three fishing guide links and the boat-storage guide together near the top. Consolidated duplicate buying and selling sections into one set of links, and retained community guides, preparation tools and the existing listing and contact integrations.
+
+## December 9, 2026 — Review branch spacing and navigation
+
+Published the redesign on the Cloudflare Pages review branch. Reduced reserved space before Realty Pro returns featured listings, tightened the homepage layout and replaced the tall contact banner with a direct inquiry and call panel. Fishing field guides and other marketing pages now share the light masthead and rounded title treatment. The provider still sets the gallery height once listing cards arrive.
