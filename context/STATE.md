@@ -2,6 +2,10 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
+## Community guide photography
+
+The Vancouver, Camas and Battle Ground guides add the Marshall House, Lacamas Lake Trail and Cedar Creek Grist Mill, respectively. All six community cards and guide photos have smaller WebP variants. Each new image carries its photographer, license and source credit.
+
 ## Brad’s fishing and acreage photos — December 9
 
 Keith approved merging PR #42 to main. The update adds 12 photos supplied by Brad across eight pages. The homepage and fishing hub show his Buoy 10 and Newport trips. His boat photos illustrate the storage guide. The About page, Battle Ground community guide and homeowner guide show the home he built. Images are optimized WebP derivatives with embedded metadata removed.
