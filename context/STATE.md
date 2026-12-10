@@ -2,9 +2,9 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
-## Brokerage wordmark comparison preview
+## Brokerage wordmark release
 
-The review branch pairs Brad’s name with the gold Realty Pro, Inc. artwork shown on his supplied business card. The shared header and footer carry the mark. About links to the state broker lookup and listings retain MLS attribution near the results. Production remains on the previous trust-links release while the artwork and placement are reviewed.
+PR #40 pairs Brad’s name with the gold Realty Pro, Inc. artwork shown on his supplied business card. The shared header and footer carry the mark. About links to the state broker lookup and listings retain MLS attribution near the results. Keith approved the reviewed design for release to main.
 
 ## Realty redesign release — December 9
 
