@@ -164,6 +164,7 @@ test.describe('accessibility', () => {
     '/contact/',
     '/communities/',
     '/resources/',
+    '/listing-photos/',
     '/properties/',
     '/seller-checklist/',
     '/buyer-checklist/',

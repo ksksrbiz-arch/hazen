@@ -350,3 +350,7 @@ Replaced the six tall community cards with linked, labeled photos in a two-colum
 ## December 9, 2026 — Meet Brad on the review branch
 
 Rewrote the About page in the first person and connected Brad’s separately confirmed review engineering and surveying experience to concrete land, selling and boat-storage questions. Used his existing portrait, credited Columbia River photo, direct contact details and public directory links. The homepage introduction leads into the new page. Prepared for Brad’s voice review.
+
+## December 9, 2026 — Review branch browser QA
+
+Corrected the listing-photo guide’s low-contrast introduction and added the route to the browser accessibility suite. Checked the featured gallery and the Yacolt detail on the deployed review site.

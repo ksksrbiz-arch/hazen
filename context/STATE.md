@@ -11,6 +11,8 @@ Current implementation and last verified release facts. Historical passes belong
 
 The review branch now has a first-person Meet Brad page linking his Clark County work and fishing to buyer and seller questions. The illustrative showing scenarios are draft website copy for Brad to review.
 
+The photo guide’s introduction now uses light text on its dark panel, with the page included in the automated accessibility checks. A live preview visit confirmed that Brad’s featured listings render and the Yacolt detail opens on Realty Pro.
+
 ## Search visibility review branch — December 9
 
 - Crawled the live sitemap before changes. All 26 entries returned HTTP 200 at their canonical URLs with indexing allowed. Preview robots disallowed crawling.
