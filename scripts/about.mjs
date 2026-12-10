@@ -1,3 +1,4 @@
+import {homeownerPath} from './homeowner-guide.mjs';
 import {contact} from '../src/contact.js';
 import {fishingPhoto} from './fishing.mjs';
 
@@ -25,7 +26,8 @@ export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark
         <h2>Walk the driveway with me.</h2>
         <p>Say we’re looking at five acres and you point out the spot where you’d put a shop. I’d start right there with you. How would you get to it from the road? Where does the ground slope? What do the parcel records tell us, and what do we still need to ask the county?</p>
         <p>I spent more than 22 years as a Clark County review engineer, and I have more than 22 years of land surveying experience. That work shapes the questions I ask on a showing. If a fence line or a shared drive raises a question, I’ll help you figure out which record or professional can give you an answer.</p>
-        <a href="/buy/">Plan a purchase with me <span aria-hidden="true">→</span></a>
+        <p>I built my own home in Battle Ground. Putting those questions to work on my own place is part of what I bring to a walk like this.</p>
+        <a href="${homeownerPath}">Read my Battle Ground homeowner guide <span aria-hidden="true">→</span></a>
       </section>
       <section>
         <h2>If it’s your place we’re selling…</h2>

@@ -2,6 +2,10 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
+## Homeowner and newsletter review branch
+
+Keith confirmed Brad built his own home in Battle Ground. The guide pairs that fact with documented county review and land surveying experience. Construction dates, costs, contractors and anecdotes have not been supplied. Buy, Sell and Home Value now open on distinct full-bleed local photographs with separate mobile compositions and one inquiry action. Field notes signup uses a dedicated newsletter database, separate from inquiries and listing storage. See `context/references/newsletter.md` for the release and mailing steps.
+
 ## Brokerage wordmark release
 
 PR #40 pairs Brad’s name with the gold Realty Pro, Inc. artwork shown on his supplied business card. The shared header and footer carry the mark. About links to the state broker lookup and listings retain MLS attribution near the results. Keith approved the reviewed design for release to main.

@@ -33,7 +33,7 @@ const mf = new Miniflare(
       new URL(request.url).origin === auth.ACCESS_TEAM_DOMAIN
         ? Response.json({keys: [jwk]})
         : new Response('No external network in QA', {status: 403}),
-    d1Databases: ['DB'],
+    d1Databases: ['DB', 'NEWSLETTER_DB'],
     r2Buckets: ['PHOTOS'],
     serviceBindings: {
       ASSETS: async request => {
@@ -109,6 +109,33 @@ try {
     assert.notEqual(privatePage.headers.get('x-robots-tag'), 'index, follow');
     assert.ok(privatePage.status >= 400);
   }
+  const audience = await mf.getD1Database('NEWSLETTER_DB');
+  const schema = readFileSync(path.join(root, 'database/newsletter/001_audience.sql'), 'utf8');
+  for (const sql of schema.split(';').filter(s => s.trim())) await audience.prepare(sql).run();
+  const endpoint = 'https://bradhazen.com/api/newsletter/';
+  const submit = (action, fields) =>
+    mf.dispatchFetch(endpoint + action, {
+      method: 'POST',
+      headers: {
+        Origin: 'https://bradhazen.com',
+        Accept: 'application/json',
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: new URLSearchParams(fields).toString()
+    });
+  const fields = {email: 'subscriber@example.test', source: 'homeowner', consent: 'field-notes-v1'};
+  assert.equal((await submit('join', {...fields, consent: ''})).status, 400);
+  assert.equal((await submit('join', fields)).status, 200);
+  assert.equal((await submit('join', fields)).status, 200);
+  const member = await audience.prepare('SELECT * FROM newsletter_members').all();
+  assert.equal(member.results.length, 1);
+  const exportUrl = 'https://bradhazen.com/api/admin/newsletter-export';
+  assert.equal((await mf.dispatchFetch(exportUrl)).status, 401);
+  const download = () => mf.dispatchFetch(exportUrl, {headers: {'cf-access-jwt-assertion': token}});
+  assert.match(await (await download()).text(), /subscriber@example.test/);
+  assert.equal((await submit('leave', {token: member.results[0].unsubscribe_key})).status, 200);
+  await submit('join', fields);
+  assert.doesNotMatch(await (await download()).text(), /subscriber@example.test/);
   const DB = await mf.getD1Database('DB');
   for (const name of readdirSync(path.join(root, 'database/cloudflare')).sort())
     for (const sql of readFileSync(path.join(root, 'database/cloudflare', name), 'utf8')

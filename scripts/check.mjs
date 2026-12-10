@@ -30,6 +30,11 @@ for (const file of all.filter(x => x.endsWith('.html'))) {
   }
   for (const match of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {
     const pathname = new URL(match[1], 'https://preview.invalid').pathname;
+    if (pathname === '/api/admin/newsletter-export') {
+      assert(file === path.join(root, 'studio/index.html'), 'Audience export belongs in the protected editor');
+      await stat(new URL('../functions/api/admin/newsletter-export.js', import.meta.url));
+      continue;
+    }
     const target = path.join(root, pathname);
     assert((await stat(target)).isFile() || pathname.endsWith('/'), `${file}: broken ${match[1]}`);
     if (pathname.endsWith('/')) assert((await stat(path.join(target, 'index.html'))).isFile());

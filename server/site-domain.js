@@ -2,8 +2,9 @@ export const siteOrigin = 'https://bradhazen.com';
 
 // Legacy manual listings remain available, but the Ylopo gallery is the public listing destination.
 export function publicSearchPath(pathname) {
-  return !/^\/(?:studio|api|media|agent-login|search-widget|listing-widget|properties|testimonials)(?:\/|$)/.test(
-    pathname
+  return (
+    pathname.replace(/\/$/, '') !== '/newsletter/unsubscribe' &&
+    !/^\/(?:studio|api|media|agent-login|search-widget|listing-widget|properties|testimonials)(?:\/|$)/.test(pathname)
   );
 }
 
@@ -20,6 +21,11 @@ export async function domainResponse(request, response) {
     .on('meta[name="robots"]', {
       element(el) {
         el.setAttribute('content', 'index,follow,max-image-preview:large');
+      }
+    })
+    .on('[data-newsletter-preview]', {
+      element(el) {
+        el.remove();
       }
     })
     .on('.preview-note', {
