@@ -358,3 +358,7 @@ Corrected the listing-photo guide’s low-contrast introduction and added the ro
 ## December 9, 2026 — Motion, depth and live listing accessibility
 
 Added pointer and keyboard feedback to property and fishing cards. The four long field guides show reading progress and the current section, and offer a night palette that follows the system until the visitor chooses one. Reduced motion and print receive separate treatments. The two Realty Pro widgets now share accessible card labels and legible location text.
+
+## December 9, 2026 — Realty redesign production release
+
+Keith authorized the complete review branch for bradhazen.com in PR #38. The reviewed build includes the listing photo and location contrast fixes, property link accessible names, the first-person About page and four guides with optional night reading. Preview QA passed on 31 public routes in three browser engines at six viewport sizes, including a paced retest of the temporarily rate-limited requests.

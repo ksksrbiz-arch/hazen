@@ -2,24 +2,17 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
-## Realty homepage redesign review branch — December 9
+## Realty redesign release — December 9
 
-- The first design pass introduces an inset Columbia River hero, a light navigation bar, a rounded layout and direct paths to property search, buying, selling and home valuation. Fishing With Brad and the boat-storage guide are followed by Brad’s automatic featured listings, profile, seller presentation, community guides and preparation tools.
-- The redesign is deployed on the review branch. Its follow-up tightens the listings loading area, aligns inner-page navigation and guide headers, and shortens the homepage contact section. The public site and its fishing articles continue to use the current production release.
+- PR #38 releases the reviewed homepage, first-person About page, responsive community and fishing cards, and tighter listings and contact sections. The four long guides offer night reading, section highlighting and reading progress. Interactive cards support keyboard focus and reduced motion.
+- The release includes both browser QA repairs. The photo-guide introduction and listing locations have higher text contrast, and property links include their visible text and address in their accessible names.
+- On review build `5aef097`, all 148 unit tests and 119 browser tests passed. Chromium, Firefox and WebKit covered 31 public routes at six viewport sizes. The preview briefly rate-limited concurrent checks. Each affected route passed its paced retest. Physical-device, manual screen-reader and signed-in Studio acceptance are still open. Inquiry forms prepare email drafts.
 
-- The homepage and community index share a responsive photo grid. On the homepage, the preparation tools use three concise links, and the salmon guide leads the two smaller coastal fishing cards on phones.
-
-The review branch now has a first-person Meet Brad page linking his Clark County work and fishing to buyer and seller questions. The illustrative showing scenarios are draft website copy for Brad to review.
-
-The photo guide’s introduction now uses light text on its dark panel, with the page included in the automated accessibility checks. A live preview visit confirmed that Brad’s featured listings render and the Yacolt detail opens on Realty Pro.
-
-Field guides include optional night reading and section tracking. The property, fishing and community cards provide focus and hover feedback with reduced-motion support. Featured and market results use a shared label treatment for loaded listing cards.
-
-## Search visibility review branch — December 9
+## Search visibility release — December 9
 
 - Crawled the live sitemap before changes. All 26 entries returned HTTP 200 at their canonical URLs with indexing allowed. Preview robots disallowed crawling.
-- The review branch improves descriptions for buyer, seller, search, community and fishing pages. It identifies Brad’s profile and portrait, ties field guide articles to credited images and sources, and connects the fishing guide collection and related buyer resources with crawlable links.
-- Production marketing pages can show large image previews after this branch is released. The sitemap supplies last-modified dates for the four field guides using their displayed update date. No crawler permissions, tracking or search-account configuration changed. Current index coverage, rankings, impressions and AI citations have not been verified.
+- PR #37 improved descriptions for buyer, seller, search, community and fishing pages. It identifies Brad’s profile and portrait, ties field guide articles to credited images and sources, and connects the fishing guide collection and related buyer resources with crawlable links.
+- Production marketing pages allow large image previews. The sitemap supplies last-modified dates for the four field guides using their displayed update date. No crawler permissions, tracking or search-account configuration changed. Current index coverage, rankings, impressions and AI citations have not been verified.
 
 ## Fishing With Brad production release — December 9
 
@@ -34,7 +27,7 @@ Field guides include optional night reading and section tracking. The property, 
 
 - November 1 user-confirmed profile copy states over 22 years as a Clark County review engineer and over 22 years of land surveying experience, separately, on the homepage and About cards.
 
-- Homepage profile update: Brad’s portrait, existing professional background and direct contact links now sit directly below the hero, followed immediately by automatic featured listings. Wider-market search follows the listings; the duplicate lower-page profile was removed. Desktop/mobile visual checks at 1440, 390 and 320 pixels passed without overflow.
+- The homepage includes Brad’s portrait, his professional background and direct contact links. The About page expands on his work in Clark County and his time on the water.
 
 - Production: https://bradhazen.com/; Pages project `hazen`, main branch. Preview hostname https://hazen-ci5.pages.dev/ stays noindex. HTTP/www redirect to HTTPS apex with path/query preserved. Domain activation authorized October 29.
 - PR #19: on-site filtered search at `/search/`, isolated `/search-widget/`, details/maps/accounts on Brad's Ylopo subdomain. Live city/type/price/bedroom/more/empty/reset/mobile checks passed.
