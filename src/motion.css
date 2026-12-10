@@ -230,6 +230,9 @@ footer .footer-credentials { width: fit-content; }
   .public-header .brokerage-mark img { width: 124px; }
 }
 @media (max-width: 600px) {
+  .realty-site body > header.public-header { gap: 9px; }
+  .brand-pair, .brand-pair .brokerage-mark { min-width: 0; }
+  .brand-pair .identity { flex: none; max-width: none; white-space: nowrap; }
   .public-header .brokerage-mark img { width: clamp(92px, calc(68vw - 122px), 154px); }
   .brad-credentials { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
