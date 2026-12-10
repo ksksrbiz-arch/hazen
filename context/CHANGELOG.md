@@ -374,3 +374,7 @@ Matched the Realty Pro, Inc. mark on Brad’s business card to the brokerage’s
 ## December 9, 2026 — Brokerage wordmark release
 
 Keith approved PR #40 for main after the mobile comparison. The release uses the reviewed header, footer, license lookup and listing attribution.
+
+## December 9, 2026 — Homeowner guide, service pages and newsletter review
+
+Added Brad’s homeowner guide with city, county and Washington sources. Reworked the three homepage destinations around a specific inquiry and replaced the old buyer search FAQ. Added optional, one-field newsletter signup at the end of editorial pages, an editor-only audience export and a subscriber opt-out.

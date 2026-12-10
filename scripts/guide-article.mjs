@@ -1,20 +1,28 @@
 import {guideContent, guideReviewDate} from './guide-content.mjs';
 
-const reviewedDate = new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'}).format(
-  new Date(guideReviewDate)
-);
+const dateFormat = new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'});
 
 export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
   const guide = page.guide;
   const {hero, sections, questions} = guide;
   const propertyGuide = page.slug === 'homes-with-boat-storage';
-  const related = Object.entries(guideContent)
-    .map(([id, target]) => [id === 'homes-with-boat-storage' ? id : 'fishing-with-brad/' + id, target])
-    .filter(([slug]) => slug !== page.slug);
+  const date = guide.reviewedOn || guideReviewDate;
+  const [jumpId, jumpLabel] =
+    guide.jump ||
+    (propertyGuide ? ['measure-the-rig', 'Start with the measurements'] : ['guide-start', 'Start planning your trip']);
+  const related =
+    guide.related ||
+    Object.entries(guideContent)
+      .map(([id, target]) => [id === 'homes-with-boat-storage' ? id : 'fishing-with-brad/' + id, target.title])
+      .filter(([slug]) => slug !== page.slug)
+      .map(([slug, title]) => [slug + '/', title]);
 
-  const figure = (photo, heroImage = false) => `<figure class="field-guide-photo">
+  const figure = (
+    photo,
+    heroImage = false
+  ) => `<figure class="field-guide-photo${photo === hero && guide.byline ? ' guide-author-photo' : ''}">
     <img src="/assets/${e(photo.file)}" alt="${e(photo.caption)}" width="${photo.width}" height="${photo.height}" ${heroImage ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-    <figcaption>${credit(photo)}</figcaption>
+    <figcaption>${photo.source ? credit(photo) : e(photo.caption)}</figcaption>
   </figure>`;
 
   const sectionLinks = links =>
@@ -31,8 +39,8 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
           <p class="field-guide-topic">${e(page.guideLabel)}</p>
           <h1>${e(guide.title)}</h1>
           <p class="field-guide-intro">${e(guide.intro)}</p>
-          <p class="field-guide-byline"><a href="/about/">Brad Hazen Real Estate</a> <span aria-hidden="true">·</span> Updated <time datetime="${guideReviewDate}">${reviewedDate}</time></p>
-          <div class="guide-reading-actions"><a class="field-guide-jump" href="#${propertyGuide ? 'measure-the-rig' : 'guide-start'}">${propertyGuide ? 'Start with the measurements' : 'Start planning your trip'} <span aria-hidden="true">↓</span></a>
+          <p class="field-guide-byline"><a href="/about/">${e(guide.byline || 'Brad Hazen Real Estate')}</a> <span aria-hidden="true">·</span> Updated <time datetime="${date}">${dateFormat.format(new Date(date))}</time></p>
+          <div class="guide-reading-actions"><a class="field-guide-jump" href="#${e(jumpId)}">${e(jumpLabel)} <span aria-hidden="true">↓</span></a>
           <button class="guide-theme-toggle" type="button" aria-pressed="false" hidden>Night reading</button></div>
         </div>
         ${figure(hero, true)}
@@ -93,7 +101,7 @@ export function editorialGuide(page, {escape: e, breadcrumb, credit}) {
       </div>
       <section id="related-guides" class="field-guide-related">
         <header class="guide-related-heading"><h2>Related guides</h2><a href="#guide-contents">Back to contents <span aria-hidden="true">↑</span></a></header>
-        <div>${related.map(([slug, target]) => `<a href="/${e(slug)}/">${e(target.title)} <span aria-hidden="true">→</span></a>`).join('')}</div>
+        <div>${related.map(([slug, title]) => `<a href="/${e(slug)}">${e(title)} <span aria-hidden="true">→</span></a>`).join('')}</div>
       </section>
       ${
         propertyGuide

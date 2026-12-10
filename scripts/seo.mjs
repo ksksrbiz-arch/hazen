@@ -9,6 +9,7 @@ const portrait = {
 
 const titles = {
   '': 'Brad Hazen | Clark County, WA Real Estate',
+  'resources/battle-ground-homeowner-guide': 'Building a Home in Battle Ground, WA | Brad Hazen',
   buy: 'Buying a Home in Clark County, WA | Brad Hazen',
   sell: 'Sell Your Clark County Property | Brad Hazen',
   about: 'Brad Hazen | Realty Pro Broker in Clark County, WA',
@@ -68,7 +69,7 @@ export function pageSeo(page, description) {
     image: `${siteOrigin}/assets/${photo?.file || 'river-hero.webp'}`,
     imageAlt: photo?.caption || 'Illustrative Pacific Northwest river landscape',
     openGraphType: page.guide ? 'article' : 'website',
-    lastModified: page.guide ? guideReviewDate : undefined
+    lastModified: page.guide ? page.guide.reviewedOn || guideReviewDate : undefined
   };
 }
 
@@ -145,7 +146,7 @@ export function structuredData(page, seo) {
       description: seo.description,
       image: webpage.primaryImageOfPage || seo.image,
       dateModified: seo.lastModified,
-      author: {'@id': editorial['@id']},
+      author: {'@id': page.guide.byline ? person['@id'] : editorial['@id']},
       publisher: {'@id': editorial['@id']},
       inLanguage: 'en-US',
       citation: [...new Set(page.guide.sections.flatMap(section => (section.links || []).map(([, url]) => url)))]
@@ -181,6 +182,8 @@ export function structuredData(page, seo) {
     const items = [{'@type': 'ListItem', position: 1, name: 'Home', item: origin + '/'}];
     if (page.slug.startsWith('communities/'))
       items.push({'@type': 'ListItem', position: 2, name: 'Communities', item: origin + '/communities/'});
+    if (page.slug.startsWith('resources/'))
+      items.push({'@type': 'ListItem', position: 2, name: 'Guides & Tools', item: origin + '/resources/'});
     if (page.slug.startsWith('fishing-with-brad/'))
       items.push({'@type': 'ListItem', position: 2, name: 'Fishing With Brad', item: origin + '/fishing-with-brad/'});
     items.push({'@type': 'ListItem', position: items.length + 1, name: page.title, item: seo.url});

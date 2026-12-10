@@ -1,3 +1,4 @@
+import {homeownerPath} from './homeowner-guide.mjs';
 const groups = [
   {
     id: 'selling-resources',
@@ -35,6 +36,12 @@ const groups = [
     title: 'Planning your next move',
     intro: 'Explore places, clarify your priorities and bring your questions to Brad.',
     items: [
+      [
+        homeownerPath,
+        'From Brad',
+        'Building a home in Battle Ground',
+        'Walk a Clark County property with Brad. Check access, permits, rainwater, well and septic records before buying or building.'
+      ],
       [
         '/buyer-checklist/',
         'Guided planning tool',
@@ -143,6 +150,7 @@ export function relatedResources(page) {
         ['/communities/', 'Explore and compare communities'],
         ['/buyer-checklist/', 'Buyer checklist'],
         ['/buy/', 'Buying guide'],
+        ...(page.slug === 'communities/battle-ground' ? [[homeownerPath, 'Brad’s Battle Ground homeowner guide']] : []),
         ...(['communities/vancouver', 'communities/camas', 'communities/washougal'].includes(page.slug)
           ? [['/homes-with-boat-storage/#launch-access', 'Boat storage and Columbia River launch access']]
           : [])
