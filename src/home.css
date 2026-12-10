@@ -1,0 +1,437 @@
+.home-page {
+  --home-ink: #183731;
+  --home-muted: #47615a;
+  --home-paper: #faf8f2;
+  --home-line: #dce3d8;
+  --home-accent: #f7d591;
+  --home-gutter: clamp(14px, 4vw, 56px);
+  --home-radius: clamp(16px, 2.1vw, 30px);
+  --home-display: Georgia, 'Times New Roman', serif;
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.home-page > header.public-header {
+  position: relative;
+  min-height: 82px;
+  padding: 12px var(--home-gutter);
+  gap: 16px;
+  border-bottom: 1px solid var(--home-line);
+  background: #fff;
+  color: var(--home-ink);
+}
+
+.home-page .public-header .agent-name {
+  color: var(--home-ink);
+  font: 700 clamp(21px, 2.1vw, 30px)/1.1 var(--home-display);
+  letter-spacing: .01em;
+}
+
+.home-page .public-header .brokerage {
+  color: var(--home-muted);
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+.home-page .desktop-nav {
+  gap: clamp(10px, 1.45vw, 23px);
+}
+
+.home-page .desktop-nav a {
+  white-space: nowrap;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.home-page .desktop-nav a:hover {
+  color: #775119;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-page .desktop-nav a[href="/contact/"],
+.home-page .mobile-nav summary {
+  padding: 9px 15px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: #edf2e8;
+  color: var(--home-ink);
+}
+
+.home-page .mobile-nav nav {
+  margin-top: 7px;
+  border-radius: 14px !important;
+}
+
+.home-page .skip:focus {
+  z-index: 6;
+}
+
+.home-page main .outdoor-hero {
+  width: min(1500px, calc(100% - 2 * var(--home-gutter)));
+  min-height: clamp(510px, 45vw, 690px);
+  margin: clamp(12px, 1.7vw, 24px) auto 0;
+  padding: clamp(34px, 6.4vw, 110px);
+  place-items: center start;
+  overflow: hidden;
+  border-radius: var(--home-radius);
+  background: #1c3736;
+  text-align: left;
+}
+
+.home-page main .outdoor-hero::after {
+  background: linear-gradient(90deg, #102724f0, #152c28b8 48%, #132a2733 80%, #132a2722);
+}
+
+.home-page main .outdoor-hero .hero-image img {
+  object-position: center 56%;
+}
+
+.home-page main .outdoor-hero h1 {
+  max-width: none;
+  margin: 0 0 20px;
+  font: 400 clamp(55px, 6.7vw, 106px)/.99 var(--home-display);
+  letter-spacing: -.055em;
+  text-wrap: initial;
+}
+
+.home-page .outdoor-hero h1 em {
+  color: var(--home-accent);
+}
+
+.home-page main .outdoor-hero .hero-content > p {
+  margin-inline: 0;
+  letter-spacing: 0;
+}
+
+.home-page main .outdoor-hero .hero-content > .outdoor-hero-kicker {
+  margin-bottom: 18px;
+  color: var(--home-accent);
+  font-size: .76rem;
+  letter-spacing: .14em;
+}
+
+.home-page main .outdoor-hero .hero-content > .outdoor-hero-intro {
+  max-width: 42ch;
+  margin-bottom: 26px;
+  color: #fff;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.55;
+}
+
+.home-page .outdoor-hero-actions a,
+.home-page .fishing-property-links a,
+.home-page .fishing-section-heading > a,
+.home-page main .button {
+  border-radius: 999px;
+}
+
+.home-page .outdoor-hero-primary,
+.home-page .fishing-property-links a:first-child {
+  background: var(--home-accent);
+  color: #192f2a;
+}
+
+.home-page .outdoor-hero-primary:hover,
+.home-page .fishing-property-links a:first-child:hover {
+  background: #ffe4af;
+}
+
+.home-page .outdoor-hero-actions .outdoor-hero-secondary {
+  background: #132c28dd;
+}
+
+.home-page .outdoor-photo-credit {
+  right: 17px;
+  bottom: 12px;
+  background: #19312e;
+}
+
+.home-wrap,
+.home-page .featured-listings,
+.home-page .areas,
+.home-page .seller-feature,
+.home-page .home-agent-card {
+  width: min(1200px, calc(100% - 2 * var(--home-gutter)));
+  max-width: none;
+  margin-inline: auto;
+}
+
+.home-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-block: clamp(18px, 2.8vw, 36px);
+}
+
+.home-paths a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(15px, 2vw, 25px);
+  border: 1px solid var(--home-line);
+  border-radius: 18px;
+  background: #fffdf9;
+  text-decoration: none;
+}
+
+.home-paths a:hover,
+.home-section-heading > a:hover {
+  background: #edf2e8;
+}
+
+.home-paths strong,
+.home-paths a div span {
+  display: block;
+}
+
+.home-paths strong {
+  font: 400 clamp(22px, 2.05vw, 30px)/1.15 var(--home-display);
+}
+
+.home-paths a div span {
+  margin-top: 4px;
+  color: var(--home-muted);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.home-path-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e7eee3;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.home-page .home-outdoors {
+  width: min(1500px, calc(100% - 2 * var(--home-gutter)));
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: var(--home-radius);
+  background: #eaf0e7;
+  color: var(--home-ink);
+}
+
+.home-page .fishing-section-wrap {
+  max-width: 1200px;
+}
+
+.home-page .fishing-section-heading {
+  margin-bottom: 22px;
+}
+
+.home-page .fishing-card-grid {
+  gap: 16px;
+}
+
+.home-page .fishing-card a,
+.home-page .fishing-property,
+.home-page .area-card {
+  border-radius: 20px;
+}
+
+.home-page .fishing-card h3,
+.home-page .fishing-property h2,
+.home-page main h2 {
+  font-family: var(--home-display);
+  font-weight: 400;
+}
+
+.home-page .fishing-section-heading h2,
+.home-page .home-section-heading h2,
+.home-page .home-agent h2 {
+  margin: 0 0 8px;
+  font-size: clamp(36px, 4.3vw, 61px);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.home-page .fishing-card a {
+  min-height: 244px;
+}
+
+.home-page .fishing-property {
+  background: #193b33;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 23px;
+  text-align: left;
+}
+
+.home-section-heading > a,
+.home-page .home-agent-actions > a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--home-ink);
+  font-size: .9rem;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.home-section-heading > a {
+  padding: 7px 15px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.home-page .featured-listings,
+.home-page .areas {
+  padding: clamp(42px, 6vw, 84px) 0;
+  background: transparent;
+}
+
+.home-page .area-grid {
+  max-width: none;
+  margin-top: 0;
+}
+
+.home-page .home-agent {
+  padding: 0;
+  background: transparent;
+}
+
+.home-page .home-agent-card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(22px, 4vw, 64px);
+  padding: clamp(18px, 3vw, 42px);
+  border: 1px solid var(--home-line);
+  border-radius: var(--home-radius);
+  background: #fffdf9;
+}
+
+.home-page .home-agent .agent-portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6/5;
+  border-radius: max(12px, calc(var(--home-radius) - 6px));
+}
+
+.home-page .home-agent-role {
+  color: var(--home-muted);
+}
+
+.home-page main .button {
+  background: #285246;
+  color: #fff;
+}
+
+.home-page main .button:hover {
+  background: #183b32;
+}
+
+.home-page .seller-feature {
+  margin-top: clamp(24px, 4vw, 48px);
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: var(--home-radius);
+  background: #f2eadb;
+}
+
+.home-page .seller-feature figcaption {
+  color: var(--home-muted);
+}
+
+.home-page .seller-feature img {
+  border-radius: 15px;
+}
+
+.home-page .home-preparation-grid .preparation-number {
+  display: none;
+}
+
+.home-page .mobile-contact a {
+  border-radius: 999px;
+}
+
+.home-page .mobile-contact a:first-child {
+  border-color: #285246;
+  color: #285246;
+}
+
+.home-page .mobile-contact a:last-child {
+  background: #285246;
+  color: #fff;
+}
+
+@media (max-width: 1080px) {
+  .home-page .desktop-nav {
+    display: none;
+  }
+
+  .home-page .mobile-nav {
+    position: relative;
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-page > header.public-header {
+    min-height: 68px;
+  }
+
+  .home-page main .outdoor-hero {
+    min-height: 465px;
+    padding: 34px clamp(17px, 5vw, 40px) 62px;
+  }
+
+  .home-page main .outdoor-hero::after {
+    background: linear-gradient(90deg, #112824ed, #112824a1 68%, #11282470);
+  }
+
+  .home-page main .outdoor-hero h1 {
+    font-size: clamp(40px, 8.1vw, 62px);
+  }
+
+  .home-page .home-outdoors {
+    padding: 21px max(14px, 3.2vw);
+  }
+
+  .home-paths {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .home-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-page .home-agent-card {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page .home-agent .agent-portrait {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-page .public-header .brokerage {
+    font-size: 9px;
+  }
+
+  .home-page main .outdoor-hero h1 {
+    font-size: clamp(35px, 10vw, 43px);
+  }
+
+  .home-page .outdoor-hero-actions {
+    max-width: 290px;
+  }
+
+  .home-page .fishing-section-heading > a {
+    flex: auto;
+  }
+}

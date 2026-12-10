@@ -334,3 +334,7 @@ Merged PR #36 and verified the homepage, fishing hub and four guides on bradhaze
 ## December 9, 2026 — SEO and AI search discovery pass
 
 Audited all 26 URLs in the live XML sitemap. Prepared location- and intent-specific snippets, Brad’s ProfilePage and portrait metadata, credited Article images, a fishing collection ItemList, and truthful field-guide sitemap dates. Added relevant buyer and riverside community links and a local ramp comparison. Production-only large image previews are allowed on the review branch without changing preview crawl restrictions, private paths or optional analytics.
+
+## December 9, 2026 — Realty homepage redesign preview
+
+Rebuilt the homepage around the credited Columbia River photo, a lighter masthead, rounded cards and a shared visual treatment for real estate and fishing. Brought search, home valuation and Brad’s own featured listings into the primary browsing paths. Kept all three fishing guide links and the boat-storage guide together near the top. Consolidated duplicate buying and selling sections into one set of links, and retained community guides, preparation tools and the existing listing and contact integrations.
