@@ -96,7 +96,7 @@ const areaGrid = `<div class="area-grid">${areas
   .map(name => {
     const slug = name.toLowerCase().replaceAll(' ', '-'),
       photo = communityPhotos[slug];
-    return `<a class="area-card" href="/communities/${slug}/"><img src="/assets/${photo.file}" alt="${e(photo.caption)}" loading="lazy" decoding="async" width="500" height="320"><span>${name}<small>View community guide <b aria-hidden="true">→</b></small></span></a>`;
+    return `<a class="area-card" href="/communities/${slug}/" aria-label="${name} community guide"><img src="/assets/${photo.file}" alt="${e(photo.caption)}" loading="lazy" decoding="async" width="500" height="320"><span>${name}<b aria-hidden="true">→</b></span></a>`;
   })
   .join(
     ''

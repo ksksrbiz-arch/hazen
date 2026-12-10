@@ -342,3 +342,7 @@ Rebuilt the homepage around the credited Columbia River photo, a lighter masthea
 ## December 9, 2026 — Review branch spacing and navigation
 
 Published the redesign on the Cloudflare Pages review branch. Reduced reserved space before Realty Pro returns featured listings, tightened the homepage layout and replaced the tall contact banner with a direct inquiry and call panel. Fishing field guides and other marketing pages now share the light masthead and rounded title treatment. The provider still sets the gallery height once listing cards arrive.
+
+## December 9, 2026 — Compact community, fishing and planning sections
+
+Replaced the six tall community cards with linked, labeled photos in a two-column phone layout. At a 390px viewport the homepage community grid measured 403px tall, down from 2,180px. Reworked the three preparation tools into descriptive links and made the two coastal fishing stories compact illustrated rows beneath the featured Columbia River guide on phones. Checked all six town destinations were present and followed the Battle Ground card at four viewport widths.

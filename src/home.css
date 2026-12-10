@@ -351,10 +351,6 @@
   border-radius: 15px;
 }
 
-.home-page .home-preparation-grid .preparation-number {
-  display: none;
-}
-
 .realty-site .mobile-contact a {
   border-radius: 999px;
 }
@@ -388,10 +384,6 @@
 .home-page .seller-feature-copy > p:not(.eyebrow) {
   font-size: 1rem;
   line-height: 1.6;
-}
-
-.home-page .home-preparation {
-  padding-block: clamp(24px, 3vw, 42px);
 }
 
 .home-reach,
@@ -548,5 +540,173 @@
 
   .home-page .fishing-section-heading > a {
     flex: auto;
+  }
+}
+
+/* Keep the town name on its photo so each choice is visible at a glance. */
+.realty-site .area-grid {
+  gap: clamp(8px, 1.2vw, 16px);
+}
+
+.realty-site .area-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: 130px;
+  aspect-ratio: 1.85;
+  border: 0;
+  border-radius: clamp(12px, 1.6vw, 20px);
+  background: #294038;
+}
+
+.realty-site .area-card img,
+.realty-site .area-card::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.realty-site .area-card::after {
+  content: '';
+  background: linear-gradient(0deg, #102821f5, #102821a8 30%, transparent 74%);
+  pointer-events: none;
+}
+
+.realty-site .area-card span {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 5px;
+  padding: clamp(12px, 1.7vw, 23px);
+  background: transparent;
+  color: #fff;
+  font: 400 clamp(19px, 2.2vw, 32px)/1.07 var(--home-display);
+  letter-spacing: -.025em;
+}
+
+.area-card span b,
+.home-tool-links b {
+  font: 500 18px/1.2 system-ui, sans-serif;
+}
+
+.home-toolkit {
+  padding-block: 8px clamp(16px, 3vw, 40px);
+}
+
+.home-tool-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #c3cec2;
+}
+
+.home-tool-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  color: var(--home-ink);
+  text-decoration: none;
+}
+
+.home-tool-links a + a {
+  border-left: 1px solid #c3cec2;
+}
+
+.home-tool-links strong,
+.home-tool-links span {
+  display: block;
+}
+
+.home-tool-links strong {
+  font: 400 clamp(21px, 2vw, 29px)/1.2 var(--home-display);
+}
+
+.home-tool-links span {
+  margin-top: 4px;
+  color: var(--home-muted);
+  font-size: .925rem;
+  line-height: 1.45;
+}
+
+.home-tool-links a:hover strong,
+.area-card:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .realty-site .area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .realty-site .area-card {
+    min-height: 114px;
+    aspect-ratio: 1.36;
+  }
+
+  .home-tool-links {
+    grid-template-columns: 1fr;
+  }
+
+  .home-tool-links a {
+    padding: 14px 4px;
+  }
+
+  .home-tool-links a + a {
+    border-left: 0;
+    border-top: 1px solid #c3cec2;
+  }
+
+  .home-page .fishing-card:not(:first-child) a {
+    display: grid;
+    grid-template-columns: clamp(62px, 21vw, 135px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    padding: 0 12px 0 0;
+    min-height: 0;
+    color: var(--home-ink);
+    background: #fffdf8;
+    border: 1px solid var(--home-line);
+    border-radius: 15px;
+  }
+
+  .home-page .fishing-card:not(:first-child) a::after {
+    display: none;
+  }
+
+  .home-page .fishing-card:not(:first-child) img {
+    position: static;
+    z-index: auto;
+    align-self: stretch;
+    min-height: 100%;
+    height: 0;
+  }
+
+  .home-page .fishing-card:not(:first-child) .fishing-card-copy {
+    align-self: center;
+    padding-block: 14px;
+  }
+
+  .home-page .fishing-card:not(:first-child) h3 {
+    margin-bottom: 4px;
+    font-size: clamp(20px, 4vw, 26px);
+  }
+
+  .home-page .fishing-card:not(:first-child) .fishing-kicker {
+    margin-bottom: 4px;
+    color: var(--home-muted);
+    font-size: .68rem;
+  }
+
+  .home-page .fishing-card:not(:first-child) p:not(.fishing-kicker) {
+    margin: 0;
+    font-size: .875rem;
+  }
+
+  .home-page .fishing-card:not(:first-child) .fishing-card-action {
+    display: none;
   }
 }
