@@ -383,6 +383,10 @@ Added Brad’s homeowner guide with city, county and Washington sources. Reworke
 
 Replaced each service-page opening with a full-width regional photograph, a short first-person introduction and one inquiry action. Phone-specific crops preserve the landscape or house above the text. Photo attribution sits immediately below the image, followed by the first practical question. The review remains on PR #41.
 
-## December 9, 2026 — Brad’s fishing and acreage photographs
+## December 9, 2026 — Homeowner guide, service pages and Field Notes release
 
-Added 12 contextual photos supplied by Brad to the current redesign on a review branch. The homepage, fishing hub, three field guides, About page, Battle Ground guide and homeowner guide use the photos beside local guidance and first-hand details. The original 3024 × 4032 marina image has a smaller WebP derivative for the fishing hub. Text-message photos retain their original proportions.
+Merged PR #41 and deployed the Buy, Sell and Home Value pages and the Battle Ground homeowner guide. Applied the newsletter schema to a dedicated production D1 database and connected it to the Pages project. Verified separate production and preview newsletter bindings and preserved listing storage and editor settings.
+
+## December 9, 2026 — Brad’s photo release
+
+Keith approved PR #42 for main. Added 12 of Brad’s photos to eight public pages, with captions tied to the fishing guides, boat-storage measurements and Battle Ground acreage advice. Verified all photos on the reviewed preview and checked the placements at four screen widths.
