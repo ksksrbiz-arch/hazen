@@ -346,3 +346,7 @@ Published the redesign on the Cloudflare Pages review branch. Reduced reserved s
 ## December 9, 2026 — Compact community, fishing and planning sections
 
 Replaced the six tall community cards with linked, labeled photos in a two-column phone layout. At a 390px viewport the homepage community grid measured 403px tall, down from 2,180px. Reworked the three preparation tools into descriptive links and made the two coastal fishing stories compact illustrated rows beneath the featured Columbia River guide on phones. Checked all six town destinations were present and followed the Battle Ground card at four viewport widths.
+
+## December 9, 2026 — Meet Brad on the review branch
+
+Rewrote the About page in the first person and connected Brad’s separately confirmed review engineering and surveying experience to concrete land, selling and boat-storage questions. Used his existing portrait, credited Columbia River photo, direct contact details and public directory links. The homepage introduction leads into the new page. Prepared for Brad’s voice review.

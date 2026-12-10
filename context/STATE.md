@@ -9,6 +9,8 @@ Current implementation and last verified release facts. Historical passes belong
 
 - The homepage and community index share a responsive photo grid. On the homepage, the preparation tools use three concise links, and the salmon guide leads the two smaller coastal fishing cards on phones.
 
+The review branch now has a first-person Meet Brad page linking his Clark County work and fishing to buyer and seller questions. The illustrative showing scenarios are draft website copy for Brad to review.
+
 ## Search visibility review branch — December 9
 
 - Crawled the live sitemap before changes. All 26 entries returned HTTP 200 at their canonical URLs with indexing allowed. Preview robots disallowed crawling.

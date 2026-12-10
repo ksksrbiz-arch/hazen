@@ -1,0 +1,190 @@
+.brad-story {
+  width: min(1120px, calc(100% - 2 * var(--home-gutter)));
+  margin: 0 auto;
+  padding: 12px 0 32px;
+  color: var(--home-ink);
+  line-height: 1.65;
+}
+
+.brad-story .breadcrumbs {
+  justify-content: flex-start;
+  margin: 0 0 12px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+}
+
+.brad-story h1,
+.brad-story h2 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--home-display);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+.brad-story h1 {
+  font-size: clamp(42px, 5.7vw, 80px);
+}
+
+.brad-story h2 {
+  font-size: clamp(28px, 3vw, 43px);
+}
+
+.brad-story p {
+  margin: 12px 0;
+  max-width: 64ch;
+}
+
+.brad-intro,
+.brad-river {
+  display: grid;
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  padding: clamp(20px, 4vw, 48px);
+  border-radius: var(--home-radius);
+}
+
+.brad-intro {
+  grid-template-columns: 1.4fr minmax(0, .85fr);
+  background: #f2eee3;
+}
+
+.brad-intro .agent-portrait {
+  display: block;
+  width: 100%;
+  max-width: 355px;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  object-fit: cover;
+  justify-self: center;
+}
+
+.brad-story .brad-role {
+  margin: 0 0 10px;
+  color: #405c51;
+  font-weight: 650;
+  font-size: .9rem;
+}
+
+.brad-lead {
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.5;
+}
+
+.brad-call {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 7px 19px;
+  border-radius: 999px;
+  background: #285246;
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.brad-story a:hover,
+.brad-story a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.brad-walk {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4.5vw, 64px);
+  padding: clamp(24px, 4vw, 48px) clamp(0px, 1vw, 14px);
+}
+
+.brad-walk a,
+.brad-river div > a,
+.brad-reach div > a,
+.brad-profiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+
+.brad-river {
+  grid-template-columns: minmax(0, .85fr) 1.15fr;
+  background: #193b33;
+  color: #fff;
+}
+
+.brad-river figure {
+  position: relative;
+  margin: 0;
+}
+
+.brad-river img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.15;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.brad-river figcaption {
+  margin-top: 6px;
+  color: #d7e6da;
+  font-size: .78rem;
+}
+
+.brad-river div > a {
+  margin-right: 14px;
+  color: #f8d99a;
+}
+
+.brad-reach {
+  padding: clamp(22px, 3.5vw, 42px) 0 18px;
+}
+
+.brad-reach > div,
+.brad-profiles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.brad-reach .brad-call {
+  margin: 0;
+}
+
+.brad-profiles {
+  border-top: 1px solid #c5d0c6;
+  padding-top: 8px;
+  color: var(--home-muted);
+  font-size: .9rem;
+}
+
+@media (max-width: 700px) {
+  .brad-intro,
+  .brad-river,
+  .brad-walk {
+    grid-template-columns: 1fr;
+  }
+
+  .brad-intro .agent-portrait {
+    grid-row: 1;
+    width: min(100%, 200px);
+    justify-self: start;
+  }
+
+  .brad-river img {
+    aspect-ratio: 2.25;
+  }
+
+  .brad-walk section + section {
+    padding-top: 20px;
+    border-top: 1px solid #c5d0c6;
+  }
+}

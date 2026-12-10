@@ -114,11 +114,6 @@ export function relatedResources(page) {
       ['/seller-checklist/', 'Organize your property details'],
       ['/listing-marketing/', 'Explore the listing approach']
     ],
-    about: [
-      ['/sell/', 'Planning a sale'],
-      ['/buy/', 'Planning a purchase'],
-      ['/fishing-with-brad/', 'Brad’s Columbia River and coastal fishing guides']
-    ],
     'buyer-checklist': [
       ['/communities/', 'Explore and compare communities'],
       ['/buy/', 'Buying guide'],
