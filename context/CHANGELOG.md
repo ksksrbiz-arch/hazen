@@ -382,3 +382,7 @@ Added Brad’s homeowner guide with city, county and Washington sources. Reworke
 ## December 9, 2026 — Mobile first impressions on Buy, Sell and Home Value
 
 Replaced each service-page opening with a full-width regional photograph, a short first-person introduction and one inquiry action. Phone-specific crops preserve the landscape or house above the text. Photo attribution sits immediately below the image, followed by the first practical question. The review remains on PR #41.
+
+## December 9, 2026 — Homeowner guide, service pages and Field Notes release
+
+Merged PR #41 and deployed the Buy, Sell and Home Value pages and the Battle Ground homeowner guide. Applied the newsletter schema to a dedicated production D1 database and connected it to the Pages project. Verified separate production and preview newsletter bindings and preserved listing storage and editor settings.

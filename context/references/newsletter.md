@@ -2,7 +2,7 @@
 
 The home, community, fishing and homeowner guide invitations use one email field. The button states the email purpose, with the consent text and privacy link beside it. Inquiries stay separate. Consent version `field-notes-v1` corresponds to “By signing up, you agree to receive Brad’s newsletter. Unsubscribe anytime.”
 
-The review deployment is bound to `hazen-newsletter-preview`. No production newsletter binding was added for this review.
+The live site uses `hazen-newsletter-production`. Branch previews use `hazen-newsletter-preview`. Both use the `NEWSLETTER_DB` binding and the schema in `database/newsletter/001_audience.sql`.
 
 Use a dedicated D1 database bound as `NEWSLETTER_DB` in each Pages environment. Apply `database/newsletter/001_audience.sql` there. Keep preview signups separate from production. Missing storage returns an error. No campaign is sent by a signup. Duplicates preserve the original consent and opt-outs. A short-lived salted per-network counter and a hidden field limit automated signups.
 
