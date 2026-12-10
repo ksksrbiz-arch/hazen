@@ -28,73 +28,81 @@
     },
     {
       "slug": "buy",
-      "title": "Plan your home purchase",
-      "intro": "Begin with what matters to you: the home, the location, and the timing.",
-      "sections": [
-        [
-          "Define your priorities",
-          "Share the features you need, your preferred communities, and your ideal moving date. Brad can help you organize a focused starting point."
-        ],
-        [
-          "Prepare for the search",
-          "Discuss your buying timeline and the questions you want answered before touring properties. If you need financing, coordinate with your chosen lender."
-        ],
-        [
-          "Make your next move",
-          "When you find a property of interest, talk with Brad about the offer process, inspections, and the steps toward closing."
-        ]
-      ],
+      "title": "Find your corner of Clark County.",
+      "intro": "A porch near town or a few acres past Battle Ground? Send me the home you keep coming back to. I’ll help you decide if it’s worth a visit.",
+      "sections": [],
       "faqs": [
         [
-          "How do I start?",
-          "Share your preferred communities, home features, and timing. If you plan to finance the purchase, speak with your lender about your budget and preparation before making an offer."
+          "I found a home on another site. Can I send it to you?",
+          "Yes. Send the link or street address and tell me what caught your eye. If there’s a detail the photos leave out, put that in the message too."
         ],
         [
-          "Can I search live listings here?",
-          "This website does not currently include a live MLS search. Contact Brad to discuss homes you are considering and ask about available search options."
+          "I’m torn between a neighborhood and a few acres. How do I narrow it down?",
+          "Try the same weekday trip from each. On the acreage, also check the driveway, water source and wastewater system. Compare the maintenance you’d be taking on with the space you’d gain."
         ],
         [
-          "What should I bring to our first conversation?",
-          "A list of must-have features, areas you want to explore, your moving timeline, and any questions about the buying process."
+          "What if I want a second opinion after a tour?",
+          "Tell me what you saw. We can pull available property records and decide which questions belong with the seller, an inspector, a surveyor or the permitting office."
         ]
-      ]
+      ],
+      "service": {
+        "label": "Buying a home",
+        "primary": [
+          "#inquiry",
+          "Ask Brad about a home"
+        ],
+        "place": "Columbia River Gorge",
+        "mobilePhoto": "columbia-gorge-evening-mobile.webp"
+      },
+      "socialPhoto": {
+        "file": "columbia-gorge-evening.webp",
+        "caption": "Sunset light over the Columbia River and layers of mountains in the Gorge",
+        "author": "Forest Service Pacific Northwest Region",
+        "source": "https://commons.wikimedia.org/wiki/File:Columbia_River_Gorge_NSA,_sunset_Columbia_Gorge.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "width": 1800,
+        "height": 1050
+      }
     },
     {
       "slug": "sell",
-      "title": "Sell your property with a clear plan",
-      "intro": "Start with your goals, bring the property details, and discuss a listing approach with Brad Hazen.",
-      "sections": [
-        [
-          "Discuss your goals",
-          "Tell Brad about your property, when you hope to move, and what a successful sale would look like for you."
-        ],
-        [
-          "Prepare your property",
-          "Identify the information, photos, and preparation needed to present your property. Brad’s specific marketing services will be confirmed in your listing discussion."
-        ],
-        [
-          "Plan the next steps",
-          "Review a proposed approach to pricing, marketing, and communication before deciding how to move forward."
-        ]
-      ],
+      "title": "Let buyers see what you love.",
+      "intro": "Show me where the evening light hits the deck. We’ll walk your place together and choose what buyers should see first, from the listing photos to the showing.",
+      "sections": [],
       "faqs": [
         [
-          "What information helps with a selling plan?",
-          "Your property address, major updates, approximate condition, and preferred timing give Brad a useful starting point."
+          "Should I replace the flooring before we list?",
+          "Show me its condition and any quote you already have. We can compare doing the work, leaving it for the next owner, or addressing the condition in the asking price. Your move date belongs in that decision too."
         ],
         [
-          "Do I need to make improvements first?",
-          "Discuss your property and goals with Brad before committing to preparation work. Ask which items should be reviewed as part of your proposed sale plan."
+          "What if I’m selling acreage or a home with a shop?",
+          "Gather the site plan, any permits you have, and practical details like shop-door clearance and road access. Buyers can use those specifics to picture how they would use the place."
         ],
         [
-          "How do I request a home assessment?",
-          "Visit the home assessment page and prepare an inquiry with your address and property details. Brad can explain the next steps for a personal market assessment."
-        ],
-        [
-          "How will my property be marketed?",
-          "Explore the listing approach to see how a dedicated property page can support your presentation. Confirm the photography, outreach channels, included services, budget, and communication plan with Brad for your property."
+          "How will I know what happens once the home is listed?",
+          "Before launch, let’s agree on where the property will appear, how showings will work, what the costs are, and when we’ll sit down with the feedback."
         ]
-      ]
+      ],
+      "service": {
+        "label": "Selling your home",
+        "primary": [
+          "#inquiry",
+          "Plan my walk-through"
+        ],
+        "place": "Washougal Harbor",
+        "mobilePhoto": "washougal-harbor-evening-mobile.webp"
+      },
+      "socialPhoto": {
+        "file": "washougal-harbor-evening.webp",
+        "caption": "Golden evening sky and dock pilings reflected in the Columbia River at Washougal Harbor",
+        "author": "Bonnie Moreland",
+        "source": "https://commons.wikimedia.org/wiki/File:Washougal_Harbor,_Washington_-_Flickr_-_Bonnie_Moreland_(free_images).jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "width": 1800,
+        "height": 1050
+      }
     },
     {
       "slug": "listing-marketing",
@@ -130,32 +138,42 @@
     },
     {
       "slug": "home-valuation",
-      "title": "What could your home be worth?",
-      "intro": "Request a conversation about your property. Brad can explain the next steps for a personal market assessment.",
-      "sections": [
-        [
-          "What to have ready",
-          "Have your property address, major improvements, approximate condition, and selling timeline ready for your conversation."
-        ],
-        [
-          "A personal starting point",
-          "Share your address, improvements, and timing using the inquiry below. This is a request for a conversation, not an instant automated valuation."
-        ]
-      ],
+      "title": "What could your home sell for?",
+      "intro": "A house down the road just sold. How does yours compare? Give me your address and I’ll walk you through the sales that fit your home.",
+      "sections": [],
       "faqs": [
         [
-          "Will I get an instant price?",
-          "No. This request starts a conversation about your property; it does not generate an automated value."
+          "Do I need to be ready to list?",
+          "You can be weighing a move a year from now. Tell me when you’re thinking of selling so we can talk about what today’s sales can tell you and when it would be worth another look."
         ],
         [
-          "What details should I include?",
-          "Include your address, recent improvements, any important condition details, and when you might sell. Avoid sending financial documents or sensitive personal information."
+          "Is this a formal appraisal?",
+          "This is a broker’s market assessment for a pricing conversation. If a lender, court or other party needs a formal appraisal, ask them what kind of report and appraiser they require."
         ],
         [
-          "How is my inquiry sent?",
-          "The form prepares a message in your email application. Review the draft and send it to Brad. If it does not open, copy the prepared message into an email."
+          "What happens after I enter my address?",
+          "You’ll see an email draft you can review, edit and send to me. I’ll use what you share to start the comparison and follow up about details that could change it."
         ]
-      ]
+      ],
+      "service": {
+        "label": "Your home’s value",
+        "primary": [
+          "#inquiry",
+          "Ask for my price range"
+        ],
+        "place": "Officers Row, Vancouver",
+        "mobilePhoto": "officers-row-porch-mobile.webp"
+      },
+      "socialPhoto": {
+        "file": "officers-row-porch.webp",
+        "caption": "The long white porch and autumn trees at Grant House on Officers Row in Vancouver, Washington",
+        "author": "Visitor7",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Grant_House-3.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 1560,
+        "height": 910
+      }
     },
     {
       "slug": "testimonials",
@@ -177,6 +195,10 @@
         [
           "Email inquiries",
           "Form details stay in your browser until you choose to open an email draft. Sending the draft shares those details with Brad through your email provider. Avoid including sensitive financial information."
+        ],
+        [
+          "Brad’s newsletter",
+          "When you ask for Brad’s field notes, we store your email address, the signup date, where on the site you joined, and which signup wording you saw. Brad and authorized site editors can access the list to manage his newsletter. Property inquiries and newsletter subscriptions are separate. Use the unsubscribe link in a newsletter or email Brad to stop receiving it. We keep a record of opt-outs so the address stays off future mailings."
         ],
         [
           "Hosting",

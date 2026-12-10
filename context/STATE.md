@@ -4,8 +4,12 @@ Current implementation and last verified release facts. Historical passes belong
 
 ## Brad’s photos review branch — December 9
 
-- The review branch adds 12 photos supplied by Brad to the current public design. The homepage leads into the salmon guide with a Buoy 10 catch. The fishing hub uses his marina portrait and Newport halibut. The salmon, coastal and boat-storage guides use his photos alongside trip and property details. About and the Battle Ground guide show the home he built.
+- The review branch adds 12 photos supplied by Brad to the current public design. The homepage leads into the salmon guide with a Buoy 10 catch. The fishing hub uses his marina portrait and Newport halibut. The salmon, coastal and boat-storage guides use his photos alongside trip and property details. About, the Battle Ground guide and the homeowner guide show the home he built.
 - Captions use Brad’s account or describe the visible scene. The images use optimized WebP derivatives with embedded source metadata removed. This branch is for review. The production release below remains the live baseline.
+
+## Homeowner and newsletter review branch
+
+Keith confirmed Brad built his own home in Battle Ground. The guide pairs that fact with documented county review and land surveying experience. Construction dates, costs, contractors and anecdotes have not been supplied. Buy, Sell and Home Value now open on distinct full-bleed local photographs with separate mobile compositions and one inquiry action. Field notes signup uses a dedicated newsletter database, separate from inquiries and listing storage. See `context/references/newsletter.md` for the release and mailing steps.
 
 ## Brokerage wordmark release
 

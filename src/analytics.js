@@ -4,7 +4,7 @@
   const privatePage = /^\/(studio|api|media|agent-login|listing-widget|search-widget|properties)(\/|$)/.test(
     location.pathname
   );
-  if (!production || privatePage) return;
+  if (!production || privatePage || location.pathname.replace(/\/$/, '') === '/newsletter/unsubscribe') return;
   const measurement = 'G-QSEE7DZFHP',
     container = 'GTM-WG4QVGN8',
     key = 'brad-analytics-choice-v1';

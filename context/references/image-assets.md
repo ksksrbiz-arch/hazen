@@ -93,3 +93,7 @@ The expanded guides additionally use the following resized WebP adaptations, cre
 - `guide-pacific-halibut.webp` shows a Pacific halibut on the seafloor. NOAA Fisheries, public domain. [Source](https://www.fisheries.noaa.gov/species/pacific-halibut).
 
 The property guide reuses the existing credited Washougal Harbor photo. Its clearance diagram and the fishing comparison graphics are HTML and CSS.
+
+## Full-bleed service page photographs
+
+The buyer page uses [a Columbia River Gorge sunset by the Forest Service Pacific Northwest Region](https://commons.wikimedia.org/wiki/File:Columbia_River_Gorge_NSA,_sunset_Columbia_Gorge.jpg). The seller page uses [Bonnie Moreland’s Washougal Harbor photograph](https://commons.wikimedia.org/wiki/File:Washougal_Harbor,_Washington_-_Flickr_-_Bonnie_Moreland_(free_images).jpg). Both sources mark their work as public domain. The valuation page uses [Grant House on Officers Row by Visitor7](https://commons.wikimedia.org/wiki/File:The_Grant_House-3.jpg) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The Grant House derivatives keep that license. Images are real regional scenes. None is presented as Brad’s home, a listing or a comparable sale. Desktop and mobile WebP derivatives use distinct crops from the source photographs. The location, linked photographer credit, license and crop notice are available with the image on each page.

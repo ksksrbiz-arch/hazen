@@ -1,3 +1,16 @@
+const serviceBar = document.querySelector('.service-mobile-action');
+if (serviceBar && 'IntersectionObserver' in window) {
+  const hero = document.querySelector('.service-hero'),
+    inquiryPanel = document.querySelector('#inquiry');
+  const update = () => {
+    serviceBar.hidden =
+      hero.getBoundingClientRect().bottom > 0 || inquiryPanel.getBoundingClientRect().top < innerHeight;
+  };
+  const observer = new IntersectionObserver(update);
+  observer.observe(hero);
+  observer.observe(inquiryPanel);
+}
+
 const menu = document.querySelector('.mobile-nav');
 if (menu) {
   document.addEventListener('keydown', event => {
@@ -163,12 +176,16 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     form.querySelector('[data-location-label]').textContent = address
       ? 'Property address' + (assessment ? ' *' : ' (optional)')
       : interest.value === 'Buying a home'
-        ? 'Preferred communities (optional)'
+        ? form.dataset.inquiry === 'buy'
+          ? 'Listing link or street address (optional)'
+          : 'Preferred communities (optional)'
         : 'Property or community (optional)';
     form.querySelector('#location-hint').textContent = address
       ? 'Include the city, if you know it.'
       : interest.value === 'Buying a home'
-        ? 'Share the places you are considering.'
+        ? form.dataset.inquiry === 'buy'
+          ? 'Paste the listing link or type an address. Still looking? You can describe the area.'
+          : 'Share the places you are considering.'
         : 'Add a place or property, if relevant.';
   };
   interest.addEventListener('change', () => {

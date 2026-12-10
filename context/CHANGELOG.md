@@ -375,6 +375,14 @@ Matched the Realty Pro, Inc. mark on Brad’s business card to the brokerage’s
 
 Keith approved PR #40 for main after the mobile comparison. The release uses the reviewed header, footer, license lookup and listing attribution.
 
+## December 9, 2026 — Homeowner guide, service pages and newsletter review
+
+Added Brad’s homeowner guide with city, county and Washington sources. Reworked the three homepage destinations around a specific inquiry and replaced the old buyer search FAQ. Added optional, one-field newsletter signup at the end of editorial pages, an editor-only audience export and a subscriber opt-out.
+
+## December 9, 2026 — Mobile first impressions on Buy, Sell and Home Value
+
+Replaced each service-page opening with a full-width regional photograph, a short first-person introduction and one inquiry action. Phone-specific crops preserve the landscape or house above the text. Photo attribution sits immediately below the image, followed by the first practical question. The review remains on PR #41.
+
 ## December 9, 2026 — Brad’s fishing and acreage photographs
 
-Added 12 contextual photos supplied by Brad to the current redesign on a review branch. The homepage, fishing hub, three field guides, About page and Battle Ground guide use the photos beside local guidance and first-hand details. The original 3024 × 4032 marina image has a smaller WebP derivative for the fishing hub. Text-message photos retain their original proportions.
+Added 12 contextual photos supplied by Brad to the current redesign on a review branch. The homepage, fishing hub, three field guides, About page, Battle Ground guide and homeowner guide use the photos beside local guidance and first-hand details. The original 3024 × 4032 marina image has a smaller WebP derivative for the fishing hub. Text-message photos retain their original proportions.
