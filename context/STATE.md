@@ -4,7 +4,7 @@ Current implementation and last verified release facts. Historical passes belong
 
 ## Homeowner and newsletter review branch
 
-Keith confirmed Brad built his own home in Battle Ground. The guide pairs that fact with documented county review and land surveying experience. Construction dates, costs, contractors and anecdotes have not been supplied. The three service pages each lead to one inquiry. Field notes signup uses a dedicated newsletter database, separate from inquiries and listing storage. See `context/references/newsletter.md` for the release and mailing steps.
+Keith confirmed Brad built his own home in Battle Ground. The guide pairs that fact with documented county review and land surveying experience. Construction dates, costs, contractors and anecdotes have not been supplied. Buy, Sell and Home Value now open on distinct full-bleed local photographs with separate mobile compositions and one inquiry action. Field notes signup uses a dedicated newsletter database, separate from inquiries and listing storage. See `context/references/newsletter.md` for the release and mailing steps.
 
 ## Brokerage wordmark release
 

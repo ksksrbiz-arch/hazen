@@ -28,8 +28,8 @@
     },
     {
       "slug": "buy",
-      "title": "Let’s find a place that works on a Tuesday.",
-      "intro": "A house can look perfect on a Saturday tour. Tell me about the drive you make every morning, the boat you need to park, or the parent you want closer. That’s where I’d start your search.",
+      "title": "Find your corner of Clark County.",
+      "intro": "A porch near town or a few acres past Battle Ground? Send me the home you keep coming back to. I’ll help you decide if it’s worth a visit.",
       "sections": [],
       "faqs": [
         [
@@ -46,17 +46,29 @@
         ]
       ],
       "service": {
-        "label": "Buying in Clark County",
+        "label": "Buying a home",
         "primary": [
           "#inquiry",
-          "Send Brad a property"
-        ]
+          "Ask Brad about a home"
+        ],
+        "place": "Columbia River Gorge",
+        "mobilePhoto": "columbia-gorge-evening-mobile.webp"
+      },
+      "socialPhoto": {
+        "file": "columbia-gorge-evening.webp",
+        "caption": "Sunset light over the Columbia River and layers of mountains in the Gorge",
+        "author": "Forest Service Pacific Northwest Region",
+        "source": "https://commons.wikimedia.org/wiki/File:Columbia_River_Gorge_NSA,_sunset_Columbia_Gorge.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "width": 1800,
+        "height": 1050
       }
     },
     {
       "slug": "sell",
-      "title": "Show me what a buyer might walk past.",
-      "intro": "You know why the shop has that extra door and which trees shade the patio in August. Before you spend a weekend painting or clearing out the garage, walk me through the place. We can decide what matters for your sale.",
+      "title": "Let buyers see what you love.",
+      "intro": "Show me where the evening light hits the deck. We’ll walk your place together and choose what buyers should see first, from the listing photos to the showing.",
       "sections": [],
       "faqs": [
         [
@@ -73,11 +85,23 @@
         ]
       ],
       "service": {
-        "label": "Selling in Southwest Washington",
+        "label": "Selling your home",
         "primary": [
           "#inquiry",
-          "Plan a walk-through with Brad"
-        ]
+          "Plan my walk-through"
+        ],
+        "place": "Washougal Harbor",
+        "mobilePhoto": "washougal-harbor-evening-mobile.webp"
+      },
+      "socialPhoto": {
+        "file": "washougal-harbor-evening.webp",
+        "caption": "Golden evening sky and dock pilings reflected in the Columbia River at Washougal Harbor",
+        "author": "Bonnie Moreland",
+        "source": "https://commons.wikimedia.org/wiki/File:Washougal_Harbor,_Washington_-_Flickr_-_Bonnie_Moreland_(free_images).jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "width": 1800,
+        "height": 1050
       }
     },
     {
@@ -114,8 +138,8 @@
     },
     {
       "slug": "home-valuation",
-      "title": "What would buyers compare your home with?",
-      "intro": "Send me your address and the detail someone would miss from the street. A finished shop, a busy corner or a roof near the end of its life can change which nearby sales make sense to put beside yours.",
+      "title": "What could your home sell for?",
+      "intro": "A house down the road just sold. How does yours compare? Give me your address and I’ll walk you through the sales that fit your home.",
       "sections": [],
       "faqs": [
         [
@@ -132,11 +156,23 @@
         ]
       ],
       "service": {
-        "label": "Home value · Clark County",
+        "label": "Your home’s value",
         "primary": [
           "#inquiry",
-          "Ask Brad for a price review"
-        ]
+          "Ask for my price range"
+        ],
+        "place": "Officers Row, Vancouver",
+        "mobilePhoto": "officers-row-porch-mobile.webp"
+      },
+      "socialPhoto": {
+        "file": "officers-row-porch.webp",
+        "caption": "The long white porch and autumn trees at Grant House on Officers Row in Vancouver, Washington",
+        "author": "Visitor7",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Grant_House-3.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 1560,
+        "height": 910
       }
     },
     {
