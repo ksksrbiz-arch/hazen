@@ -398,3 +398,7 @@ Merged PR #41 and deployed the Buy, Sell and Home Value pages and the Battle Gro
 ## December 9, 2026 — Brad’s photo release
 
 Keith approved PR #42 for main. Added 12 of Brad’s photos to eight public pages, with captions tied to the fishing guides, boat-storage measurements and Battle Ground acreage advice. Verified all photos on the reviewed preview and checked the placements at four screen widths.
+
+## December 9, 2026 — Remaining community photography
+
+Brought forward three credited photographs from the earlier visual branch without replacing the current site layout. Vancouver, Camas and Battle Ground use the new images alongside their own local guides. The six existing community photos use responsive WebP sources.

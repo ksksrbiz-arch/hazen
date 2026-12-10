@@ -2,9 +2,19 @@
 
 ## Current local community photos
 
-All six community cards and guide headers use `src/assets/community-*.webp`, with metadata in `src/community-photos.json`. Build overrides legacy image fields in `src/content.json`. Public credits include source, author, license, capture date and resizing/display crop. CC BY-SA adaptations retain their source license. Do not remove attribution or substitute an unrelated town. Dates range from 2005 to 2026; these are not current listing photos. Brush Prairie uses its actual post office; Battle Ground uses the nearby state park, identified as such.
+All six community cards and guide headers use `src/assets/community-*.webp`, with metadata in `src/community-photos.json`. The build uses the credited community photography in place of legacy illustrative image fields in `src/content.json`. Public credits include source, author, license, capture date and resizing/display crop. CC BY-SA adaptations retain their source license. Do not remove attribution or substitute an unrelated town. Dates range from 2005 to 2026; these are not current listing photos. Brush Prairie uses its actual post office; Battle Ground uses the nearby state park, identified as such.
 
 Verify location and commercial reuse rights, preserve provenance and optimize within the asset budget. Generated scenic hero/background images remain separately labeled.
+
+### Additional community photos
+
+| Source | Photographer | License |
+| --- | --- | --- |
+| [Marshall House](https://commons.wikimedia.org/wiki/File:The_Marshall_House-1.jpg) | Visitor7 | CC BY-SA 3.0 |
+| [Lacamas Lake Trail](https://commons.wikimedia.org/wiki/File:Lacamas_Lake_Trail,_Camas,_United_States_(Unsplash).jpg) | Jake Melara | CC0 1.0 |
+| [Cedar Creek Grist Mill](https://commons.wikimedia.org/wiki/File:Cedar_Creek_Grist_Mill_-_Clark_County_WA.jpg) | Robert Gaskin | CC BY 2.0 |
+
+Responsive variants use a 640-pixel long edge. The original license continues to apply to each adaptation.
 
 ## Original illustrative assets (historical provenance)
 
