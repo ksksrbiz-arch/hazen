@@ -1,18 +1,7 @@
-import {searchDomain} from './property-search.mjs';
+export const searchDomain = 'https://bradhazen.realtypronw.net';
 
-const sources = [
-  {name: 'Realty Pro', label: 'Brad’s brokerage', url: searchDomain + '/'},
-  {name: 'RMLS', label: 'Regional listing service', url: 'https://rmlscentral.com/our-story/'},
-  {
-    name: 'WA DOL',
-    label: 'Broker license lookup',
-    url: 'https://dol.wa.gov/professional-licenses/look-status-business-or-professional-license'
-  }
-];
+export const brokerageMark = `<a class="brokerage-mark" href="${searchDomain}/" aria-label="Realty Pro, Inc. — Brad’s brokerage"><img src="/assets/realty-pro-inc.png" alt="Realty Pro, Inc." width="191" height="23"></a>`;
 
-export const brokerSources = `<nav class="broker-sources" aria-label="Brokerage and public records">${sources
-  .map(
-    ({name, label, url}) =>
-      `<a href="${url}"><span class="source-label">${label}</span><strong>${name}</strong><span class="source-arrow" aria-hidden="true"></span></a>`
-  )
-  .join('')}</nav>`;
+export const licenseLookup = 'https://dol.wa.gov/professional-licenses/look-status-business-or-professional-license';
+export const listingSourceNote =
+  '<p class="listing-source-note">Listing cards identify the listing brokerage and MLS source. <a href="https://rmlscentral.com/our-story/">About RMLS</a></p>';

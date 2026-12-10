@@ -366,3 +366,11 @@ Keith authorized the complete review branch for bradhazen.com in PR #38. The rev
 ## December 9, 2026 — Brokerage references and interaction feedback
 
 Linked Brad’s Realty Pro site, the regional listing service and Washington’s license lookup in three clearly labeled badges. Added a credential section on About and a sitewide footer link. Search now flags unapplied edits while leaving the current results identified. Both checklists support undo after clearing. The mobile menu shows its open state, and the inquiry copy button confirms successful clipboard access. No license number or endorsement is asserted.
+
+## December 9, 2026 — Brokerage wordmark comparison preview
+
+Matched the Realty Pro, Inc. mark on Brad’s business card to the brokerage’s original artwork. The preview moves that single mark into the public header, footer and About page. RMLS links sit with property results and Washington’s broker lookup stays in the credentials section. No license number, sales count or membership seal was added.
+
+## December 9, 2026 — Brokerage wordmark release
+
+Keith approved PR #40 for main after the mobile comparison. The release uses the reviewed header, footer, license lookup and listing attribution.

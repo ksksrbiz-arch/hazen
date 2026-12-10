@@ -10,7 +10,11 @@ Verify location and commercial reuse rights, preserve provenance and optimize wi
 
 Created October 10, 2026 using the built-in image generation tool. These six original scenes were generated from text prompts without the Realty Pro photographs as reference inputs. They are illustrative Pacific Northwest settings, not actual listings or photographs of named communities.
 
-The earlier reference photographs and copied branding raster are excluded from the current source assets and deployment. Brad’s brokerage affiliation remains plain text. The original generated PNG files remain in scratch; only optimized WebP derivatives are shipped.
+The original reference photographs and three-company branding strip were excluded from that release. The original generated PNG files remain in scratch; only optimized WebP derivatives are shipped.
+
+## Realty Pro brokerage artwork
+
+The gold four-square Realty Pro, Inc. mark was visually matched to Brad’s supplied business card from October 10. The image file `src/assets/realty-pro-inc.png` isolates that single mark from the brokerage’s transparent horizontal artwork listed as `brand.png` in `docs/REFERENCE_ASSETS.json`. The artwork keeps its original proportions and colors. The West and Oregon marks belong to different entities and are excluded. Separate written brokerage brand guidelines have not been supplied. The MLS artwork on the listing cards continues to come from the listing provider.
 
 ## Asset paths and usage
 

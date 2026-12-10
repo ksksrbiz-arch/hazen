@@ -2,6 +2,10 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
+## Brokerage wordmark release
+
+PR #40 pairs Brad’s name with the gold Realty Pro, Inc. artwork shown on his supplied business card. The shared header and footer carry the mark. About links to the state broker lookup and listings retain MLS attribution near the results. Keith approved the reviewed design for release to main.
+
 ## Realty redesign release — December 9
 
 - PR #38 releases the reviewed homepage, first-person About page, responsive community and fishing cards, and tighter listings and contact sections. The four long guides offer night reading, section highlighting and reading progress. Interactive cards support keyboard focus and reduced motion.
