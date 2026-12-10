@@ -27,7 +27,8 @@ if (menu) {
 // Draft only: no inquiry data is uploaded or stored by the website.
 document.querySelectorAll('[data-inquiry]').forEach(form => {
   const backup = form.querySelector('.email-backup'),
-    status = form.querySelector('.form-status');
+    status = form.querySelector('.form-status'),
+    copyButton = form.querySelector('.copy-message');
   const interest = form.elements.interest,
     location = form.elements.location,
     sellerContext = form.querySelector('.seller-context');
@@ -217,6 +218,8 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
       encodeURIComponent(body);
     backup.hidden = false;
     form.classList.add('reviewing-draft');
+    copyButton.textContent = 'Copy Message';
+    delete copyButton.dataset.confirmed;
     backup.querySelector('textarea').value = body;
     backup.querySelector('[data-open-email]').href = href;
     backup.querySelector('[data-email-subject]').textContent = 'Subject: Website inquiry: ' + value('interest');
@@ -237,14 +240,21 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     status.textContent = 'Update your details, then review the draft again.';
     form.elements.name.focus();
   });
-  form.querySelector('.copy-message').addEventListener('click', async () => {
+  copyButton.addEventListener('click', async () => {
     const field = form.querySelector('.email-backup textarea');
+    const draft = field.value;
     try {
-      await navigator.clipboard.writeText(field.value);
+      await navigator.clipboard.writeText(draft);
+      if (backup.hidden || field.value !== draft) return;
+      copyButton.textContent = 'Message copied';
+      copyButton.dataset.confirmed = '';
       window.bradTrack?.('inquiry_copy', {form_type: form.dataset.inquiry});
       form.querySelector('.form-status').textContent =
         'Message copied. Paste it into an email to ' + contact.email + ' and send it.';
     } catch {
+      if (backup.hidden || field.value !== draft) return;
+      copyButton.textContent = 'Copy Message';
+      delete copyButton.dataset.confirmed;
       field.focus();
       field.select();
       form.querySelector('.form-status').textContent =
@@ -458,6 +468,7 @@ if (worksheet) {
   window.addEventListener('beforeprint', updateWorksheet);
   const printButton = worksheet.querySelector('[data-print-worksheet]'),
     resetButton = worksheet.querySelector('[data-reset-worksheet]'),
+    undoButton = worksheet.querySelector('[data-undo-worksheet]'),
     downloadButton = worksheet.querySelector('[data-download-worksheet]'),
     feedback = worksheet.querySelector('[data-worksheet-feedback]');
   printButton.hidden = resetButton.hidden = progress.hidden = false;
@@ -501,15 +512,36 @@ if (worksheet) {
     updateWorksheet();
     window.print();
   });
+  let clearedPlan = null;
+  const discardUndo = () => {
+    clearedPlan = null;
+    undoButton.hidden = true;
+  };
+  worksheet.addEventListener('input', discardUndo);
   resetButton.addEventListener('click', () => {
-    if ((checks.some(check => check.checked) || notes.value) && !confirm('Clear this page’s checks and notes?')) return;
+    if (!checks.some(check => check.checked) && !notes.value) {
+      if (!clearedPlan) feedback.textContent = 'Your checklist is already clear.';
+      return;
+    }
+    clearedPlan = {checked: checks.map(check => check.checked), notes: notes.value, exported: worksheetExported};
     checks.forEach(check => (check.checked = false));
     notes.value = '';
     worksheetExported = false;
-    if (feedback) feedback.textContent = 'Checks and notes cleared on this page.';
     updateWorksheet();
     worksheet.dispatchEvent(new Event('worksheet-reset'));
-    checks[0]?.focus();
+    undoButton.hidden = false;
+    undoButton.focus();
+    feedback.textContent = 'Checks and notes cleared. Choose Undo clear to bring them back.';
+  });
+  undoButton.addEventListener('click', () => {
+    if (!clearedPlan) return;
+    checks.forEach((check, i) => (check.checked = clearedPlan.checked[i]));
+    notes.value = clearedPlan.notes;
+    worksheetExported = clearedPlan.exported;
+    discardUndo();
+    updateWorksheet();
+    resetButton.focus();
+    feedback.textContent = 'Your checks and notes are back.';
   });
   updateWorksheet();
 }

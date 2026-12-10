@@ -18,6 +18,11 @@ test('inline search filters, more, validation, empty results and reset stay on t
   const frame = page.frameLocator('.property-search-frame');
   await expect(frame.locator('#search-status')).toContainText('Showing 6');
   await frame.getByLabel('City', {exact: true}).selectOption('Camas');
+  await expect(frame.locator('#filter-changes')).toContainText('Filters changed');
+  await expect(frame.locator('#search-status')).toContainText('Vancouver');
+  await frame.getByLabel('City', {exact: true}).selectOption('Vancouver');
+  await expect(frame.locator('#filter-changes')).toBeEmpty();
+  await frame.getByLabel('City', {exact: true}).selectOption('Camas');
   await frame.getByLabel('Minimum price').fill('500000');
   await frame.getByLabel('Maximum price').fill('400000');
   await frame.getByRole('button', {name: 'Search properties', exact: true}).click();
@@ -27,6 +32,7 @@ test('inline search filters, more, validation, empty results and reset stay on t
   await frame.getByLabel('Bedrooms', {exact: true}).selectOption('3');
   await frame.getByRole('button', {name: 'Search properties', exact: true}).click();
   await expect(frame.locator('#search-status')).toContainText('Camas');
+  await expect(frame.locator('#filter-changes')).toBeEmpty();
   const query = JSON.parse(await frame.locator('#search-results').getAttribute('data-search'));
   expect(query).toMatchObject({minPrice: 500000, maxPrice: 900000, beds: 3, propertyTypes: ['house']});
   await frame.getByRole('button', {name: 'Show more properties'}).click();
