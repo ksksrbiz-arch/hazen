@@ -38,7 +38,7 @@ export const homeownerPage = {
         fieldPhotos: ['battle-ground-home'],
         paragraphs: [
           'I spent more than 22 years as a Clark County review engineer and have more than 22 years of land surveying experience. A line across a drawing might indicate access. Standing in the driveway, you’ll have different questions. Can two cars pass? Who orders gravel? If a delivery truck needs to turn around, whose ground is it using?',
-          'Picture coming home in the dark with a car behind you while someone is opening the gate. Walk that stretch. If neighbors share it, ask the seller for the recorded easement and any road maintenance agreement. Have the title company identify the recorded documents and take questions about their meaning to a real estate attorney.',
+          'Walk that stretch once after dark, too, and check whether a car can wait off the road while the gate opens. If neighbors share it, ask the seller for the recorded easement and any road maintenance agreement. Have the title company identify the recorded documents and take questions about their meaning to a real estate attorney.',
           'When a fence, driveway or future shop would sit close to a line, ask a licensed land surveyor to locate that line. The county map is handy for finding a parcel, but a line on your phone can’t settle where the fence belongs.'
         ],
         links: [
