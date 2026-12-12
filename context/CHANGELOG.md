@@ -414,3 +414,7 @@ Made Brad’s confirmed Clark County review engineering and land surveying exper
 ## Site health check — December 12, 2026
 
 Live check of bradhazen.com after PR #44: both featured listings load, fallback links present, sitemap (28 URLs) and robots correct. Fixed: featured gallery photos were ~310px wide inside wider desktop cards (ported the search widget's image rules); zero beds/baths/sqft hidden on land and commercial cards; business structured data typed as RealEstateAgent with published facts only; Wrangler updated for a dev-only `ws` advisory. Added `tests/listing-card-display.test.mjs`. Browser and runtime suites could not run in this session (no Chromium download); changes were checked on the branch preview and production instead.
+
+## December 12, 2026 — Photographs for Guides & Tools
+
+Added topic-specific photography to all ten resource cards. Used Brad’s Battle Ground home and Duckworth, the Vancouver waterfront, and seven licensed Pexels photographs. The cards keep their existing links and filters. Credits and source licenses appear below the grid.

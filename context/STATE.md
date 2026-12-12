@@ -2,6 +2,11 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
+
+## Guides & Tools card photography
+
+All ten cards on the resource hub use distinct photos matched to their topics. The Battle Ground and boat-storage cards use Brad’s supplied images, Communities shows the Vancouver waterfront, and the featured-properties card identifies its image as an example. Photo credits appear below the guides and filters act on the same cards.
+
 ## December 12 health check
 
 Featured listing photos now fill each card on desktop, using the same provider image rules the search widget already had; before this they stayed about 310px wide inside wider cards. Land and commercial cards in both widgets hide beds, baths and square feet when the provider reports 0, and keep the price. The site's business node is now `RealEstateAgent` (an Organization subtype) with the published phone, portrait, Realty Pro as parent organization and Clark County as the area served. No founding claim, office address or license number is in structured data until confirmed. Wrangler was updated to clear a development-only `ws` advisory; production dependencies had none.

@@ -1,4 +1,5 @@
 import {homeownerPath} from './homeowner-guide.mjs';
+import {resourcePhotoCredits, resourcePhotos} from './resource-photos.mjs';
 const groups = [
   {
     id: 'selling-resources',
@@ -83,8 +84,29 @@ export const resourcesPage = {
     'Practical guides and preparation tools for buying, selling and talking with Brad. Explore freely; no registration is required.',
   sections: []
 };
+function resourceCard([href, type, title, detail]) {
+  const {
+    file,
+    size: [width, height],
+    alt = '',
+    example
+  } = resourcePhotos[href];
+  return `<a class="resource-card" href="${href}">
+    <div class="resource-card-photo">
+      <img src="/assets/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async">
+      ${example ? '<span>Example property</span>' : ''}
+    </div>
+    <div class="resource-card-copy">
+      <span class="resource-type">${type}</span>
+      <h3>${title}</h3>
+      <p>${detail}</p>
+      <span class="resource-action">Explore this step <span aria-hidden="true">→</span></span>
+    </div>
+  </a>`;
+}
+
 export function resourceHub() {
-  return `<div class="resource-finder" data-resource-finder hidden><div><label for="resource-search">Find a guide or tool</label><input id="resource-search" type="search" maxlength="100" placeholder="Try photos, checklist or communities" aria-describedby="resource-search-help"><p id="resource-search-help">Search titles and descriptions. Combine a topic with buying or selling.</p></div><div><label for="resource-topic">Your next move</label><select id="resource-topic"><option value="all">Buying and selling</option><option value="selling-resources">Preparing to sell</option><option value="buying-resources">Planning to buy</option></select></div><button type="button" data-resource-clear>Clear filters</button><p class="resource-results" data-resource-count role="status" aria-live="polite" aria-atomic="true"></p></div><p class="resource-no-results" data-resource-empty hidden>No guides match those filters. Try a shorter topic or clear the filters to see all guides.</p><nav class="page-sections" aria-label="Resource categories"><span>Explore</span><a href="#selling-resources">Preparing to sell</a><a href="#buying-resources">Planning your next move</a></nav>${groups.map(group => `<section class="resource-group" id="${group.id}" aria-labelledby="${group.id}-heading"><p class="eyebrow">Your preparation tools</p><h2 id="${group.id}-heading">${group.title}</h2><p>${group.intro}</p><div class="resource-grid">${group.items.map(([href, type, title, detail]) => `<a class="resource-card" href="${href}"><span class="resource-type">${type}</span><h3>${title}</h3><p>${detail}</p><span class="resource-action">Explore this step <span aria-hidden="true">→</span></span></a>`).join('')}</div></section>`).join('')}<aside class="resource-help"><div><h2>Not sure where to begin?</h2><p>Tell Brad what you have in mind. You can start a conversation before every decision is made.</p></div><a class="button" href="/contact/#inquiry">Talk With Brad</a></aside>`;
+  return `<div class="resource-finder" data-resource-finder hidden><div><label for="resource-search">Find a guide or tool</label><input id="resource-search" type="search" maxlength="100" placeholder="Try photos, checklist or communities" aria-describedby="resource-search-help"><p id="resource-search-help">Search titles and descriptions. Combine a topic with buying or selling.</p></div><div><label for="resource-topic">Your next move</label><select id="resource-topic"><option value="all">Buying and selling</option><option value="selling-resources">Preparing to sell</option><option value="buying-resources">Planning to buy</option></select></div><button type="button" data-resource-clear>Clear filters</button><p class="resource-results" data-resource-count role="status" aria-live="polite" aria-atomic="true"></p></div><p class="resource-no-results" data-resource-empty hidden>No guides match those filters. Try a shorter topic or clear the filters to see all guides.</p><nav class="page-sections" aria-label="Resource categories"><span>Explore</span><a href="#selling-resources">Preparing to sell</a><a href="#buying-resources">Planning your next move</a></nav>${groups.map(group => `<section class="resource-group" id="${group.id}" aria-labelledby="${group.id}-heading"><p class="eyebrow">Your preparation tools</p><h2 id="${group.id}-heading">${group.title}</h2><p>${group.intro}</p><div class="resource-grid">${group.items.map(resourceCard).join('')}</div></section>`).join('')}${resourcePhotoCredits(groups.flatMap(group => group.items))}<aside class="resource-help"><div><h2>Not sure where to begin?</h2><p>Tell Brad what you have in mind. You can start a conversation before every decision is made.</p></div><a class="button" href="/contact/#inquiry">Talk With Brad</a></aside>`;
 }
 
 export function resourceOverview() {
