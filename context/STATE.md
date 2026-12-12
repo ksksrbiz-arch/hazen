@@ -3,6 +3,10 @@
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
 
+## No AI scenery on public pages — December 12
+
+Ramey Gardner's review (via Brad, December 11) asked for real photos in place of AI illustration. Every inner page header now uses the credited CC0 Columbia River sunrise with its credit, and the "Still have questions?" banner uses the public-domain Columbia Gorge evening photo. The seller marketing page shows Brad's Battle Ground home, labeled as not a current listing. Pages without their own photo share the sunrise in link previews. No generated image renders on any public page; the generated files remain in `src/assets/` as unused history. The footer no longer says "Design preview"; it still says inquiry forms prepare an email draft, which stays true until direct delivery ships. The last hypothetical in the Battle Ground homeowner guide is now a plain instruction.
+
 ## Guides & Tools card photography
 
 All ten cards on the resource hub use distinct photos matched to their topics. The Battle Ground and boat-storage cards use Brad’s supplied images, Communities shows the Vancouver waterfront, and the featured-properties card identifies its image as an example. Photo credits appear below the guides and filters act on the same cards.

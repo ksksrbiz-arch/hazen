@@ -91,7 +91,7 @@ export const homeownerPage = {
         id: 'room-to-build',
         title: 'Take the shop you want back to the map',
         paragraphs: [
-          'Say you love the house, but the reason you’d buy it is the flat patch behind the garage. Sketch the shop footprint, the driveway to it and the room you need to turn a trailer. Take that sketch and the parcel number to the planning counter. You’ll get a more useful conversation than asking whether the lot is “big enough.”',
+          'If a flat spot behind the garage is the reason a property appeals to you, sketch the shop footprint, the driveway to it and the room you need to turn a trailer. Take that sketch and the parcel number to the planning counter. You’ll get a more useful conversation than asking whether the lot is “big enough.”',
           'First confirm who has jurisdiction. The City of Battle Ground points out that a Battle Ground mailing address can fall outside city limits. Start with the parcel record, then ask the right office about setbacks, lot coverage and what permits your project would need. If there’s a creek or wet ground nearby, ask what review or field work the site may need before relying on a map.',
           'For a shop or addition that’s already there, request the permit number and ask the issuing office whether final inspections were recorded. If an older file is missing online, ask for a records search. Save the answer alongside the plans.'
         ],

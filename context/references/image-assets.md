@@ -9,7 +9,7 @@ The resources page uses Brad’s supplied home and boat photographs, a credited 
 
 All six community cards and guide headers use `src/assets/community-*.webp`, with metadata in `src/community-photos.json`. The build uses the credited community photography in place of legacy illustrative image fields in `src/content.json`. Public credits include source, author, license, capture date and resizing/display crop. CC BY-SA adaptations retain their source license. Do not remove attribution or substitute an unrelated town. Dates range from 2005 to 2026; these are not current listing photos. Brush Prairie uses its actual post office; Battle Ground uses the nearby state park, identified as such.
 
-Verify location and commercial reuse rights, preserve provenance and optimize within the asset budget. Generated scenic hero/background images remain separately labeled.
+Verify location and commercial reuse rights, preserve provenance and optimize within the asset budget. As of December 12, 2026 no generated image renders on a public page; the generated files stay in `src/assets/` as unused history. Do not reintroduce them.
 
 ### Additional community photos
 
