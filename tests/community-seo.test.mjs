@@ -44,7 +44,8 @@ test('community shares use the matching licensed photograph with a descriptive a
     assert.equal(seo.imageAlt, photo.caption);
   }
   const home = pageSeo({slug: '', title: 'Home'}, 'description');
-  assert.match(home.imageAlt, /Illustrative/);
+  assert.equal(home.image, 'https://bradhazen.com/assets/columbia-sunrise.webp');
+  assert.match(home.imageAlt, /Columbia River/);
 });
 
 test('community structured data retains the breadcrumb hierarchy and cannot close its script element', () => {

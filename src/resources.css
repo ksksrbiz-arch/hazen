@@ -100,7 +100,7 @@
 .login-wordmark>span{font-size:20px;font-weight:600;letter-spacing:1px;line-height:1.4}
 .login-wordmark small{display:block;font-size:9px;font-weight:400;letter-spacing:1px;color:#e5e9ec}
 .agent-login-main{display:grid;grid-template-columns:1.15fr 1fr;max-width:1200px;margin:3rem auto;padding:0 1.5rem;gap:0}
-.agent-login-scene{min-width:0;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:3rem 2.5rem;background:linear-gradient(135deg,rgba(12,29,44,.93),rgba(12,29,44,.6)),url('/assets/river-hero.webp') center/cover;color:#fff}
+.agent-login-scene{min-width:0;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:3rem 2.5rem;background:linear-gradient(135deg,rgba(12,29,44,.93),rgba(12,29,44,.6)),url('/assets/columbia-sunrise.webp') center/cover;color:#fff}
 .agent-login-scene .eyebrow{color:#e3c37d;font-size:11px;letter-spacing:1.5px}
 .agent-login-scene h1{font-size:clamp(29px,3.4vw,43px);line-height:1.4;margin:1rem 0;color:#fff}
 .agent-login-scene p{font-size:14px;line-height:1.9}

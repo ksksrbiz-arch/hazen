@@ -66,8 +66,8 @@ export function pageSeo(page, description) {
       : titles[page.slug] || `${page.title} | Brad Hazen`,
     description: page.guide?.description || descriptions[page.slug] || description,
     url: `${siteOrigin}/${page.slug}${page.slug ? '/' : ''}`,
-    image: `${siteOrigin}/assets/${photo?.file || 'river-hero.webp'}`,
-    imageAlt: photo?.caption || 'Illustrative Pacific Northwest river landscape',
+    image: `${siteOrigin}/assets/${photo?.file || 'columbia-sunrise.webp'}`,
+    imageAlt: photo?.caption || 'Sunrise over the Columbia River and Mount Hood from Vancouver, Washington',
     openGraphType: page.guide ? 'article' : 'website',
     lastModified: page.guide ? page.guide.reviewedOn || guideReviewDate : undefined
   };

@@ -418,3 +418,6 @@ Live check of bradhazen.com after PR #44: both featured listings load, fallback 
 ## December 12, 2026 — Photographs for Guides & Tools
 
 Added topic-specific photography to all ten resource cards. Used Brad’s Battle Ground home and Duckworth, the Vancouver waterfront, and seven licensed Pexels photographs. The cards keep their existing links and filters. Credits and source licenses appear below the grid.
+
+## No AI scenery and footer cleanup — 2026-12-12
+Replaced the generated river scene behind inner page headers, the sign-in panel and the social-preview fallback with the credited CC0 Columbia River sunrise; replaced the generated porch behind the contact banner with the public-domain Columbia Gorge evening photo; replaced the seller-marketing showcase illustration with Brad's Battle Ground home. Removed the "Design preview" footer sentence, rewrote the footer imagery note and the last "Say you love the house" hypothetical in the homeowner guide. Built output contains no generated image on any public page. `npm run verify` passed (163 tests). Source: Ramey Gardner's suggestions 2 and 9, approved by Keith December 12.
