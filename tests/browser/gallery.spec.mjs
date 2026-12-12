@@ -25,6 +25,7 @@ test.describe('without JavaScript', () => {
     await page.goto('/brads-listings/', {waitUntil: 'domcontentloaded'});
     await expect(page.locator('[data-gallery-status]')).toBeHidden();
     await expect(page.locator('noscript').first()).toBeAttached();
+    await expect(page.getByRole('link', {name: 'Open Brad’s Realty Pro site'})).toBeVisible();
     await page.locator('.listing-footnote summary').click();
     await expect(page.getByRole('link', {name: 'NE Hazen Avenue · MLS 24434415'})).toBeVisible();
   });

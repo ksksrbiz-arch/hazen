@@ -188,3 +188,29 @@
     border-top: 1px solid #c5d0c6;
   }
 }
+
+.broker-experience {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 8px 18px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.broker-experience li {
+  display: grid;
+  gap: 1px;
+  padding: 8px 12px;
+  border-inline-start: 2px solid #8ba293;
+  background: #edf2eb;
+  color: #274438;
+}
+
+.broker-experience strong {
+  font-size: 1.13rem;
+}
+
+.broker-experience span {
+  font-size: .9rem;
+}

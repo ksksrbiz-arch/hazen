@@ -1,5 +1,6 @@
 import {contact} from '../src/contact.js';
 import {sellerGoals} from '../src/inquiry-model.js';
+import {bradPhoto} from './brad-photos.mjs';
 export const sellerChecklist = [
   ['Your goals', 'Preferred timing, what matters most in the sale, and questions about your next move.'],
   ['Property essentials', 'Address, home or land type, approximate size, and the features buyers should understand.'],
@@ -30,7 +31,7 @@ export const sellerChecklistText =
   '\n';
 
 export function sellerHomepage() {
-  return `<section class="seller-feature section" aria-labelledby="seller-feature-heading"><div class="seller-feature-copy"><p class="eyebrow">For your next listing</p><h2 id="seller-feature-heading">Put your property’s strongest details forward.</h2><p>A clear presentation gives buyers a place to explore the photos, understand the property, and take the next step with Brad.</p><ul><li>A dedicated property page with photos and key details</li><li>A shareable link for the listing conversation</li><li>A direct way to ask about the home or a showing</li></ul><div class="page-actions"><a class="button" href="/listing-marketing/">Explore the Listing Approach</a><a href="/sell/#inquiry">Talk About My Property</a></div></div><figure><img src="/assets/prairie-home.webp" width="600" height="338" alt="Illustrative country home in a Pacific Northwest landscape" loading="lazy" decoding="async"><figcaption>Original AI-generated illustration · not an actual listing</figcaption></figure></section>`;
+  return `<section class="seller-feature section" aria-labelledby="seller-feature-heading"><div class="seller-feature-copy"><p class="eyebrow">For your next listing</p><h2 id="seller-feature-heading">Put your property’s strongest details forward.</h2><p>A clear presentation gives buyers a place to explore the photos, understand the property, and take the next step with Brad.</p><ul><li>A dedicated property page with photos and key details</li><li>A shareable link for the listing conversation</li><li>A direct way to ask about the home or a showing</li></ul><div class="page-actions"><a class="button" href="/listing-marketing/">Explore the Listing Approach</a><a href="/sell/#inquiry">Talk About My Property</a></div></div>${bradPhoto('battle-ground-home')}</section>`;
 }
 
 export function sellerPreparation() {

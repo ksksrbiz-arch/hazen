@@ -402,3 +402,11 @@ Keith approved PR #42 for main. Added 12 of Brad’s photos to eight public page
 ## December 9, 2026 — Remaining community photography
 
 Brought forward three credited photographs from the earlier visual branch without replacing the current site layout. Vancouver, Camas and Battle Ground use the new images alongside their own local guides. The six existing community photos use responsive WebP sources.
+
+## December 12, 2026 — Website meeting follow-up
+
+Replaced the homepage seller illustration with Brad’s supplied Battle Ground home photo. Refined the About and service-page copy using confirmed background and added a Homes for Anglers section to Buy that links to the existing boat-storage guide.
+
+## December 12, 2026 — Credentials and listing access
+
+Made Brad’s confirmed Clark County review engineering and land surveying experience scannable on the homepage and About page. Put the brokerage link outside the listing embed on both public gallery pages. Live browser QA confirmed East Yacolt Road and NE Hazen Avenue rendered before the fallback change.
