@@ -1,6 +1,6 @@
 import {communitySpotlight, regionalImage} from './community-photos.mjs';
 import {bradPhoto} from './brad-photos.mjs';
-import {brokerageMark, licenseLookup, listingSourceNote} from './broker-sources.mjs';
+import {brokerageMark, experienceHighlights, licenseLookup, listingSourceNote} from './broker-sources.mjs';
 import {homeownerPage} from './homeowner-guide.mjs';
 import {serviceBody} from './service-pages.mjs';
 import {signup, newsletterPage, unsubscribePage, newsletterSource, leaveNewsletter} from './newsletter.mjs';
@@ -174,8 +174,8 @@ ${featuredSection}
   <div class="home-agent-card">${agentPortrait('(max-width: 460px) 85vw, (max-width: 760px) 420px, (max-width: 1300px) 38vw, 465px')}
     <div class="home-agent-copy">
       <p class="eyebrow">Meet your broker</p><h2 id="home-agent-heading">Brad Hazen</h2>
-      <p class="home-agent-role">Real Estate Broker · Realty Pro, Inc.</p>
-      <p>I’m a Southwest Washington real estate broker and a Pacific Northwest fisherman. I spent more than 22 years as a Clark County review engineer and have more than 22 years of land surveying experience.</p>
+      <p class="home-agent-role">Real Estate Broker · <a href="/about/#broker-details">Realty Pro, Inc.</a></p>
+      ${experienceHighlights}
       <p>When we tour acreage, I’ll help you look at the usable ground, access and utility records with your plans in mind. If you’re selling, we can document the improvements buyers will ask about before the home goes on the market.</p>
       <div class="home-agent-actions">${button('/about/', 'Get to Know Brad')}<a href="/contact/#inquiry">Connect With Brad <span aria-hidden="true">→</span></a></div>
     </div>

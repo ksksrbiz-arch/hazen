@@ -1,6 +1,7 @@
 import {homeownerPath} from './homeowner-guide.mjs';
 import {contact} from '../src/contact.js';
 import {bradPhoto} from './brad-photos.mjs';
+import {experienceHighlights} from './broker-sources.mjs';
 
 export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark, licenseLookup, escape: e}) {
   return `<article class="brad-story">
@@ -19,12 +20,13 @@ export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark
       ${brokerageMark}
       <div><h2 id="broker-details-heading">My brokerage and credentials</h2>
       <p>I work with Realty Pro, Inc. You can find my real estate license by searching for Brad Hazen in Washington’s public records.</p>
+      ${experienceHighlights}
       <a href="${licenseLookup}">Look up my Washington license</a></div>
     </section>
     <div class="brad-walk">
       <section>
         <h2>What I look for on acreage</h2>
-        <p>I spent more than 22 years as a Clark County review engineer and have more than 22 years of land surveying experience. On a showing, that background helps me ask about access, utility records and where the usable ground is. If a boundary or a shared road raises a question, I can help you identify the right records or who to ask before you commit.</p>
+        <p>On a showing, my county review and surveying experience helps me ask about access, utility records and where the usable ground is. If a boundary or a shared road raises a question, I can help you identify the right records or who to ask before you commit.</p>
         <a href="${homeownerPath}">Read my Battle Ground homeowner guide <span aria-hidden="true">→</span></a>
       </section>
       <section>

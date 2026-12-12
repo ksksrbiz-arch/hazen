@@ -4,6 +4,8 @@ Current implementation and last verified release facts. Historical passes belong
 
 ## December 12 meeting follow-up
 
+The homepage and About page highlight the two independently confirmed experience durations and link to the brokerage and public license lookup. The two featured listing embeds rendered East Yacolt Road and NE Hazen Avenue in a live browser. The review branch also puts a direct link to Brad’s Realty Pro site outside both embeds so it is available during loading or provider outages.
+
 The review branch uses Brad’s Battle Ground home photo in the homepage seller section, clarifies how Brad’s county review and surveying experience informs his real estate work, and adds a Buy page section on boat access, shop clearance, storage and launch access. The homepage already has adjacent Search Properties and Explore Fishing Guides actions. Closed sales, client stories, testimonials, transaction count, exact real estate tenure and the license number still need confirmed inputs. The inquiry forms still prepare email drafts. Direct inbox delivery needs a configured sender and end-to-end verification.
 
 ## Community guide photography

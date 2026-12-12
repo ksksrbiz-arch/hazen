@@ -5,3 +5,8 @@ export const brokerageMark = `<a class="brokerage-mark" href="${searchDomain}/" 
 export const licenseLookup = 'https://dol.wa.gov/professional-licenses/look-status-business-or-professional-license';
 export const listingSourceNote =
   '<p class="listing-source-note">Listing cards identify the listing brokerage and MLS source. <a href="https://rmlscentral.com/our-story/">About RMLS</a></p>';
+
+export const experienceHighlights = `<ul class="broker-experience" aria-label="Brad’s professional experience">
+  <li><strong>22+ years</strong><span>Clark County review engineering</span></li>
+  <li><strong>22+ years</strong><span>Land surveying experience</span></li>
+</ul>`;
