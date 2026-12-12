@@ -26,6 +26,7 @@ export function searchWidgetResponse() {
   .YLOPO-widget .listing-image-with-map-image-layout,.YLOPO-widget .listin-image-with-map-compliance-bin,.YLOPO-widget .full-background-img,.YLOPO-widget .full-background-img .img{width:100%!important;height:100%!important}
   .YLOPO-widget .listing-status-flag{background:#173f47!important;color:#fff!important}
   .YLOPO-widget .favorite-icon-wrapper{display:none!important}
+  .YLOPO-widget .info-block[data-zero-value]{display:none!important}
   [hidden]{display:none!important}@media(max-width:700px){.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px;gap:14px}.actions{grid-column:1/-1}}@media(max-width:380px){.filters{grid-template-columns:1fr}.actions{flex-wrap:wrap}}
   `;
   const query = {locations: [{city: 'Vancouver', state: 'WA'}], propertyTypes: [], limit: 6};

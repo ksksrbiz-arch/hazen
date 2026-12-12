@@ -2,6 +2,10 @@
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
+## December 12 health check
+
+Featured listing photos now fill each card on desktop, using the same provider image rules the search widget already had; before this they stayed about 310px wide inside wider cards. Land and commercial cards in both widgets hide beds, baths and square feet when the provider reports 0, and keep the price. The site's business node is now `RealEstateAgent` (an Organization subtype) with the published phone, portrait, Realty Pro as parent organization and Clark County as the area served. No founding claim, office address or license number is in structured data until confirmed. Wrangler was updated to clear a development-only `ws` advisory; production dependencies had none.
+
 ## December 12 meeting follow-up
 
 The homepage and About page highlight the two independently confirmed experience durations and link to the brokerage and public license lookup. The two featured listing embeds rendered East Yacolt Road and NE Hazen Avenue in a live browser. The review branch also puts a direct link to Brad’s Realty Pro site outside both embeds so it is available during loading or provider outages.
