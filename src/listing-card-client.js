@@ -25,7 +25,7 @@ function decorateListingCard(card) {
   card.querySelectorAll('.info-block').forEach(block => {
     const label = block.querySelector('.label')?.textContent.trim().toLowerCase() || '';
     const value = block.textContent.replace(block.querySelector('.label')?.textContent || '', '').trim();
-    if (/^(beds?|baths?|sq\\s*ft|sqft)$/.test(label) && /^0(\\.0+)?$/.test(value)) block.dataset.zeroValue = '';
+    if (/^(beds?|baths?|sq\\.?\\s*ft\\.?|sqft)$/.test(label) && /^0(\\.0+)?$/.test(value)) block.dataset.zeroValue = '';
   });
   detail.setAttribute('aria-label', detail.textContent + ' for ' + addressText + ' (opens in a new tab)');
 }

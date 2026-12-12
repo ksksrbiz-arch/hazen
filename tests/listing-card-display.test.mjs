@@ -38,6 +38,10 @@ test('Land cards hide zero beds, baths and square feet but keep price and real c
   assert.equal('zeroValue' in price.dataset, false);
   for (const hidden of [beds, baths, sqft]) assert.equal('zeroValue' in hidden.dataset, true);
 
+  const dotted = block('Sq. Ft.', '0.0');
+  decorate(card([dotted]));
+  assert.equal('zeroValue' in dotted.dataset, true);
+
   const homeBeds = block('Beds', '3');
   const homeSqft = block('Sqft', '1,850');
   decorate(card([homeBeds, homeSqft]));
@@ -58,7 +62,7 @@ test('Site structured data identifies Brad’s real estate business using publis
   assert.ok(agent);
   assert.equal(agent.telephone.replace(/\D/g, ''), contact.phoneHref.replace(/\D/g, ''));
   assert.equal(agent.parentOrganization.name, 'Realty Pro, Inc.');
-  assert.equal(agent.founder['@id'], graph.find(node => node['@type'] === 'Person')['@id']);
+  assert.equal(agent.founder, undefined, 'no founding claim until confirmed');
   assert.equal(agent.address, undefined, 'no office address until confirmed');
   assert.equal(graph.find(node => node['@type'] === 'WebSite').publisher['@id'], agent['@id']);
 });

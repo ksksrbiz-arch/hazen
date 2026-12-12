@@ -4,7 +4,7 @@ Current implementation and last verified release facts. Historical passes belong
 
 ## December 12 health check
 
-Featured listing photos now fill each card on desktop, using the same provider image rules the search widget already had; before this they stayed about 310px wide inside wider cards. Land and commercial cards in both widgets hide beds, baths and square feet when the provider reports 0, and keep the price. The site's business node is now `RealEstateAgent` (an Organization subtype) with the published phone, portrait, Realty Pro as parent organization and Clark County as the area served. No office address or license number is in structured data until confirmed. Wrangler was updated to clear a development-only `ws` advisory; production dependencies had none.
+Featured listing photos now fill each card on desktop, using the same provider image rules the search widget already had; before this they stayed about 310px wide inside wider cards. Land and commercial cards in both widgets hide beds, baths and square feet when the provider reports 0, and keep the price. The site's business node is now `RealEstateAgent` (an Organization subtype) with the published phone, portrait, Realty Pro as parent organization and Clark County as the area served. No founding claim, office address or license number is in structured data until confirmed. Wrangler was updated to clear a development-only `ws` advisory; production dependencies had none.
 
 ## December 12 meeting follow-up
 

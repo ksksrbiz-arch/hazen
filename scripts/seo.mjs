@@ -85,8 +85,7 @@ export function structuredData(page, seo) {
     image: origin + '/assets/' + portrait.file,
     telephone: '+1-360-921-9484',
     areaServed: {'@type': 'AdministrativeArea', name: 'Clark County, Washington'},
-    parentOrganization: {'@type': 'Organization', name: 'Realty Pro, Inc.', url: 'https://www.realtypronw.net/'},
-    founder: {'@id': origin + '/#brad'}
+    parentOrganization: {'@type': 'Organization', name: 'Realty Pro, Inc.', url: 'https://www.realtypronw.net/'}
   };
   const person = {
     '@type': 'Person',
