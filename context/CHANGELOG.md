@@ -410,3 +410,7 @@ Replaced the homepage seller illustration with Brad’s supplied Battle Ground h
 ## December 12, 2026 — Credentials and listing access
 
 Made Brad’s confirmed Clark County review engineering and land surveying experience scannable on the homepage and About page. Put the brokerage link outside the listing embed on both public gallery pages. Live browser QA confirmed East Yacolt Road and NE Hazen Avenue rendered before the fallback change.
+
+## Site health check — December 12, 2026
+
+Live check of bradhazen.com after PR #44: both featured listings load, fallback links present, sitemap (28 URLs) and robots correct. Fixed: featured gallery photos were ~310px wide inside wider desktop cards (ported the search widget's image rules); zero beds/baths/sqft hidden on land and commercial cards; business structured data typed as RealEstateAgent with published facts only; Wrangler updated for a dev-only `ws` advisory. Added `tests/listing-card-display.test.mjs`. Browser and runtime suites could not run in this session (no Chromium download); changes were checked on the branch preview and production instead.

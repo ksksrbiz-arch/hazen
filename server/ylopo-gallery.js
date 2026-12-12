@@ -10,7 +10,12 @@ export const widgetStyle = `
 .YLOPO-widget .grid-view-item[hidden]{display:none!important}
 .YLOPO-widget .grid-view-item{width:auto!important;float:none!important;padding:0!important;margin:0!important}
 .YLOPO-widget .gallery-card-b,.YLOPO-widget .gallery-card-b-main-card{width:100%!important;height:auto!important;min-height:0!important}.YLOPO-widget .gallery-card-b-details-container{height:auto!important;min-height:0!important}.YLOPO-widget .gallery-card-b{border:1px solid #dce3df!important;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 22px #142f3510}
-.YLOPO-widget .gallery-card-b-image-container{height:260px!important}
+.YLOPO-widget .gallery-card-b-image-container{height:260px!important;width:100%!important}
+/* Same photo sizing the search widget already uses; without it Ylopo keeps a ~310px desktop photo inside a wider card. */
+.YLOPO-widget .gallery-card-b-image-container>div{width:100%!important}.YLOPO-widget .gallery-card-b-image-container>a{display:block;height:100%}
+.YLOPO-widget .gallery-card-b-image-container img{object-fit:cover;width:100%!important}
+.YLOPO-widget .listing-image-with-map-image-layout,.YLOPO-widget .listin-image-with-map-compliance-bin,.YLOPO-widget .full-background-img,.YLOPO-widget .full-background-img .img{width:100%!important;height:100%!important}
+.YLOPO-widget .info-block[data-zero-value]{display:none!important}
 .YLOPO-widget .gallery-card-b-address-block{padding:20px 16px 12px!important;font:600 23px/1.35 system-ui!important;text-align:left}
 .YLOPO-widget .locality{font:400 15px/1.6 system-ui!important;color:#526269}
 .YLOPO-widget .locality span{color:#526269!important}

@@ -75,11 +75,18 @@ export function pageSeo(page, description) {
 
 export function structuredData(page, seo) {
   const origin = siteOrigin;
+  // RealEstateAgent is an Organization subtype, so existing publisher references stay valid.
+  // Only facts already published on the site: name, phone, portrait, brokerage and the county in the title.
   const editorial = {
-    '@type': 'Organization',
+    '@type': 'RealEstateAgent',
     '@id': origin + '/#editorial',
     name: 'Brad Hazen Real Estate',
-    url: origin + '/'
+    url: origin + '/',
+    image: origin + '/assets/' + portrait.file,
+    telephone: '+1-360-921-9484',
+    areaServed: {'@type': 'AdministrativeArea', name: 'Clark County, Washington'},
+    parentOrganization: {'@type': 'Organization', name: 'Realty Pro, Inc.', url: 'https://www.realtypronw.net/'},
+    founder: {'@id': origin + '/#brad'}
   };
   const person = {
     '@type': 'Person',
