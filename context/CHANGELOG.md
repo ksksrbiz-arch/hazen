@@ -421,3 +421,4 @@ Added topic-specific photography to all ten resource cards. Used Brad’s Battle
 
 ## No AI scenery and footer cleanup — 2026-12-12
 Replaced the generated river scene behind inner page headers, the sign-in panel and the social-preview fallback with the credited CC0 Columbia River sunrise; replaced the generated porch behind the contact banner with the public-domain Columbia Gorge evening photo; replaced the seller-marketing showcase illustration with Brad's Battle Ground home. Removed the "Design preview" footer sentence, rewrote the footer imagery note and the last "Say you love the house" hypothetical in the homeowner guide. Built output contains no generated image on any public page. `npm run verify` passed (163 tests). Source: Ramey Gardner's suggestions 2 and 9, approved by Keith December 12.
+Also rewrote the "Picture coming home in the dark" scenario in the same guide as a plain instruction (follow-up commit).
