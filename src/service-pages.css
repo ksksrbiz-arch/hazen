@@ -43,6 +43,7 @@
 .service-notes {display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,5vw,75px);margin:clamp(28px,4.5vw,65px) 0;}
 .service-heading h2,.service-aside h2 {font-size:clamp(1.65rem,2.7vw,2.65rem);line-height:1.12;margin:0 0 10px;}
 .service-heading p,.service-aside p {margin:0;max-width:48ch;}
+.service-heading p + p {margin-top:12px;}
 .service-rows {margin:0;background:var(--service-paper);border:1px solid var(--service-line);border-radius:16px;padding:0 clamp(16px,2.6vw,32px);}
 .service-rows div {padding:15px 0;}
 .service-rows div + div {border-top:1px solid var(--service-line);}

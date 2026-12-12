@@ -13,7 +13,7 @@ export const fishingPhoto = {
 };
 
 const fishingPath = '/fishing-with-brad/';
-const boatStoragePath = '/homes-with-boat-storage/';
+export const boatStoragePath = '/homes-with-boat-storage/';
 
 const guideCards = `<div class="fishing-card-grid">
   ${fishingTopics

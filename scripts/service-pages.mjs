@@ -1,11 +1,18 @@
+import {boatStoragePath} from './fishing.mjs';
 import {homeownerPath} from './homeowner-guide.mjs';
 import {inquiry} from './inquiry.mjs';
 
 function buyGuide() {
-  return `<section id="guide" class="service-notes"><div class="service-heading"><h2>What would an ordinary day here look like?</h2><p>At a showing, tell me the one thing this place has to get right. We can look for the answer together. If you’re still looking, <a class="service-text-link" href="/search/">browse current homes</a> and bring me one that catches your eye.</p></div>
+  return `<section id="guide" class="service-notes"><div class="service-heading"><h2>What does this property need to do for you?</h2><p>At a showing, tell me the one thing this place has to get right. We can look for the answer together. If you’re still looking, <a class="service-text-link" href="/search/">browse current homes</a> and bring me one that catches your eye.</p></div>
     <dl class="service-rows"><div><dt>“I can get to work on time.”</dt><dd>Drive your usual route when you’d really leave. Include the school drop-off or the left turn onto the main road. A map’s mileage won’t tell you how that morning feels.</dd></div>
     <div><dt>“There’s room for my shop.”</dt><dd>Walk from the road to the spot you have in mind. Bring the footprint and door height. We can check the parcel records and ask planning about the intended use.</dd></div>
     <div><dt>“I can keep up with this place.”</dt><dd>Ask what the owner takes care of every season. A short driveway on city services comes with a different list than a shared lane, a well and a septic system.</dd></div></dl></section>
+    <section id="homes-for-anglers" class="service-notes" aria-labelledby="homes-for-anglers-heading">
+      <div class="service-heading"><h2 id="homes-for-anglers-heading">Homes for anglers</h2><p>I fish the Columbia and the Oregon coast. If you’re shopping with a boat in mind, bring the dimensions of the whole rig so we can judge the space on a showing.</p><p><a class="service-text-link" href="${boatStoragePath}">Read the boat and RV storage guide <span aria-hidden="true">→</span></a></p></div>
+      <dl class="service-rows"><div><dt>Trailer access</dt><dd>Check the gate width, driveway grade and turning room before you count on backing in.</dd></div>
+      <div><dt>Shop clearance</dt><dd>Measure the opening and usable depth with the trailer tongue, motor and tallest gear included.</dd></div>
+      <div><dt>Storage and launch access</dt><dd>Ask about recorded restrictions on outdoor storage and drive the route to the ramp you expect to use.</dd></div></dl>
+    </section>
     <aside class="service-aside"><div><h2>I built my home in Battle Ground.</h2><p>Here’s how I’d walk a property with you, from the road to the drainfield.</p></div><a href="${homeownerPath}">Read my homeowner guide <span aria-hidden="true">→</span></a></aside>
 `;
 }
@@ -18,7 +25,7 @@ function sellGuide() {
 `;
 }
 function valueGuide() {
-  return `<section id="guide" class="service-notes"><div class="service-heading"><h2>Which nearby sale tells us the most?</h2><p>Imagine two houses with the same square footage. One has a finished shop on a quiet lane. The other has a new kitchen on a busy corner. Here’s how I’d decide which one belongs beside yours.</p></div>
+  return `<section id="guide" class="service-notes"><div class="service-heading"><h2>Which nearby sale tells us the most?</h2><p>I look at how closely a sale matches the way your property lives. A finished shop, road noise, or how much of the land is usable can make two places with the same square footage quite different.</p></div>
     <dl class="service-rows"><div><dt>Find the closest matches</dt><dd>I’d start with recent closed sales that a buyer for your place might also have considered. Location, layout, condition and usable land all matter. A house just down the street can still be a poor match.</dd></div>
     <div><dt>Look at what the photos miss</dt><dd>Tell me about updates, unfinished work, traffic, views or an outbuilding. On acreage, I’d want to understand access and how much of the land an owner can actually use.</dd></div>
     <div><dt>Talk through a range</dt><dd>We can look at what sold, what buyers can choose from today, and where the evidence is thin. If seeing the property could change my view, I’ll explain what I’d want to look at.</dd></div></dl></section>`;

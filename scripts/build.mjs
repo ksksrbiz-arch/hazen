@@ -176,7 +176,7 @@ ${featuredSection}
       <p class="eyebrow">Meet your broker</p><h2 id="home-agent-heading">Brad Hazen</h2>
       <p class="home-agent-role">Real Estate Broker · Realty Pro, Inc.</p>
       <p>I’m a Southwest Washington real estate broker and a Pacific Northwest fisherman. I spent more than 22 years as a Clark County review engineer and have more than 22 years of land surveying experience.</p>
-      <p>If you’re eyeing a piece of land, tell me what you’d like to do with it. A place for a garden, space for a shop, a shorter drive to the launch — those details give us something to look for when we walk it together.</p>
+      <p>When we tour acreage, I’ll help you look at the usable ground, access and utility records with your plans in mind. If you’re selling, we can document the improvements buyers will ask about before the home goes on the market.</p>
       <div class="home-agent-actions">${button('/about/', 'Get to Know Brad')}<a href="/contact/#inquiry">Connect With Brad <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
