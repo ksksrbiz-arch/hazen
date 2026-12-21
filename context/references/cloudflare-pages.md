@@ -10,10 +10,8 @@ Repository: ksksrbiz-arch/hazen. Production: https://bradhazen.com/ (Keith autho
 - Production marketing HTML is indexable only on the exact HTTPS apex origin. Static HTML and preview hosts retain noindex; noindex is not access control.
 - Wait for deployment completion and check live content, not merely the deployment list's initial status.
 
-## Inquiry delivery — current release
-Superseded by `inquiry.md` once its configuration is in place: forms POST to `/api/inquiry` and fall back to the draft flow described next whenever sending is unavailable. Draft flow: contact, buyer, seller, and home assessment forms validate visitor input and prepare an email draft. They never claim an inquiry was sent. The visitor must send the draft from their email application. A visible copyable message is provided when no mail application opens. No server endpoint, storage, or email provider is configured in this release.
-
-For direct website submission, next set up a verified sender domain and email provider, server-side validation, bot protection, and a Cloudflare Pages Function. Keep provider keys server-side. Confirm Brad’s recipient address and update the privacy notice before enabling delivery. Do not put provider credentials in the static build or ask Brad for his MLS password.
+## Inquiry delivery — live since 2026-12-21
+Forms POST to `/api/inquiry` (store in D1, email Brad through Cloudflare Email Service). When sending is unavailable the page falls back to a draft: it validates the visitor's input, prepares an email draft and never claims an inquiry was sent. Configuration, the reconciliation query and the spam check are in `context/references/inquiry.md`. Keep provider keys server-side; never put credentials in the static build or the repo.
 
 ## Listing backend configuration
 
