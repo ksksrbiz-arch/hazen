@@ -68,7 +68,18 @@ const okFetch = () => {
   const calls = [];
   const fetcher = async (url, init) => {
     calls.push({url, init, body: JSON.parse(init.body)});
-    return new Response('{}', {status: 200});
+    return Response.json({
+      success: true,
+      errors: [],
+      messages: [],
+      result: {
+        message_id: 'm1',
+        delivered: ['b.hazen@hotmail.com'],
+        permanent_bounces: [],
+        queued: [],
+        suppressed_recipients: []
+      }
+    });
   };
   return {calls, fetcher};
 };
@@ -130,6 +141,39 @@ test('A failed email send is recorded and reported as unavailable, not as sent',
   const row = e.NEWSLETTER_DB.sqlite.prepare('SELECT delivery, delivery_detail FROM inquiries').get();
   assert.equal(row.delivery, 'failed');
   assert.equal(row.delivery_detail, 'email_403');
+});
+
+test('A 200 response that bounced, was suppressed or confirmed nothing is not reported as sent', async () => {
+  const result = (extra = {}) => ({
+    delivered: [],
+    permanent_bounces: [],
+    queued: [],
+    suppressed_recipients: [],
+    ...extra
+  });
+  const cases = {
+    email_bounced: {success: true, result: result({permanent_bounces: ['b.hazen@hotmail.com']})},
+    email_bounced_suppressed: {success: true, result: result({suppressed_recipients: ['b.hazen@hotmail.com']})},
+    email_rejected: {success: false, errors: [{code: 1}], result: null},
+    email_unconfirmed: {success: true, result: result()}
+  };
+  for (const [expected, body] of Object.entries(cases)) {
+    const e = env();
+    const response = await inquiryRequest({request: post(valid), env: e}, async () => Response.json(body));
+    assert.equal(response.status, 503, expected);
+    const row = e.NEWSLETTER_DB.sqlite.prepare('SELECT delivery, delivery_detail FROM inquiries').get();
+    assert.equal(row.delivery, 'failed');
+    assert.equal(row.delivery_detail, expected.replace('_suppressed', ''));
+  }
+  const queued = await inquiryRequest({request: post(valid), env: env()}, async () =>
+    Response.json({success: true, result: result({queued: ['b.hazen@hotmail.com']})})
+  );
+  assert.equal(queued.status, 200);
+  const garbage = await inquiryRequest(
+    {request: post(valid), env: env()},
+    async () => new Response('ok', {status: 200})
+  );
+  assert.equal(garbage.status, 503);
 });
 
 test('A network error while emailing is also reported as unavailable', async () => {

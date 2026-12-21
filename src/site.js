@@ -270,12 +270,18 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     sending = true;
     submitButton.disabled = true;
     status.textContent = 'Sending your message…';
+    // Details cannot change while the request is in flight, so the confirmation matches what was sent.
+    const sentEmail = form.elements.email.value.trim();
+    const fieldsets = [...form.querySelectorAll('fieldset')];
+    const wasDisabled = fieldsets.map(fieldset => fieldset.disabled);
+    fieldsets.forEach(fieldset => (fieldset.disabled = true));
     const outcome = await sendInquiry();
+    fieldsets.forEach((fieldset, i) => (fieldset.disabled = wasDisabled[i]));
     sending = false;
     submitButton.disabled = false;
     if (outcome === 'sent') {
       window.bradTrack?.('inquiry_submitted', {form_type: form.dataset.inquiry});
-      sentPanel.querySelector('[data-sent-email]').textContent = form.elements.email.value.trim();
+      sentPanel.querySelector('[data-sent-email]').textContent = sentEmail;
       form.classList.add('inquiry-sent');
       sentPanel.hidden = false;
       status.textContent = '';

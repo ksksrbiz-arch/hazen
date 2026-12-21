@@ -40,7 +40,10 @@ const mf = new Miniflare(
       if (url.origin === auth.ACCESS_TEAM_DOMAIN) return Response.json({keys: [jwk]});
       if (url.href === 'https://api.cloudflare.com/client/v4/accounts/qa-account/email/sending/send') {
         emailCalls.push({auth: request.headers.get('authorization'), body: await request.json()});
-        return Response.json({success: true});
+        return Response.json({
+          success: true,
+          result: {delivered: ['b.hazen@hotmail.com'], permanent_bounces: [], queued: [], suppressed_recipients: []}
+        });
       }
       return new Response('No external network in QA', {status: 403});
     },

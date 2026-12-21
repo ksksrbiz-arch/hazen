@@ -194,7 +194,7 @@
       "sections": [
         [
           "Email inquiries",
-          "When you choose Send, the details you enter (name, email address, phone number if given, interest, property or community, timing and message) are sent to this website’s server, emailed to Brad Hazen, and kept in a private database so he can follow up and count inquiries. Nothing is sold or shared for advertising. If sending is unavailable, the details stay in your browser and you get an email draft to send yourself. To ask Brad to delete an inquiry, contact him directly. Avoid including sensitive financial information."
+          "When you choose Send, the details you enter (name, email address, phone number if given, interest, property or community, timing and message) are sent to this website’s server, emailed to Brad Hazen, and kept in a private database so he can follow up and count inquiries. Nothing is sold or shared for advertising. If sending is not available at all, the details stay in your browser and you get an email draft to send yourself. If the message is saved but the email to Brad fails, the saved copy is kept so Brad can follow up, and you still get a draft to send yourself. To ask Brad to delete an inquiry, contact him directly. Avoid including sensitive financial information."
         ],
         [
           "Brad’s newsletter",

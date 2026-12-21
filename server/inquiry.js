@@ -83,6 +83,12 @@ export async function sendInquiryEmail(config, {values, body}, fetcher = fetch) 
     })
   });
   if (!response.ok) throw new Error('email_' + response.status);
+  // HTTP 200 only means the request was accepted: confirm the recipient was delivered or queued, not bounced or suppressed.
+  const outcome = await response.json().catch(() => null);
+  if (outcome?.success === false) throw new Error('email_rejected');
+  const result = outcome?.result;
+  if (result?.permanent_bounces?.length || result?.suppressed_recipients?.length) throw new Error('email_bounced');
+  if (!result?.delivered?.length && !result?.queued?.length) throw new Error('email_unconfirmed');
 }
 
 export async function inquiryRequest({request, env}, fetcher = fetch) {

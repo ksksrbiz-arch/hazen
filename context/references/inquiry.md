@@ -30,6 +30,12 @@ Missing any of these returns 503 and the draft flow stays in use, so deploying t
 - `from` must belong to an onboarded sending domain. Onboarding adds MX/SPF on `cf-bounce.<domain>`, DKIM on `cf-bounce._domainkey.<domain>` and DMARC on `_dmarc.<domain>` (only if none exists). Onboarding bradhazen.com edits the live client zone's DNS: get Keith's go-ahead first.
 - Pages Functions do not offer the `send_email` Workers binding, which is why this uses the REST API with a server-side token. Never put the token in `src/`, `dist/` or the repo.
 
+## Current state
+
+2026-12-21: bradhazen.com was onboarded for Email Sending in the Cloudflare account that owns the zone (Keith approved). Cloudflare showed sending Enabled and DNS records Configured. Records added: MX and SPF on `cf-bounce.bradhazen.com`, DKIM on `cf-bounce._domainkey.bradhazen.com`, DMARC `v=DMARC1; p=reject;` on `_dmarc.bradhazen.com`. Sender to use: `website@bradhazen.com`. The API token, Pages variables, D1 migration and Brad's destination verification are still open.
+
+A 200 from the API is only treated as sent when the recipient is in `delivered` or `queued`; bounces, suppressions and unconfirmed bodies mark the row `failed` and return 503.
+
 ## Privacy and ownership
 
 The privacy notice (`src/content.json`, privacy page) states what is collected and kept. Inquiries hold name, email, optional phone, interest, location, timing and message. Delete a record on request with a D1 query by `id` or email. Do not log bodies. No CRM (Follow Up Boss) record is created; do not promise one.

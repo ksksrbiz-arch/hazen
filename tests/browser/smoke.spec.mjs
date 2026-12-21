@@ -270,3 +270,24 @@ test('search separates full market from Brad listings and no empty blog is expos
   const response = await page.goto('/blog/');
   expect(response.status()).toBe(404);
 });
+
+test('inquiry form: details are locked while sending and the confirmation names the address that was sent', async ({
+  page
+}) => {
+  let release;
+  const held = new Promise(resolve => (release = resolve));
+  await page.route('**/api/inquiry', async route => {
+    await held;
+    await route.fulfill({status: 200, json: {message: 'Thanks. Your message was sent to Brad.'}});
+  });
+  await page.goto('/contact/');
+  const form = page.locator('form[data-inquiry="contact"]');
+  await form.locator('#inquiry-name').fill('Test Visitor');
+  await form.locator('#inquiry-email').fill('first@example.com');
+  await form.locator('#inquiry-interest').selectOption({index: 1});
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('#inquiry-email')).toBeDisabled();
+  release();
+  await expect(page.locator('[data-inquiry-sent]')).toContainText('first@example.com');
+  await expect(form.locator('#inquiry-email')).toBeEnabled();
+});
