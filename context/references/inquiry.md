@@ -47,16 +47,16 @@ Rotate the token by creating a new one, replacing the Pages secret and then dele
 
 A 200 from the API is only treated as sent when the recipient is in `delivered` or `queued`; bounces, suppressions and unconfirmed bodies mark the row `failed` and return 503.
 
-## Spam check (Cloudflare Turnstile, optional)
+## Spam check (Cloudflare Turnstile)
 
-Built 2026-12-21 and **inert until both `TURNSTILE_SECRET` and `TURNSTILE_SITE_KEY` are set** (a single one does nothing: no widget, no check). Honeypot, same-origin check and rate limit stay in force either way.
+Built and **live in production since 2026-12-21** (PR #51, `main` at `fb24478`; both variables are set in Pages). The code is inert whenever either `TURNSTILE_SECRET` or `TURNSTILE_SITE_KEY` is missing (a single one does nothing: no widget, no check). Honeypot, same-origin check and rate limit stay in force either way.
 
 - Middleware (`functions/_middleware.js`) adds `data-turnstile-sitekey` to the inquiry form in public HTML pages and widens the CSP for those pages only: `https://challenges.cloudflare.com` in `script-src`, and `frame-src 'self'` plus that origin (the listing and search widgets are same-origin iframes) (`withTurnstileCsp`). `/studio` and `/api` are untouched; there is no `unsafe-inline`. Setting the variables needs a redeploy, not a build step.
 - `src/site.js` loads Turnstile's `api.js` on first focus in the form and renders an `interaction-only` widget (`action: inquiry`), so visitors usually see nothing. The token is sent as `cf-turnstile-response` and the widget is reset after every attempt (tokens are single-use).
 - `server/turnstile.js` verifies with Cloudflare `siteverify` (secret, token, `CF-Connecting-IP`; 8 s timeout) after validation and before the rate limit. The result must be `success`, `action = inquiry` and `hostname` equal to the request host. A missing, rejected, mis-scoped or unverifiable token (including Cloudflare unreachable) returns 403 `challenge`, stores nothing and sends nothing. Failing closed is deliberate: the visitor then gets the email-draft fallback, so no lead is lost.
 - On the page, a 403, a blocked script or a failed challenge shows the draft with "Nothing has been sent".
 
-To enable: Keith creates a Turnstile widget (Cloudflare dashboard → Turnstile) for `bradhazen.com` in the account that owns the zone, adds `TURNSTILE_SITE_KEY` (text) and `TURNSTILE_SECRET` (secret) to Pages production, and redeploys. Then send one real test inquiry and confirm the row is `sent`. To turn it off, delete either variable and redeploy.
+To re-create or rotate it: Keith creates a Turnstile widget (Cloudflare dashboard → Turnstile) for `bradhazen.com` in the account that owns the zone, adds `TURNSTILE_SITE_KEY` (text) and `TURNSTILE_SECRET` (secret) to Pages production, and redeploys. Then send one real test inquiry and confirm the row is `sent`. To turn it off, delete either variable and redeploy.
 
 ## Applying the migration
 

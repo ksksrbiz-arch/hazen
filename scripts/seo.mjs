@@ -84,7 +84,17 @@ export function structuredData(page, seo) {
     url: origin + '/',
     image: origin + '/assets/' + portrait.file,
     telephone: '+1-360-921-9484',
-    areaServed: {'@type': 'AdministrativeArea', name: 'Clark County, Washington'},
+    // Same areas as Brad's Google Business Profile; keep both in step (context/references/gbp.md).
+    areaServed: [
+      {'@type': 'AdministrativeArea', name: 'Clark County, Washington'},
+      {'@type': 'City', name: 'Battle Ground, Washington'},
+      {'@type': 'City', name: 'Vancouver, Washington'},
+      {'@type': 'City', name: 'Camas, Washington'},
+      {'@type': 'City', name: 'Washougal, Washington'},
+      {'@type': 'City', name: 'Ridgefield, Washington'},
+      {'@type': 'Place', name: 'Brush Prairie, Washington'},
+      {'@type': 'Place', name: 'Salmon Creek, Washington'}
+    ],
     parentOrganization: {'@type': 'Organization', name: 'Realty Pro, Inc.', url: 'https://www.realtypronw.net/'}
   };
   const person = {
