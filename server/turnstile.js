@@ -40,7 +40,9 @@ export async function withSiteKey(response, siteKey) {
   headers.delete('content-length');
   headers.delete('etag');
   return new Response(
-    html.includes(formMarker) ? html.replaceAll(formMarker, formMarker + 'data-turnstile-sitekey="' + siteKey + '" ') : html,
+    html.includes(formMarker)
+      ? html.replaceAll(formMarker, formMarker + 'data-turnstile-sitekey="' + siteKey + '" ')
+      : html,
     {status: response.status, statusText: response.statusText, headers}
   );
 }

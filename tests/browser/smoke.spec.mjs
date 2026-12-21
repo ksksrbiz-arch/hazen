@@ -210,7 +210,9 @@ test('inquiry form with Turnstile: the token is sent once, the widget is reset, 
   expect(violations).toEqual([]);
 });
 
-test('inquiry form with Turnstile: a failed challenge sends nothing and falls back to the email draft', async ({page}) => {
+test('inquiry form with Turnstile: a failed challenge sends nothing and falls back to the email draft', async ({
+  page
+}) => {
   const posts = [];
   await turnstilePage(page, 'fail');
   await page.route('**/api/inquiry', route => {
@@ -241,7 +243,9 @@ test('inquiry form with Turnstile: a blocked Turnstile script falls back to the 
   expect(posts).toHaveLength(0);
 });
 
-test('inquiry form with Turnstile: a server refusal (403) shows the draft and says nothing was sent', async ({page}) => {
+test('inquiry form with Turnstile: a server refusal (403) shows the draft and says nothing was sent', async ({
+  page
+}) => {
   await turnstilePage(page, 'pass');
   await page.route('**/api/inquiry', route =>
     route.fulfill({status: 403, json: {message: 'We could not verify this request. Please try again.'}})

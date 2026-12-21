@@ -312,7 +312,8 @@ const verifyFetch = (verdict, mail = okFetch()) => {
   return {verifies, mail, fetcher};
 };
 const good = {success: true, action: 'inquiry', hostname: 'bradhazen.com'};
-const withToken = (extra = {}) => post({...valid, 'cf-turnstile-response': 'tok-1', ...extra}, {'CF-Connecting-IP': '203.0.113.9'});
+const withToken = (extra = {}) =>
+  post({...valid, 'cf-turnstile-response': 'tok-1', ...extra}, {'CF-Connecting-IP': '203.0.113.9'});
 
 test('Turnstile is not enforced until both the secret and the site key are configured', async () => {
   for (const partial of [{TURNSTILE_SECRET: 'only-secret'}, {TURNSTILE_SITE_KEY: '0x4AAAAAAAtest0000'}, {}]) {
@@ -359,7 +360,10 @@ test('A missing, rejected, mis-scoped or unverifiable Turnstile token stores and
 
 test('Honeypot and validation still answer before Turnstile is consulted', async () => {
   const {verifies, fetcher} = verifyFetch(good);
-  const trapped = await inquiryRequest({request: post({...valid, company_url: 'spam.example'}), env: turnstileEnv()}, fetcher);
+  const trapped = await inquiryRequest(
+    {request: post({...valid, company_url: 'spam.example'}), env: turnstileEnv()},
+    fetcher
+  );
   assert.equal(trapped.status, 200);
   const invalid = await inquiryRequest({request: post({...valid, email: 'bad'}), env: turnstileEnv()}, fetcher);
   assert.equal(invalid.status, 400);

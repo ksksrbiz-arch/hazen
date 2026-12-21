@@ -5,7 +5,7 @@ Added 2026-12-21 at Keith's direction. Route: `POST /api/inquiry` → store in D
 ## How it works
 
 1. `src/site.js` validates, then POSTs the form (`application/x-www-form-urlencoded`, plus `formType`) to `/api/inquiry`.
-2. `functions/api/inquiry/index.js` calls `server/inquiry.js`: POST only, `Origin` must equal the request origin, body capped at 8 KB, hidden `company_url` honeypot (fake success, nothing stored), server-side validation that mirrors the browser rules, 5 requests per network per 10 minutes (shared limiter in `server/newsletter.js`, separate `inquiry` counters).
+2. `functions/api/inquiry/index.js` calls `server/inquiry.js`: POST only, `Origin` must equal the request origin, body capped at 12 KB, hidden `company_url` honeypot (fake success, nothing stored), server-side validation that mirrors the browser rules, 5 requests per network per 10 minutes (shared limiter in `server/newsletter.js`, separate `inquiry` counters).
 3. The inquiry is stored in `inquiries` (`database/newsletter/002_inquiries.sql`, binding `NEWSLETTER_DB`) before email is attempted, so a lead is counted even if email fails. `delivery` is `pending`, `sent` or `failed`.
 4. Email goes through the Cloudflare Email Service REST API (`POST /accounts/{id}/email/sending/send`) with `reply_to` set to the visitor, so Brad replies straight to them.
 5. Only a confirmed send returns 200. Anything else returns 503/429/400 and the page falls back to the original email-draft flow. The page never says "sent" without server confirmation.
@@ -20,6 +20,8 @@ Added 2026-12-21 at Keith's direction. Route: `POST /api/inquiry` → store in D
 | `INQUIRY_FROM` | text | sender address on an onboarded Email Sending domain (for example `website@<sending-domain>`) |
 | `INQUIRY_EMAIL_TOKEN` | secret | API token with only the Email Sending: Edit permission |
 | `INQUIRY_TO` | text, optional | recipient; defaults to `src/contact.js` email (`b.hazen@hotmail.com`) |
+| `TURNSTILE_SECRET` | secret, optional | Turnstile widget secret key (see Spam check below) |
+| `TURNSTILE_SITE_KEY` | text, optional | Turnstile widget site key (public) |
 
 Missing any of these returns 503 and the draft flow stays in use, so deploying the code first is safe.
 
@@ -44,6 +46,17 @@ Live since 2026-12-21 (PR #49 merged, `main` at `7a32728`, Cloudflare Pages prod
 Rotate the token by creating a new one, replacing the Pages secret and then deleting the old token.
 
 A 200 from the API is only treated as sent when the recipient is in `delivered` or `queued`; bounces, suppressions and unconfirmed bodies mark the row `failed` and return 503.
+
+## Spam check (Cloudflare Turnstile, optional)
+
+Built 2026-12-21 and **inert until both `TURNSTILE_SECRET` and `TURNSTILE_SITE_KEY` are set** (a single one does nothing: no widget, no check). Honeypot, same-origin check and rate limit stay in force either way.
+
+- Middleware (`functions/_middleware.js`) adds `data-turnstile-sitekey` to the inquiry form in public HTML pages and widens the CSP for those pages only: `https://challenges.cloudflare.com` in `script-src` and `frame-src` (`withTurnstileCsp`). `/studio` and `/api` are untouched; there is no `unsafe-inline`. Setting the variables needs a redeploy, not a build step.
+- `src/site.js` loads Turnstile's `api.js` on first focus in the form and renders an `interaction-only` widget (`action: inquiry`), so visitors usually see nothing. The token is sent as `cf-turnstile-response` and the widget is reset after every attempt (tokens are single-use).
+- `server/turnstile.js` verifies with Cloudflare `siteverify` (secret, token, `CF-Connecting-IP`; 8 s timeout) after validation and before the rate limit. The result must be `success`, `action = inquiry` and `hostname` equal to the request host. A missing, rejected, mis-scoped or unverifiable token (including Cloudflare unreachable) returns 403 `challenge`, stores nothing and sends nothing. Failing closed is deliberate: the visitor then gets the email-draft fallback, so no lead is lost.
+- On the page, a 403, a blocked script or a failed challenge shows the draft with "Nothing has been sent".
+
+To enable: Keith creates a Turnstile widget (Cloudflare dashboard → Turnstile) for `bradhazen.com` in the account that owns the zone, adds `TURNSTILE_SITE_KEY` (text) and `TURNSTILE_SECRET` (secret) to Pages production, and redeploys. Then send one real test inquiry and confirm the row is `sent`. To turn it off, delete either variable and redeploy.
 
 ## Applying the migration
 

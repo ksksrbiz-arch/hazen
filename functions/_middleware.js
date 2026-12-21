@@ -27,7 +27,8 @@ export async function onRequest(context) {
   if (url.pathname.replace(/\/$/, '') === '/search-widget') return searchWidgetResponse();
   const response = await domainResponse(context.request, await handleRequest(context));
   // The widget is on public pages only (never the private studio or the API) and only when it is configured.
-  const challenge = url.origin === siteOrigin && !/^\/(?:studio|api)(?:\/|$)/.test(url.pathname) && turnstileConfig(context.env);
+  const challenge =
+    url.origin === siteOrigin && !/^\/(?:studio|api)(?:\/|$)/.test(url.pathname) && turnstileConfig(context.env);
   return secureResponse(challenge ? await withSiteKey(response, challenge.siteKey) : response, {
     analytics: url.origin === siteOrigin && publicSearchPath(url.pathname),
     turnstile: Boolean(challenge)
