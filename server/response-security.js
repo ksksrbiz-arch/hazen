@@ -16,10 +16,19 @@ export const analyticsCsp = securityHeaders['Content-Security-Policy']
     "img-src 'self' blob:",
     "img-src 'self' blob: https://www.google-analytics.com https://www.googletagmanager.com"
   );
-export function secureResponse(response, {analytics = false} = {}) {
+// Turnstile needs its script and challenge iframe from Cloudflare (developers.cloudflare.com/turnstile/reference/content-security-policy).
+export const withTurnstileCsp = csp =>
+  csp
+    .replace("script-src 'self'", "script-src 'self' https://challenges.cloudflare.com")
+    .replace("object-src 'none'", "frame-src 'self' https://challenges.cloudflare.com; object-src 'none'");
+export function secureResponse(response, {analytics = false, turnstile = false} = {}) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
-  if (analytics) headers.set('Content-Security-Policy', analyticsCsp);
+  if (analytics || turnstile) {
+    let csp = analytics ? analyticsCsp : securityHeaders['Content-Security-Policy'];
+    if (turnstile) csp = withTurnstileCsp(csp);
+    headers.set('Content-Security-Policy', csp);
+  }
   if (!headers.has('Referrer-Policy')) headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
 }

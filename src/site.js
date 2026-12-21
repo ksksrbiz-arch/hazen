@@ -241,6 +241,77 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     });
   };
+  // Cloudflare Turnstile spam check. Inert unless the server put a site key on the form (it does so only when the secret
+  // and key are both configured). The token is single-use, so the widget is reset after every attempt.
+  const siteKey = form.dataset.turnstileSitekey;
+  let widgetId = null,
+    token = '',
+    failed = false,
+    tokenWaiters = [],
+    widgetReady = null;
+  // A callback with a token, or a failure/expiry (''), ends any wait in progress.
+  const settleToken = (value, error = false) => {
+    token = value;
+    failed = error;
+    tokenWaiters.splice(0).forEach(resolve => resolve(value));
+  };
+  const loadWidget = () =>
+    (widgetReady ||= new Promise(resolve => {
+      const mount = () => {
+        const box = document.createElement('div');
+        box.className = 'inquiry-challenge';
+        submitButton.before(box);
+        try {
+          widgetId = window.turnstile.render(box, {
+            sitekey: siteKey,
+            action: 'inquiry',
+            appearance: 'interaction-only',
+            callback: settleToken,
+            'expired-callback': () => settleToken(''),
+            'error-callback': () => settleToken('', true)
+          });
+          resolve(true);
+        } catch {
+          resolve(false);
+        }
+      };
+      if (window.turnstile) return mount();
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      // A stalled third-party request must not leave the locked form waiting: give up after 10 s.
+      const loadTimer = setTimeout(() => resolve(false), 10000);
+      script.onload = () => {
+        clearTimeout(loadTimer);
+        mount();
+      };
+      script.onerror = () => {
+        clearTimeout(loadTimer);
+        resolve(false);
+      };
+      document.head.append(script);
+    }));
+  // Resolves with a token, or '' when the check cannot complete (blocked script, challenge failed, timeout).
+  const challengeToken = async () => {
+    if (!(await loadWidget())) return '';
+    if (token || failed) return token;
+    return new Promise(resolve => {
+      const timer = setTimeout(() => resolve(''), 20000);
+      tokenWaiters.push(value => {
+        clearTimeout(timer);
+        resolve(value);
+      });
+    });
+  };
+  const resetChallenge = () => {
+    settleToken('');
+    if (widgetId !== null) {
+      try {
+        window.turnstile.reset(widgetId);
+      } catch {}
+    }
+  };
+  if (siteKey) form.addEventListener('focusin', loadWidget, {once: true});
   // 'sent' only when the server confirms delivery. 'busy' and 'unavailable' are known non-sends; 'unconfirmed'
   // (timeout, dropped connection) may still have been delivered, so the page must not claim nothing was sent.
   const sendInquiry = async fields => {
@@ -254,7 +325,13 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
         signal: controller.signal
       });
       if (response.ok) return 'sent';
-      return response.status === 429 ? 'busy' : response.status === 503 ? 'unavailable' : 'unconfirmed';
+      return response.status === 429
+        ? 'busy'
+        : response.status === 503
+          ? 'unavailable'
+          : response.status === 403
+            ? 'refused'
+            : 'unconfirmed';
     } catch {
       return 'unconfirmed';
     } finally {
@@ -283,7 +360,15 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     const fieldsets = [...form.querySelectorAll('fieldset')];
     const wasDisabled = fieldsets.map(fieldset => fieldset.disabled);
     fieldsets.forEach(fieldset => (fieldset.disabled = true));
-    const outcome = await sendInquiry(fields);
+    let outcome = 'refused';
+    if (siteKey) {
+      const proof = await challengeToken();
+      if (proof) {
+        fields.set('cf-turnstile-response', proof);
+        outcome = await sendInquiry(fields);
+      }
+      resetChallenge();
+    } else outcome = await sendInquiry(fields);
     fieldsets.forEach((fieldset, i) => (fieldset.disabled = wasDisabled[i]));
     sending = false;
     submitButton.disabled = false;
@@ -301,7 +386,9 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
         ? 'Too many messages were sent from this network recently. Nothing has been sent.'
         : outcome === 'unconfirmed'
           ? 'We could not confirm that your message went through, so it may already have reached Brad.'
-          : 'Your message could not be sent from this page. Nothing has been sent.'
+          : outcome === 'refused'
+            ? 'We could not verify this request from this page. Nothing has been sent.'
+            : 'Your message could not be sent from this page. Nothing has been sent.'
     );
   });
   form.querySelector('.send-another').addEventListener('click', () => {

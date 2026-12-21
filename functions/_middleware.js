@@ -6,6 +6,7 @@ import {detail, published, collection} from '../server/public.js';
 import {idPattern} from '../server/listings.js';
 import {secureResponse} from '../server/response-security.js';
 import {domainResponse, siteOrigin, publicSearchPath} from '../server/site-domain.js';
+import {turnstileConfig, withSiteKey} from '../server/turnstile.js';
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (url.hostname === 'www.bradhazen.com' || (url.hostname === 'bradhazen.com' && url.protocol !== 'https:')) {
@@ -24,8 +25,13 @@ export async function onRequest(context) {
   }
   if (url.pathname.replace(/\/$/, '') === '/listing-widget') return galleryResponse();
   if (url.pathname.replace(/\/$/, '') === '/search-widget') return searchWidgetResponse();
-  return secureResponse(await domainResponse(context.request, await handleRequest(context)), {
-    analytics: url.origin === siteOrigin && publicSearchPath(url.pathname)
+  const response = await domainResponse(context.request, await handleRequest(context));
+  // The widget is on public pages only (never the private studio or the API) and only when it is configured.
+  const challenge =
+    url.origin === siteOrigin && !/^\/(?:studio|api)(?:\/|$)/.test(url.pathname) && turnstileConfig(context.env);
+  return secureResponse(challenge ? await withSiteKey(response, challenge.siteKey) : response, {
+    analytics: url.origin === siteOrigin && publicSearchPath(url.pathname),
+    turnstile: Boolean(challenge)
   });
 }
 async function handleRequest(context) {

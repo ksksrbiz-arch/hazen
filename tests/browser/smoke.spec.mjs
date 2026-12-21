@@ -141,6 +141,160 @@ test('inquiry form: validation, unavailable sending falls back to a reviewed dra
   await expect(page.locator('[data-inquiry-sent]')).toBeHidden();
 });
 
+// Serves /contact/ the way the middleware does when Turnstile is configured (site key on the form, widened CSP), with
+// a stubbed Turnstile API so no network is needed. `behavior` decides what the stub does when rendered.
+async function turnstilePage(page, behavior) {
+  const {withTurnstileCsp} = await import('../../server/response-security.js');
+  await page.route('**/contact/', async route => {
+    const response = await route.fetch();
+    const headers = {...response.headers()};
+    headers['content-security-policy'] = withTurnstileCsp(headers['content-security-policy']);
+    await route.fulfill({
+      response,
+      headers,
+      body: (await response.text()).replace(
+        '<form class="inquiry-form" ',
+        '<form class="inquiry-form" data-turnstile-sitekey="0x4AAAAAAAtest0000" '
+      )
+    });
+  });
+  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', route =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: `window.turnstileCalls = {renders: [], resets: 0};
+window.turnstile = {
+  render(box, options) {
+    window.turnstileCalls.renders.push({sitekey: options.sitekey, action: options.action});
+    const behavior = ${JSON.stringify(behavior)};
+    if (behavior === 'pass') setTimeout(() => options.callback('tok-' + window.turnstileCalls.renders.length + '-' + window.turnstileCalls.resets), 20);
+    if (behavior === 'fail') setTimeout(() => options['error-callback'](), 20);
+    return 'w1';
+  },
+  reset() {
+    window.turnstileCalls.resets++;
+  }
+};`
+    })
+  );
+}
+async function fillContact(page) {
+  const form = page.locator('form[data-inquiry="contact"]');
+  await form.locator('#inquiry-name').fill('Test Visitor');
+  await form.locator('#inquiry-email').fill('visitor@example.com');
+  await form.locator('#inquiry-interest').selectOption({index: 1});
+  return form;
+}
+
+test('inquiry form with Turnstile: the token is sent once, the widget is reset, and CSP allows the script', async ({
+  page
+}) => {
+  const posts = [],
+    violations = [];
+  page.on('console', message => {
+    if (/Content Security Policy/i.test(message.text())) violations.push(message.text());
+  });
+  await turnstilePage(page, 'pass');
+  await page.route('**/api/inquiry', async route => {
+    posts.push(route.request().postData());
+    await route.fulfill({status: 200, json: {message: 'Thanks. Your message was sent to Brad.'}});
+  });
+  await page.goto('/contact/');
+  const form = await fillContact(page);
+  await form.locator('button[type="submit"]').click();
+  await expect(page.locator('[data-inquiry-sent]')).toBeVisible();
+  expect(posts).toHaveLength(1);
+  expect(new URLSearchParams(posts[0]).get('cf-turnstile-response')).toMatch(/^tok-1-/);
+  const calls = await page.evaluate(() => window.turnstileCalls);
+  expect(calls.renders).toEqual([{sitekey: '0x4AAAAAAAtest0000', action: 'inquiry'}]);
+  expect(calls.resets).toBe(1);
+  expect(violations).toEqual([]);
+});
+
+test('inquiry form with Turnstile: a failed challenge sends nothing and falls back to the email draft', async ({
+  page
+}) => {
+  const posts = [];
+  await turnstilePage(page, 'fail');
+  await page.route('**/api/inquiry', route => {
+    posts.push(route.request().postData());
+    return route.fulfill({status: 200, json: {}});
+  });
+  await page.goto('/contact/');
+  const form = await fillContact(page);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('.email-backup')).toBeVisible();
+  await expect(form.locator('.form-status')).toContainText('Nothing has been sent');
+  await expect(page.locator('[data-inquiry-sent]')).toBeHidden();
+  expect(posts).toHaveLength(0);
+});
+
+test('inquiry form with Turnstile: a blocked Turnstile script falls back to the email draft', async ({page}) => {
+  const posts = [];
+  await turnstilePage(page, 'pass');
+  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', route => route.abort());
+  await page.route('**/api/inquiry', route => {
+    posts.push(route.request().postData());
+    return route.fulfill({status: 200, json: {}});
+  });
+  await page.goto('/contact/');
+  const form = await fillContact(page);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('.email-backup')).toBeVisible();
+  expect(posts).toHaveLength(0);
+});
+
+test('inquiry form with Turnstile: a stalled Turnstile script releases the form to the email draft', async ({page}) => {
+  test.setTimeout(45000);
+  const posts = [];
+  await turnstilePage(page, 'pass');
+  // Never answers: the request hangs, so neither load nor error fires.
+  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', () => {});
+  await page.route('**/api/inquiry', route => {
+    posts.push(route.request().postData());
+    return route.fulfill({status: 200, json: {}});
+  });
+  await page.goto('/contact/');
+  const form = await fillContact(page);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('.email-backup')).toBeVisible({timeout: 20000});
+  await expect(form.locator('.form-status')).toContainText('Nothing has been sent');
+  expect(posts).toHaveLength(0);
+});
+
+test('Turnstile CSP still lets the same-origin listings iframe load', async ({page}) => {
+  const {withTurnstileCsp} = await import('../../server/response-security.js');
+  const violations = [];
+  page.on('console', message => {
+    if (/Content Security Policy/i.test(message.text())) violations.push(message.text());
+  });
+  await page.route('**/brads-listings/', async route => {
+    const response = await route.fetch();
+    const headers = {...response.headers()};
+    headers['content-security-policy'] = withTurnstileCsp(headers['content-security-policy']);
+    await route.fulfill({response, headers});
+  });
+  await page.goto('/brads-listings/');
+  const frame = page.locator('iframe.brad-listings-frame');
+  await frame.scrollIntoViewIfNeeded();
+  await expect.poll(() => page.frames().some(item => item.url().endsWith('/listing-widget/'))).toBe(true);
+  expect(violations.filter(text => /frame/i.test(text))).toEqual([]);
+});
+
+test('inquiry form with Turnstile: a server refusal (403) shows the draft and says nothing was sent', async ({
+  page
+}) => {
+  await turnstilePage(page, 'pass');
+  await page.route('**/api/inquiry', route =>
+    route.fulfill({status: 403, json: {message: 'We could not verify this request. Please try again.'}})
+  );
+  await page.goto('/contact/');
+  const form = await fillContact(page);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('.email-backup')).toBeVisible();
+  await expect(form.locator('.form-status')).toContainText('could not verify');
+  await expect(form.locator('.form-status')).toContainText('Nothing has been sent');
+});
+
 test('inquiry form: a confirmed send shows confirmation, posts the form once, and offers no draft', async ({page}) => {
   const posts = [];
   await page.route('**/api/inquiry', async route => {

@@ -11,7 +11,7 @@ Live at **https://bradhazen.com/** for Brad Hazen, Realty Pro, Inc. Built and op
 - Private Cloudflare Access-protected `/studio/` uses D1/R2 for legacy/manual listing pages. It does not control the Ylopo gallery or update RMLS.
 - Blog infrastructure exists, but the three draft posts are unapproved and unpublished. No empty blog is exposed.
 
-**Inquiries are delivered, but lead routing is not certified.** Custom-site forms POST to `/api/inquiry`, which stores each inquiry in D1 and emails Brad through Cloudflare Email Service; if sending is unavailable, visitors get an email draft to send themselves, and the page claims "sent" only on server confirmation. No Follow Up Boss lead is created. See [inquiry delivery](context/references/inquiry.md). Ylopo/FUB assignment, provider approval/setup details and fees still need confirmation; see [current state](context/STATE.md). Working search and Brad-branded URLs do not prove lead ownership.
+**Inquiries are delivered, but lead routing is not certified.** Custom-site forms POST to `/api/inquiry`, which stores each inquiry in D1 and emails Brad through Cloudflare Email Service; if sending is unavailable, visitors get an email draft to send themselves, and the page claims "sent" only on server confirmation. No Follow Up Boss lead is created. An optional Turnstile spam check switches on when its two variables are set. See [inquiry delivery](context/references/inquiry.md). Ylopo/FUB assignment, provider approval/setup details and fees still need confirmation; see [current state](context/STATE.md). Working search and Brad-branded URLs do not prove lead ownership.
 
 ## Develop and verify
 
