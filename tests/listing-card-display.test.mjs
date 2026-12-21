@@ -63,6 +63,20 @@ test('Site structured data identifies Brad’s real estate business using publis
   assert.equal(agent.telephone.replace(/\D/g, ''), contact.phoneHref.replace(/\D/g, ''));
   assert.equal(agent.parentOrganization.name, 'Realty Pro, Inc.');
   assert.equal(agent.founder, undefined, 'no founding claim until confirmed');
+  assert.deepEqual(
+    agent.areaServed.map(area => area.name),
+    [
+      'Clark County, Washington',
+      'Battle Ground, Washington',
+      'Vancouver, Washington',
+      'Camas, Washington',
+      'Washougal, Washington',
+      'Ridgefield, Washington',
+      'Brush Prairie, Washington',
+      'Salmon Creek, Washington'
+    ],
+    'service areas match the Google Business Profile (context/references/gbp.md)'
+  );
   assert.equal(agent.address, undefined, 'no office address until confirmed');
   assert.equal(graph.find(node => node['@type'] === 'WebSite').publisher['@id'], agent['@id']);
 });
