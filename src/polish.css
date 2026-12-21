@@ -238,5 +238,5 @@ footer .analytics-settings{background:transparent;color:inherit;font-size:13px}
 .trip-offer{width:min(980px,calc(100% - 48px));margin:32px auto;padding:22px 28px;border-left:4px solid var(--gold);border-radius:14px;background:var(--brand-deep);color:#fff;box-shadow:var(--card-shadow)}
 .trip-offer p{margin:0}.trip-offer-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f0d9a0;margin-bottom:6px!important}
 .trip-offer-text{font-family:Georgia,"Times New Roman",serif;font-size:clamp(20px,2.4vw,26px);line-height:1.35;text-wrap:balance}
-.footer-offer{margin:18px 0 0;padding-top:14px;border-top:1px solid #ffffff2e;font-size:14px;line-height:1.6}
+.footer-offer{max-width:1180px;margin:25px auto 0;font-size:15px;line-height:1.6;text-align:center;color:#243b40}
 @media(max-width:600px){.trip-offer{width:calc(100% - 32px);padding:18px 20px}}
