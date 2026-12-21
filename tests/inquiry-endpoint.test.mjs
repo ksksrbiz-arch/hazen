@@ -143,6 +143,21 @@ test('A failed email send is recorded and reported as unavailable, not as sent',
   assert.equal(row.delivery_detail, 'email_403');
 });
 
+test('A failed status write after confirmed delivery still reports sent and leaves the row pending for reconciliation', async () => {
+  const e = env(),
+    {fetcher} = okFetch(),
+    realPrepare = e.NEWSLETTER_DB.prepare;
+  e.NEWSLETTER_DB.prepare = sql => {
+    const stmt = realPrepare(sql);
+    if (/SET delivery='sent'/.test(sql)) stmt.run = async () => Promise.reject(new Error('d1_down'));
+    return stmt;
+  };
+  const response = await inquiryRequest({request: post(valid), env: e}, fetcher);
+  assert.equal(response.status, 200);
+  const row = e.NEWSLETTER_DB.sqlite.prepare('SELECT delivery FROM inquiries').get();
+  assert.equal(row.delivery, 'pending');
+});
+
 test('A 200 response that bounced, was suppressed or confirmed nothing is not reported as sent', async () => {
   const result = (extra = {}) => ({
     delivered: [],

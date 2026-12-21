@@ -276,7 +276,9 @@ test('inquiry form: details are locked while sending and the confirmation names 
 }) => {
   let release;
   const held = new Promise(resolve => (release = resolve));
+  let posted = '';
   await page.route('**/api/inquiry', async route => {
+    posted = route.request().postData();
     await held;
     await route.fulfill({status: 200, json: {message: 'Thanks. Your message was sent to Brad.'}});
   });
@@ -289,5 +291,28 @@ test('inquiry form: details are locked while sending and the confirmation names 
   await expect(form.locator('#inquiry-email')).toBeDisabled();
   release();
   await expect(page.locator('[data-inquiry-sent]')).toContainText('first@example.com');
+  await expect(form.locator('#inquiry-email')).toBeEnabled();
+  // The fields are serialized before the form locks: disabled controls would be missing from the request.
+  const body = new URLSearchParams(posted);
+  expect(body.get('name')).toBe('Test Visitor');
+  expect(body.get('email')).toBe('first@example.com');
+  expect(body.get('interest')).not.toBe('');
+  expect(body.get('formType')).toBe('contact');
+});
+
+test('inquiry form: an unconfirmed send does not claim that nothing was sent', async ({page}) => {
+  await page.route('**/api/inquiry', route => route.abort('connectionreset'));
+  await page.goto('/contact/');
+  const form = page.locator('form[data-inquiry="contact"]');
+  await form.locator('#inquiry-name').fill('Test Visitor');
+  await form.locator('#inquiry-email').fill('visitor@example.com');
+  await form.locator('#inquiry-interest').selectOption({index: 1});
+  await form.locator('button[type="submit"]').click();
+  await expect(page.locator('.email-backup')).toBeVisible();
+  await expect(page.locator('[data-inquiry-sent]')).toBeHidden();
+  await expect(page.locator('body')).toContainText('could not confirm that your message went through');
+  await expect(page.locator('body')).not.toContainText(
+    'Your message could not be sent from this page. Nothing has been sent.'
+  );
   await expect(form.locator('#inquiry-email')).toBeEnabled();
 });

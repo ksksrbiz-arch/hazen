@@ -234,26 +234,31 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     backup.querySelector('textarea').value = body;
     backup.querySelector('[data-open-email]').href = href;
     backup.querySelector('[data-email-subject]').textContent = 'Subject: Website inquiry: ' + value('interest');
-    status.textContent = notice + ' Your draft is ready to review. Nothing has been sent.';
+    status.textContent = notice + ' Your draft is ready to review.';
     backup.querySelector('h3').focus({preventScroll: true});
     backup.scrollIntoView({
       block: 'start',
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     });
   };
-  // 'sent' only when the server confirms delivery; any other outcome falls back to the email draft.
-  const sendInquiry = async () => {
-    const fields = new URLSearchParams(new FormData(form));
-    fields.set('formType', form.dataset.inquiry);
+  // 'sent' only when the server confirms delivery. 'busy' and 'unavailable' are known non-sends; 'unconfirmed'
+  // (timeout, dropped connection) may still have been delivered, so the page must not claim nothing was sent.
+  const sendInquiry = async fields => {
+    const controller = new AbortController(),
+      timer = setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch('/api/inquiry', {
         method: 'POST',
         headers: {'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json'},
-        body: fields
+        body: fields,
+        signal: controller.signal
       });
-      return response.ok ? 'sent' : response.status === 429 ? 'busy' : 'unavailable';
+      if (response.ok) return 'sent';
+      return response.status === 429 ? 'busy' : response.status === 503 ? 'unavailable' : 'unconfirmed';
     } catch {
-      return 'unavailable';
+      return 'unconfirmed';
+    } finally {
+      clearTimeout(timer);
     }
   };
   form.addEventListener('submit', async event => {
@@ -272,10 +277,13 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     status.textContent = 'Sending your message…';
     // Details cannot change while the request is in flight, so the confirmation matches what was sent.
     const sentEmail = form.elements.email.value.trim();
+    // Serialize before locking: disabled controls are left out of FormData.
+    const fields = new URLSearchParams(new FormData(form));
+    fields.set('formType', form.dataset.inquiry);
     const fieldsets = [...form.querySelectorAll('fieldset')];
     const wasDisabled = fieldsets.map(fieldset => fieldset.disabled);
     fieldsets.forEach(fieldset => (fieldset.disabled = true));
-    const outcome = await sendInquiry();
+    const outcome = await sendInquiry(fields);
     fieldsets.forEach((fieldset, i) => (fieldset.disabled = wasDisabled[i]));
     sending = false;
     submitButton.disabled = false;
@@ -290,8 +298,10 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     }
     showDraft(
       outcome === 'busy'
-        ? 'Too many messages were sent from this network recently.'
-        : 'Your message could not be sent from this page.'
+        ? 'Too many messages were sent from this network recently. Nothing has been sent.'
+        : outcome === 'unconfirmed'
+          ? 'We could not confirm that your message went through, so it may already have reached Brad.'
+          : 'Your message could not be sent from this page. Nothing has been sent.'
     );
   });
   form.querySelector('.send-another').addEventListener('click', () => {

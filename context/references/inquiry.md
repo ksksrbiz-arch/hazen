@@ -36,6 +36,22 @@ Missing any of these returns 503 and the draft flow stays in use, so deploying t
 
 A 200 from the API is only treated as sent when the recipient is in `delivered` or `queued`; bounces, suppressions and unconfirmed bodies mark the row `failed` and return 503.
 
+## Applying the migration
+
+`002_inquiries.sql` belongs to the newsletter database, not `hazen-listings`, so the `d1-migration` workflow (which covers `database/cloudflare/`) does not apply. With Keith's approval: `wrangler d1 execute hazen-newsletter-production --remote --file database/newsletter/002_inquiries.sql`. The file is `CREATE ... IF NOT EXISTS`, so it is safe to repeat. Branch previews use `hazen-newsletter-preview`.
+
+## Reconciling saved inquiries
+
+Every valid inquiry is stored before email is attempted. Rows end as `sent`, `failed` (email refused, with `delivery_detail`) or stay `pending` (the process stopped before or after sending, or the status write failed). A visitor whose send failed is shown an email draft, but one who leaves keeps only the saved row. Review rows that are not `sent`:
+
+`SELECT id, created_at, form_type, name, email, phone, interest, delivery, delivery_detail FROM inquiries WHERE delivery <> 'sent' ORDER BY created_at DESC`
+
+Check weekly until Brad has an inbox rule he trusts. A `pending` row may already have been delivered: look in Brad's inbox (check junk) for the visitor's address before contacting them, and do not resend blindly. Follow up on `failed` rows by email or phone, then record nothing else in D1. If the unreviewed count grows, add a digest email (not built).
+
+## Visitor-facing outcomes
+
+The page says "Nothing has been sent" only for known non-sends (refused, busy). A timeout or dropped connection is reported as unconfirmed ("may already have reached Brad") because the server may have delivered. The request stops waiting after 15 seconds and the form unlocks. If the provider confirms delivery but the status write fails, the visitor still gets the confirmation and the row stays `pending`.
+
 ## Privacy and ownership
 
 The privacy notice (`src/content.json`, privacy page) states what is collected and kept. Inquiries hold name, email, optional phone, interest, location, timing and message. Delete a record on request with a D1 query by `id` or email. Do not log bodies. No CRM (Follow Up Boss) record is created; do not promise one.

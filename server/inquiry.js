@@ -124,7 +124,13 @@ export async function inquiryRequest({request, env}, fetcher = fetch) {
         .run();
       return reply('unavailable', 503);
     }
-    await db.prepare("UPDATE inquiries SET delivery='sent' WHERE id=?").bind(id).run();
+    // The provider already confirmed delivery: a failed status write must not send the visitor back to resend.
+    // The row stays 'pending' and is the reconciliation signal (see context/references/inquiry.md).
+    await db
+      .prepare("UPDATE inquiries SET delivery='sent' WHERE id=?")
+      .bind(id)
+      .run()
+      .catch(() => null);
     return reply('sent');
   } catch {
     return reply('unavailable', 503);
