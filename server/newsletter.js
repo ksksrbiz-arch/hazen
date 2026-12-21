@@ -8,7 +8,7 @@ const statuses = {
   unavailable: 'Signup is temporarily unavailable. Please try again later.',
   invalidLink: 'Please use the unsubscribe link in your newsletter.'
 };
-const noStore = {
+export const noStore = {
   'Cache-Control': 'private, no-store',
   'X-Robots-Tag': 'noindex, nofollow',
   'Referrer-Policy': 'no-referrer'
@@ -25,7 +25,7 @@ function result(request, key, status = 200) {
     {status, headers: {...noStore, 'Content-Type': 'text/html; charset=utf-8'}}
   );
 }
-async function readFields(request) {
+export async function readFields(request, maxBytes = 2048) {
   if (!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) return null;
   const reader = request.body?.getReader();
   if (!reader) return null;
@@ -35,7 +35,7 @@ async function readFields(request) {
     const {done, value} = await reader.read();
     if (done) break;
     size += value.length;
-    if (size > 2048) {
+    if (size > maxBytes) {
       await reader.cancel();
       return null;
     }
@@ -49,22 +49,27 @@ async function readFields(request) {
   }
   return new URLSearchParams(new TextDecoder().decode(bytes));
 }
-async function withinLimit(db, request) {
+// Shared per-network limiter. `scope` keeps each feature's counters separate; the default keeps signup buckets as they were.
+export async function withinLimit(db, request, scope = '', max = 12) {
   const now = Math.floor(Date.now() / 1000),
     window = Math.floor(now / 600);
   const {salt} = await db.prepare('SELECT salt FROM newsletter_settings WHERE id=1').first();
   const digest = await crypto.subtle.digest(
     'SHA-256',
-    new TextEncoder().encode([salt, window, request.headers.get('CF-Connecting-IP') || 'local'].join('|'))
+    new TextEncoder().encode(
+      (scope ? [scope, salt, window] : [salt, window])
+        .concat(request.headers.get('CF-Connecting-IP') || 'local')
+        .join('|')
+    )
   );
   const bucket = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
   const [, count] = await db.batch([
     db.prepare('DELETE FROM newsletter_limits WHERE expires <= ?').bind(now),
     db
       .prepare(
-        'INSERT INTO newsletter_limits VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET requests=requests+1 WHERE requests<12 RETURNING requests'
+        'INSERT INTO newsletter_limits VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET requests=requests+1 WHERE requests<? RETURNING requests'
       )
-      .bind(bucket, (window + 1) * 600)
+      .bind(bucket, (window + 1) * 600, max)
   ]);
   return Boolean(count.results?.length);
 }

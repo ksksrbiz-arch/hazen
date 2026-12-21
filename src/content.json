@@ -152,7 +152,7 @@
         ],
         [
           "What happens after I enter my address?",
-          "You’ll see an email draft you can review, edit and send to me. I’ll use what you share to start the comparison and follow up about details that could change it."
+          "Your message comes to me, and I’ll use what you share to start the comparison and follow up about details that could change it. If sending isn’t available, you’ll get an email draft to send yourself."
         ]
       ],
       "service": {
@@ -190,11 +190,11 @@
     {
       "slug": "privacy",
       "title": "Privacy information",
-      "intro": "This website displays selected listings through Realty Pro’s Ylopo service and links to Brad’s property-search site. Our inquiry forms prepare a message in your email application; you choose whether to send it.",
+      "intro": "This website displays selected listings through Realty Pro’s Ylopo service and links to Brad’s property-search site. Our inquiry forms send your message to Brad, and if sending is unavailable they prepare an email draft you can send yourself.",
       "sections": [
         [
           "Email inquiries",
-          "Form details stay in your browser until you choose to open an email draft. Sending the draft shares those details with Brad through your email provider. Avoid including sensitive financial information."
+          "When you choose Send, the details you enter (name, email address, phone number if given, interest, property or community, timing and message) are sent to this website’s server, emailed to Brad Hazen, and kept in a private database so he can follow up and count inquiries. Nothing is sold or shared for advertising. If sending is unavailable, the details stay in your browser and you get an email draft to send yourself. To ask Brad to delete an inquiry, contact him directly. Avoid including sensitive financial information."
         ],
         [
           "Brad’s newsletter",

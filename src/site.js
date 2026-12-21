@@ -37,7 +37,7 @@ if (menu) {
   });
 }
 
-// Draft only: no inquiry data is uploaded or stored by the website.
+// Inquiries are sent to /api/inquiry. If sending is unavailable, the visitor gets an email draft instead; nothing is claimed as sent unless the server confirms it.
 document.querySelectorAll('[data-inquiry]').forEach(form => {
   const backup = form.querySelector('.email-backup'),
     status = form.querySelector('.form-status'),
@@ -127,7 +127,7 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     errorsPanel.hidden = !issues.length;
     if (validationAttempted) {
       const feedback = issues.length
-        ? 'Review the highlighted fields to prepare your draft. Nothing has been sent.'
+        ? 'Review the highlighted fields to send your message. Nothing has been sent.'
         : 'Your details are ready to review. Nothing has been sent.';
       if (status.textContent !== feedback) status.textContent = feedback;
     }
@@ -212,16 +212,10 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     syncGoal();
     if (validationAttempted) renderInquiryErrors();
   });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    validationAttempted = true;
-    const issues = renderInquiryErrors();
-    if (issues.length) {
-      window.bradTrack?.('inquiry_validation_error', {count: issues.length, form_type: form.dataset.inquiry});
-      status.textContent = 'Review the highlighted fields to prepare your draft. Nothing has been sent.';
-      issues[0].field.focus();
-      return;
-    }
+  let sending = false;
+  const submitButton = form.querySelector('button[type="submit"]'),
+    sentPanel = form.querySelector('[data-inquiry-sent]');
+  const showDraft = notice => {
     setInquiryStage(2);
     window.bradTrack?.('email_draft_ready', {form_type: form.dataset.inquiry});
     const data = new FormData(form);
@@ -240,12 +234,69 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
     backup.querySelector('textarea').value = body;
     backup.querySelector('[data-open-email]').href = href;
     backup.querySelector('[data-email-subject]').textContent = 'Subject: Website inquiry: ' + value('interest');
-    status.textContent = 'Your draft is ready to review. Nothing has been sent.';
+    status.textContent = notice + ' Your draft is ready to review. Nothing has been sent.';
     backup.querySelector('h3').focus({preventScroll: true});
     backup.scrollIntoView({
       block: 'start',
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     });
+  };
+  // 'sent' only when the server confirms delivery; any other outcome falls back to the email draft.
+  const sendInquiry = async () => {
+    const fields = new URLSearchParams(new FormData(form));
+    fields.set('formType', form.dataset.inquiry);
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json'},
+        body: fields
+      });
+      return response.ok ? 'sent' : response.status === 429 ? 'busy' : 'unavailable';
+    } catch {
+      return 'unavailable';
+    }
+  };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending) return;
+    validationAttempted = true;
+    const issues = renderInquiryErrors();
+    if (issues.length) {
+      window.bradTrack?.('inquiry_validation_error', {count: issues.length, form_type: form.dataset.inquiry});
+      status.textContent = 'Review the highlighted fields to send your message. Nothing has been sent.';
+      issues[0].field.focus();
+      return;
+    }
+    sending = true;
+    submitButton.disabled = true;
+    status.textContent = 'Sending your message…';
+    const outcome = await sendInquiry();
+    sending = false;
+    submitButton.disabled = false;
+    if (outcome === 'sent') {
+      window.bradTrack?.('inquiry_submitted', {form_type: form.dataset.inquiry});
+      sentPanel.querySelector('[data-sent-email]').textContent = form.elements.email.value.trim();
+      form.classList.add('inquiry-sent');
+      sentPanel.hidden = false;
+      status.textContent = '';
+      sentPanel.querySelector('h3').focus({preventScroll: true});
+      return;
+    }
+    showDraft(
+      outcome === 'busy'
+        ? 'Too many messages were sent from this network recently.'
+        : 'Your message could not be sent from this page.'
+    );
+  });
+  form.querySelector('.send-another').addEventListener('click', () => {
+    form.reset();
+    updateTopic();
+    form.classList.remove('inquiry-sent');
+    sentPanel.hidden = true;
+    validationAttempted = false;
+    setInquiryStage(1);
+    status.textContent = '';
+    form.elements.name.focus();
   });
   form.querySelector('.edit-inquiry').addEventListener('click', () => {
     backup.hidden = true;

@@ -824,7 +824,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(page_view|scroll_depth|engaged_time|contact_click|inquiry_start|inquiry_validation_error|email_draft_ready|inquiry_copy|inquiry_edit|resource_download|worksheet_download|print_request|guide_step|guide_review|checklist_change|photo_plan_change|community_compare|faq_open|navigation_click|outbound_click|property_search|search_results|search_error|search_more|search_reset|listing_click|gallery_state)$"
+                "value": "^(page_view|scroll_depth|engaged_time|contact_click|inquiry_start|inquiry_validation_error|email_draft_ready|inquiry_submitted|inquiry_copy|inquiry_edit|resource_download|worksheet_download|print_request|guide_step|guide_review|checklist_change|photo_plan_change|community_compare|faq_open|navigation_click|outbound_click|property_search|search_results|search_error|search_more|search_reset|listing_click|gallery_state)$"
               }
             ]
           }

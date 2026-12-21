@@ -11,7 +11,7 @@ Repository: ksksrbiz-arch/hazen. Production: https://bradhazen.com/ (Keith autho
 - Wait for deployment completion and check live content, not merely the deployment list's initial status.
 
 ## Inquiry delivery — current release
-Contact, buyer, seller, and home assessment forms validate visitor input and prepare an email draft. They never claim an inquiry was sent. The visitor must send the draft from their email application. A visible copyable message is provided when no mail application opens. No server endpoint, storage, or email provider is configured in this release.
+Superseded by `inquiry.md` once its configuration is in place: forms POST to `/api/inquiry` and fall back to the draft flow described next whenever sending is unavailable. Draft flow: contact, buyer, seller, and home assessment forms validate visitor input and prepare an email draft. They never claim an inquiry was sent. The visitor must send the draft from their email application. A visible copyable message is provided when no mail application opens. No server endpoint, storage, or email provider is configured in this release.
 
 For direct website submission, next set up a verified sender domain and email provider, server-side validation, bot protection, and a Cloudflare Pages Function. Keep provider keys server-side. Confirm Brad’s recipient address and update the privacy notice before enabling delivery. Do not put provider credentials in the static build or ask Brad for his MLS password.
 

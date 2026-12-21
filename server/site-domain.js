@@ -30,7 +30,9 @@ export async function domainResponse(request, response) {
     })
     .on('.preview-note', {
       element(el) {
-        el.setInnerContent('Inquiry forms prepare an email draft; you send it from your email application.');
+        el.setInnerContent(
+          'Inquiry forms send your message to Brad; if sending is unavailable you get an email draft to send yourself.'
+        );
       }
     })
     .transform(result);

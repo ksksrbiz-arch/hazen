@@ -1,5 +1,15 @@
 export const sellerGoals = ['Pricing guidance', 'Preparing to list', 'Marketing my property'];
 export const sellerPropertyTypes = ['House', 'Condo or townhome', 'Land or acreage', 'Other or not sure'];
+export const inquiryInterests = [
+  'Selling a home',
+  'A home assessment',
+  'Buying a home',
+  'Request a showing',
+  'A property inquiry',
+  'Other questions'
+];
+export const inquiryTimings = ['Just exploring', 'Within 3 months', '3–6 months', '6 months or later'];
+export const inquiryKinds = ['contact', 'buy', 'sell', 'assessment', 'property'];
 
 // Only known public community slugs can seed the general inquiry form.
 export function communityInquiryContext(search, communities) {

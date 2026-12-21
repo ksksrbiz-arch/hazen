@@ -22,17 +22,28 @@ const token = await new SignJWT({email: 'qa@example.com'})
   .setAudience(auth.ACCESS_AUD)
   .setExpirationTime('5m')
   .sign(privateKey);
+const emailCalls = [];
 const mf = new Miniflare(
   convertV4MiniflareOptions({
     rootPath: bundle,
     modules: true,
     scriptPath: path.join(bundle, 'index.js'),
     compatibilityDate: '2026-10-10',
-    bindings: auth,
-    outboundService: async request =>
-      new URL(request.url).origin === auth.ACCESS_TEAM_DOMAIN
-        ? Response.json({keys: [jwk]})
-        : new Response('No external network in QA', {status: 403}),
+    bindings: {
+      ...auth,
+      CF_ACCOUNT_ID: 'qa-account',
+      INQUIRY_FROM: 'website@qa.example',
+      INQUIRY_EMAIL_TOKEN: 'qa-token'
+    },
+    outboundService: async request => {
+      const url = new URL(request.url);
+      if (url.origin === auth.ACCESS_TEAM_DOMAIN) return Response.json({keys: [jwk]});
+      if (url.href === 'https://api.cloudflare.com/client/v4/accounts/qa-account/email/sending/send') {
+        emailCalls.push({auth: request.headers.get('authorization'), body: await request.json()});
+        return Response.json({success: true});
+      }
+      return new Response('No external network in QA', {status: 403});
+    },
     d1Databases: ['DB', 'NEWSLETTER_DB'],
     r2Buckets: ['PHOTOS'],
     serviceBindings: {
@@ -129,6 +140,36 @@ try {
   assert.equal((await submit('join', fields)).status, 200);
   const member = await audience.prepare('SELECT * FROM newsletter_members').all();
   assert.equal(member.results.length, 1);
+  const inquirySchema = readFileSync(path.join(root, 'database/newsletter/002_inquiries.sql'), 'utf8');
+  for (const sql of inquirySchema.split(';').filter(s => s.replace(/^--.*$/gm, '').trim()))
+    await audience.prepare(sql).run();
+  const inquiry = (extra = {}) =>
+    mf.dispatchFetch('https://bradhazen.com/api/inquiry', {
+      method: 'POST',
+      headers: {
+        Origin: 'https://bradhazen.com',
+        Accept: 'application/json',
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: new URLSearchParams({
+        formType: 'contact',
+        name: 'Runtime QA',
+        email: 'qa-visitor@example.test',
+        interest: 'Buying a home',
+        ...extra
+      }).toString()
+    });
+  assert.equal((await mf.dispatchFetch('https://bradhazen.com/api/inquiry')).status, 405);
+  assert.equal((await inquiry({email: 'nope'})).status, 400);
+  const confirmed = await inquiry();
+  assert.equal(confirmed.status, 200);
+  assert.equal(confirmed.headers.get('cache-control'), 'private, no-store');
+  assert.equal(emailCalls.length, 1);
+  assert.equal(emailCalls[0].auth, 'Bearer qa-token');
+  assert.equal(emailCalls[0].body.to, 'b.hazen@hotmail.com');
+  assert.equal(emailCalls[0].body.reply_to.address, 'qa-visitor@example.test');
+  const stored = await audience.prepare('SELECT email, delivery FROM inquiries').all();
+  assert.deepEqual(stored.results, [{email: 'qa-visitor@example.test', delivery: 'sent'}]);
   const exportUrl = 'https://bradhazen.com/api/admin/newsletter-export';
   assert.equal((await mf.dispatchFetch(exportUrl)).status, 401);
   const download = () => mf.dispatchFetch(exportUrl, {headers: {'cf-access-jwt-assertion': token}});

@@ -108,11 +108,14 @@ test('mobile menu closes on outside click and when keyboard focus leaves it', as
   await expect(menu).toHaveJSProperty('open', false);
 });
 
-test('inquiry form: validation, reviewed draft, edit; nothing is sent', async ({page}) => {
+test('inquiry form: validation, unavailable sending falls back to a reviewed draft, edit', async ({page}) => {
   const requests = [];
   page.on('request', request => {
     if (request.method() !== 'GET') requests.push(request.url());
   });
+  await page.route('**/api/inquiry', route =>
+    route.fulfill({status: 503, json: {message: 'Sending is temporarily unavailable.'}})
+  );
   await page.goto('/contact/');
   const form = page.locator('form[data-inquiry="contact"]');
   await expect(form.locator('button[type="submit"]')).toBeEnabled();
@@ -133,7 +136,36 @@ test('inquiry form: validation, reviewed draft, edit; nothing is sent', async ({
   await expect(page.locator('.email-backup')).toContainText(contact.email);
   await form.locator('.edit-inquiry').click();
   await expect(form.locator('#inquiry-name')).toHaveValue('Test Visitor');
-  expect(requests).toEqual([]);
+  // The only upload attempted is the one inquiry POST; it was refused, so nothing was claimed as sent.
+  expect(requests).toEqual([new URL('/api/inquiry', page.url()).href]);
+  await expect(page.locator('[data-inquiry-sent]')).toBeHidden();
+});
+
+test('inquiry form: a confirmed send shows confirmation, posts the form once, and offers no draft', async ({page}) => {
+  const posts = [];
+  await page.route('**/api/inquiry', async route => {
+    posts.push(route.request().postData());
+    await route.fulfill({status: 200, json: {message: 'Thanks. Your message was sent to Brad.'}});
+  });
+  await page.goto('/sell/');
+  const form = page.locator('form[data-inquiry="sell"]');
+  await form.locator('#inquiry-name').fill('Test Visitor');
+  await form.locator('#inquiry-email').fill('visitor@example.com');
+  await form.locator('button[type="submit"]').click();
+  const sent = page.locator('[data-inquiry-sent]');
+  await expect(sent).toBeVisible();
+  await expect(sent).toContainText('visitor@example.com');
+  await expect(sent.locator('h3')).toBeFocused();
+  await expect(form.locator('.email-backup')).toBeHidden();
+  expect(posts).toHaveLength(1);
+  const body = new URLSearchParams(posts[0]);
+  expect(body.get('formType')).toBe('sell');
+  expect(body.get('name')).toBe('Test Visitor');
+  expect(body.get('company_url')).toBe('');
+  await sent.locator('.send-another').click();
+  await expect(sent).toBeHidden();
+  await expect(form.locator('#inquiry-name')).toHaveValue('');
+  await expect(form.locator('#inquiry-name')).toBeFocused();
 });
 
 test('direct contact links use the single contact source', async ({page}) => {

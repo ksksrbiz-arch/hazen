@@ -1,0 +1,39 @@
+# Inquiry delivery (contact, buy, sell, assessment, property forms)
+
+Added 2026-12-21 at Keith's direction. Route: `POST /api/inquiry` → store in D1 → email Brad through Cloudflare Email Service.
+
+## How it works
+
+1. `src/site.js` validates, then POSTs the form (`application/x-www-form-urlencoded`, plus `formType`) to `/api/inquiry`.
+2. `functions/api/inquiry/index.js` calls `server/inquiry.js`: POST only, `Origin` must equal the request origin, body capped at 8 KB, hidden `company_url` honeypot (fake success, nothing stored), server-side validation that mirrors the browser rules, 5 requests per network per 10 minutes (shared limiter in `server/newsletter.js`, separate `inquiry` counters).
+3. The inquiry is stored in `inquiries` (`database/newsletter/002_inquiries.sql`, binding `NEWSLETTER_DB`) before email is attempted, so a lead is counted even if email fails. `delivery` is `pending`, `sent` or `failed`.
+4. Email goes through the Cloudflare Email Service REST API (`POST /accounts/{id}/email/sending/send`) with `reply_to` set to the visitor, so Brad replies straight to them.
+5. Only a confirmed send returns 200. Anything else returns 503/429/400 and the page falls back to the original email-draft flow. The page never says "sent" without server confirmation.
+6. A confirmed send fires `inquiry_submitted` (form type only, no form values) if the visitor allowed analytics.
+
+## Configuration (Cloudflare Pages, production environment)
+
+| Name | Kind | Value |
+|---|---|---|
+| `NEWSLETTER_DB` | D1 binding | existing `hazen-newsletter-production`; apply `002_inquiries.sql` first |
+| `CF_ACCOUNT_ID` | text | Cloudflare account id that owns the Email Service domain |
+| `INQUIRY_FROM` | text | sender address on an onboarded Email Sending domain (for example `website@<sending-domain>`) |
+| `INQUIRY_EMAIL_TOKEN` | secret | API token with only the Email Sending: Edit permission |
+| `INQUIRY_TO` | text, optional | recipient; defaults to `src/contact.js` email (`b.hazen@hotmail.com`) |
+
+Missing any of these returns 503 and the draft flow stays in use, so deploying the code first is safe.
+
+## Cloudflare Email Service constraints (checked in Cloudflare docs 2026-12-21)
+
+- Sending is beta. On the Workers Free plan it can send only to verified destination addresses; other recipients need Workers Paid.
+- The recipient (`b.hazen@hotmail.com`) must be a verified destination address in Email Service. Brad has to click the verification link Cloudflare emails him; until then sends fail and rows are marked `failed`.
+- `from` must belong to an onboarded sending domain. Onboarding adds MX/SPF on `cf-bounce.<domain>`, DKIM on `cf-bounce._domainkey.<domain>` and DMARC on `_dmarc.<domain>` (only if none exists). Onboarding bradhazen.com edits the live client zone's DNS: get Keith's go-ahead first.
+- Pages Functions do not offer the `send_email` Workers binding, which is why this uses the REST API with a server-side token. Never put the token in `src/`, `dist/` or the repo.
+
+## Privacy and ownership
+
+The privacy notice (`src/content.json`, privacy page) states what is collected and kept. Inquiries hold name, email, optional phone, interest, location, timing and message. Delete a record on request with a D1 query by `id` or email. Do not log bodies. No CRM (Follow Up Boss) record is created; do not promise one.
+
+## Verify
+
+`node --test tests/inquiry-endpoint.test.mjs` (validation, header-injection, honeypot, limits, failure paths), `tests/browser/smoke.spec.mjs` (confirmed send and fallback), then `npm run verify` and `npm run check:runtime`. After go-live, send one real test inquiry and confirm it reaches Brad's inbox (check junk) and that its row shows `delivery = 'sent'`.

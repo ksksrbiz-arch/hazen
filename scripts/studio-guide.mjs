@@ -60,7 +60,7 @@ export const studioGuideText =
     ...common.map(([title, text]) => title + '\n' + text),
     'PROMOTION AND INQUIRIES',
     'Promotion templates use the details you entered. Review them before sharing. Draft or changed listings do not get a public page link until the published details match. Copy, download and print do not send or post anything.',
-    'Website inquiry forms currently prepare an email draft; visitors send it through their email application or call Brad. Check the receiving inbox yourself.',
+    'Website inquiry forms send each message to Brad’s email and keep a copy in the site’s private database. If sending is unavailable, visitors get an email draft to send themselves. Check the receiving inbox yourself, including junk mail.',
     'The studio manages your website listings. It does not update the MLS, provide a live MLS feed, or manage visitor accounts.',
     'Website: https://bradhazen.com/',
     'Studio: https://bradhazen.com/studio/'

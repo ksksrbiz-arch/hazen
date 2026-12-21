@@ -1,0 +1,239 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {inquiryRequest, validateInquiry, emailConfig} from '../server/inquiry.js';
+import {onRequest} from '../functions/api/inquiry/index.js';
+
+function db() {
+  const sqlite = new DatabaseSync(':memory:');
+  for (const name of ['001_audience.sql', '002_inquiries.sql'])
+    sqlite.exec(readFileSync('database/newsletter/' + name, 'utf8'));
+  const prepare = sql => {
+    let params = [];
+    const stmt = {
+      bind(...args) {
+        params = args;
+        return stmt;
+      },
+      async first() {
+        return sqlite.prepare(sql).get(...params) || null;
+      },
+      async all() {
+        return {results: sqlite.prepare(sql).all(...params)};
+      },
+      async run() {
+        // RETURNING statements must be read, not run.
+        return /RETURNING/i.test(sql)
+          ? {results: sqlite.prepare(sql).all(...params)}
+          : {meta: sqlite.prepare(sql).run(...params)};
+      }
+    };
+    return stmt;
+  };
+  return {
+    sqlite,
+    prepare,
+    async batch(statements) {
+      const out = [];
+      for (const s of statements) out.push(await s.run());
+      return out;
+    }
+  };
+}
+const origin = 'https://bradhazen.com';
+const env = extra => ({
+  NEWSLETTER_DB: db(),
+  INQUIRY_EMAIL_TOKEN: 'test-token',
+  CF_ACCOUNT_ID: 'acct123',
+  INQUIRY_FROM: 'website@bradhazen.com',
+  ...extra
+});
+const valid = {
+  formType: 'sell',
+  name: 'Jordan Lee',
+  email: 'jordan@example.com',
+  interest: 'Selling a home',
+  location: '123 Main St, Camas',
+  timing: 'Within 3 months',
+  message: 'Thinking about listing in spring.'
+};
+const post = (fields, headers = {}) =>
+  new Request(origin + '/api/inquiry', {
+    method: 'POST',
+    headers: {Origin: origin, 'Content-Type': 'application/x-www-form-urlencoded', ...headers},
+    body: new URLSearchParams(fields)
+  });
+const okFetch = () => {
+  const calls = [];
+  const fetcher = async (url, init) => {
+    calls.push({url, init, body: JSON.parse(init.body)});
+    return new Response('{}', {status: 200});
+  };
+  return {calls, fetcher};
+};
+
+test('A valid inquiry is stored, emailed to Brad with the visitor as reply-to, and confirmed', async () => {
+  const e = env(),
+    {calls, fetcher} = okFetch();
+  const response = await inquiryRequest({request: post(valid), env: e}, fetcher);
+  assert.equal(response.status, 200);
+  assert.match((await response.json()).message, /sent to Brad/);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, 'https://api.cloudflare.com/client/v4/accounts/acct123/email/sending/send');
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer test-token');
+  assert.equal(calls[0].body.to, 'b.hazen@hotmail.com');
+  assert.equal(calls[0].body.from.address, 'website@bradhazen.com');
+  assert.equal(calls[0].body.reply_to.address, 'jordan@example.com');
+  assert.equal(calls[0].body.subject, 'Website inquiry: Selling a home');
+  assert.match(calls[0].body.text, /Name: Jordan Lee/);
+  assert.match(calls[0].body.text, /Thinking about listing in spring\./);
+  const [row, ...rest] = e.NEWSLETTER_DB.sqlite.prepare('SELECT * FROM inquiries').all();
+  assert.equal(rest.length, 0);
+  assert.equal(row.delivery, 'sent');
+  assert.equal(row.email, 'jordan@example.com');
+});
+
+test('Responses are never cached or indexed, and the endpoint is POST-only and same-origin', async () => {
+  const {fetcher} = okFetch();
+  const response = await inquiryRequest({request: post(valid), env: env()}, fetcher);
+  assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
+  assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  const get = await onRequest({request: new Request(origin + '/api/inquiry'), env: env()});
+  assert.equal(get.status, 405);
+  assert.equal(get.headers.get('Allow'), 'POST');
+  const cross = await inquiryRequest({request: post(valid, {Origin: 'https://evil.example'}), env: env()}, fetcher);
+  assert.equal(cross.status, 403);
+});
+
+test('Without a database or email credentials nothing is claimed as sent (the page falls back to a draft)', async () => {
+  const {calls, fetcher} = okFetch();
+  for (const broken of [
+    {NEWSLETTER_DB: undefined},
+    {INQUIRY_EMAIL_TOKEN: undefined},
+    {INQUIRY_FROM: ''},
+    {CF_ACCOUNT_ID: ''}
+  ]) {
+    const response = await inquiryRequest({request: post(valid), env: env(broken)}, fetcher);
+    assert.equal(response.status, 503);
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('A failed email send is recorded and reported as unavailable, not as sent', async () => {
+  const e = env();
+  const response = await inquiryRequest(
+    {request: post(valid), env: e},
+    async () => new Response('{"errors":[{"code":10208}]}', {status: 403})
+  );
+  assert.equal(response.status, 503);
+  const row = e.NEWSLETTER_DB.sqlite.prepare('SELECT delivery, delivery_detail FROM inquiries').get();
+  assert.equal(row.delivery, 'failed');
+  assert.equal(row.delivery_detail, 'email_403');
+});
+
+test('A network error while emailing is also reported as unavailable', async () => {
+  const response = await inquiryRequest({request: post(valid), env: env()}, async () => {
+    throw new TypeError('network');
+  });
+  assert.equal(response.status, 503);
+});
+
+test('Invalid input is rejected without storing or emailing', async () => {
+  const e = env(),
+    {calls, fetcher} = okFetch();
+  const cases = [
+    {name: ''},
+    {email: 'not-an-email'},
+    {email: 'a@b.com, c@d.com'},
+    {interest: 'Free money'},
+    {formType: 'admin'},
+    {timing: 'whenever'},
+    {sellerGoal: 'anything'},
+    {name: 'x'.repeat(101)},
+    {message: 'x'.repeat(1501)},
+    {interest: 'A home assessment', location: ''}
+  ];
+  for (const change of cases) {
+    const response = await inquiryRequest({request: post({...valid, ...change}), env: e}, fetcher);
+    assert.equal(response.status, 400, JSON.stringify(change).slice(0, 60));
+  }
+  assert.equal(calls.length, 0);
+  assert.equal(e.NEWSLETTER_DB.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get().n, 0);
+});
+
+test('Oversized or wrongly typed bodies are rejected', async () => {
+  const {fetcher} = okFetch();
+  const big = await inquiryRequest({request: post({...valid, message: 'x'.repeat(9000)}), env: env()}, fetcher);
+  assert.equal(big.status, 400);
+  const json = await inquiryRequest(
+    {
+      request: new Request(origin + '/api/inquiry', {
+        method: 'POST',
+        headers: {Origin: origin, 'Content-Type': 'application/json'},
+        body: JSON.stringify(valid)
+      }),
+      env: env()
+    },
+    fetcher
+  );
+  assert.equal(json.status, 400);
+});
+
+test('Control characters cannot reach the subject, reply-to or stored record', () => {
+  const result = validateInquiry(
+    new URLSearchParams({...valid, name: 'Jo\r\nBcc: spam@example.com', phone: '555\u0000-1212'})
+  );
+  assert.deepEqual(result.errors, undefined);
+  assert.equal(result.values.name, 'Jo Bcc: spam@example.com');
+  assert.equal(result.values.phone, '555 -1212');
+  const multi = validateInquiry(new URLSearchParams({...valid, message: 'line one\r\nline two\u0000'}));
+  assert.equal(multi.values.message, 'line one\nline two');
+  assert.doesNotMatch(result.body.split('\n')[0], /[\r]/);
+  assert.equal(
+    validateInquiry(new URLSearchParams({...valid, email: 'a@b.com\r\nBcc: x@y.com'})).errors?.includes('email'),
+    true
+  );
+});
+
+test('The honeypot looks successful to bots but sends and stores nothing', async () => {
+  const e = env(),
+    {calls, fetcher} = okFetch();
+  const response = await inquiryRequest(
+    {request: post({...valid, company_url: 'https://spam.example'}), env: e},
+    fetcher
+  );
+  assert.equal(response.status, 200);
+  assert.equal(calls.length, 0);
+  assert.equal(e.NEWSLETTER_DB.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get().n, 0);
+});
+
+test('Each network may send five inquiries per window; the sixth is limited', async () => {
+  const e = env(),
+    {fetcher} = okFetch();
+  const statuses = [];
+  for (let i = 0; i < 6; i++)
+    statuses.push(
+      (await inquiryRequest({request: post(valid, {'CF-Connecting-IP': '203.0.113.9'}), env: e}, fetcher)).status
+    );
+  assert.deepEqual(statuses, [200, 200, 200, 200, 200, 429]);
+  const other = await inquiryRequest({request: post(valid, {'CF-Connecting-IP': '203.0.113.10'}), env: e}, fetcher);
+  assert.equal(other.status, 200);
+});
+
+test('Inquiry and newsletter limits do not share counters', async () => {
+  const {withinLimit} = await import('../server/newsletter.js');
+  const database = db(),
+    request = post(valid, {'CF-Connecting-IP': '203.0.113.20'});
+  for (let i = 0; i < 12; i++) assert.equal(await withinLimit(database, request), true);
+  assert.equal(await withinLimit(database, request), false);
+  assert.equal(await withinLimit(database, request, 'inquiry', 5), true);
+});
+
+test('INQUIRY_TO overrides the default recipient; credentials are read only from the environment', () => {
+  assert.equal(emailConfig({}), null);
+  assert.equal(emailConfig(env()).to, 'b.hazen@hotmail.com');
+  assert.equal(emailConfig(env({INQUIRY_TO: 'other@example.com'})).to, 'other@example.com');
+  for (const file of ['server/inquiry.js', 'src/site.js', 'scripts/inquiry.mjs'])
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /Bearer [A-Za-z0-9_-]{20,}/);
+});

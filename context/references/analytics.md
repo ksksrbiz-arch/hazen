@@ -27,6 +27,8 @@ Widget measurement uses the existing provider callback and bounded postMessage e
 
 Reviewed import: `docs/analytics/gtm-container.json`; generator: `scripts/analytics-container.mjs`. The base tag fires on `brad_analytics_ready`, then the approved interaction tag forwards the allowlisted events and fields. Both triggers restrict hostnames to bradhazen.com and bradhazen.realtypronw.net. Automatic event detection and user-provided-data capabilities are disabled to avoid duplicate or misleading form events. Explicit page views prevent double counting.
 
+`inquiry_submitted` (server-confirmed form send, `form_type` only) was added to the allowlist and `docs/analytics/gtm-container.json` on 2026-12-21. The container JSON is only a reviewed import: the live GTM container does not forward the event, and GA4 does not mark it a key event, until Keith imports/publishes it and marks it in GA.
+
 Analytics CSP allowances apply only to production public responses; private/editor responses keep the strict original policy. No inline executable JavaScript or eval allowance was added.
 
 ## Realty Pro boundary

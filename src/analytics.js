@@ -16,6 +16,7 @@
     'inquiry_start',
     'inquiry_validation_error',
     'email_draft_ready',
+    'inquiry_submitted',
     'inquiry_copy',
     'inquiry_edit',
     'resource_download',
