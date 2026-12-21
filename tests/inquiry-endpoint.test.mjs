@@ -387,7 +387,7 @@ test('The middleware adds the site key to inquiry pages and widens the CSP only 
   assert.doesNotMatch(plain, /challenges\.cloudflare\.com/);
   const widened = secureResponse(page(), {turnstile: true}).headers.get('Content-Security-Policy');
   assert.match(widened, /script-src 'self' https:\/\/challenges\.cloudflare\.com/);
-  assert.match(widened, /frame-src https:\/\/challenges\.cloudflare\.com/);
+  assert.match(widened, /frame-src 'self' https:\/\/challenges\.cloudflare\.com/);
   assert.doesNotMatch(widened, /unsafe-inline|unsafe-eval/);
   assert.equal(withTurnstileCsp(securityHeaders['Content-Security-Policy']), widened);
 });

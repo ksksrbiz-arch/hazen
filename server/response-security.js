@@ -20,7 +20,7 @@ export const analyticsCsp = securityHeaders['Content-Security-Policy']
 export const withTurnstileCsp = csp =>
   csp
     .replace("script-src 'self'", "script-src 'self' https://challenges.cloudflare.com")
-    .replace("object-src 'none'", "frame-src https://challenges.cloudflare.com; object-src 'none'");
+    .replace("object-src 'none'", "frame-src 'self' https://challenges.cloudflare.com; object-src 'none'");
 export function secureResponse(response, {analytics = false, turnstile = false} = {}) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);

@@ -279,8 +279,16 @@ document.querySelectorAll('[data-inquiry]').forEach(form => {
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.async = true;
-      script.onload = mount;
-      script.onerror = () => resolve(false);
+      // A stalled third-party request must not leave the locked form waiting: give up after 10 s.
+      const loadTimer = setTimeout(() => resolve(false), 10000);
+      script.onload = () => {
+        clearTimeout(loadTimer);
+        mount();
+      };
+      script.onerror = () => {
+        clearTimeout(loadTimer);
+        resolve(false);
+      };
       document.head.append(script);
     }));
   // Resolves with a token, or '' when the check cannot complete (blocked script, challenge failed, timeout).

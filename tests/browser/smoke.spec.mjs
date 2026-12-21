@@ -243,6 +243,43 @@ test('inquiry form with Turnstile: a blocked Turnstile script falls back to the 
   expect(posts).toHaveLength(0);
 });
 
+test('inquiry form with Turnstile: a stalled Turnstile script releases the form to the email draft', async ({page}) => {
+  test.setTimeout(45000);
+  const posts = [];
+  await turnstilePage(page, 'pass');
+  // Never answers: the request hangs, so neither load nor error fires.
+  await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', () => {});
+  await page.route('**/api/inquiry', route => {
+    posts.push(route.request().postData());
+    return route.fulfill({status: 200, json: {}});
+  });
+  await page.goto('/contact/');
+  const form = await fillContact(page);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('.email-backup')).toBeVisible({timeout: 20000});
+  await expect(form.locator('.form-status')).toContainText('Nothing has been sent');
+  expect(posts).toHaveLength(0);
+});
+
+test('Turnstile CSP still lets the same-origin listings iframe load', async ({page}) => {
+  const {withTurnstileCsp} = await import('../../server/response-security.js');
+  const violations = [];
+  page.on('console', message => {
+    if (/Content Security Policy/i.test(message.text())) violations.push(message.text());
+  });
+  await page.route('**/brads-listings/', async route => {
+    const response = await route.fetch();
+    const headers = {...response.headers()};
+    headers['content-security-policy'] = withTurnstileCsp(headers['content-security-policy']);
+    await route.fulfill({response, headers});
+  });
+  await page.goto('/brads-listings/');
+  const frame = page.locator('iframe.brad-listings-frame');
+  await frame.scrollIntoViewIfNeeded();
+  await expect.poll(() => page.frames().some(item => item.url().endsWith('/listing-widget/'))).toBe(true);
+  expect(violations.filter(text => /frame/i.test(text))).toEqual([]);
+});
+
 test('inquiry form with Turnstile: a server refusal (403) shows the draft and says nothing was sent', async ({
   page
 }) => {
