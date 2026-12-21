@@ -168,8 +168,6 @@ const home = `<section class="hero outdoor-hero">
     )
     .join('')}
 </nav>
-${fishingHomeSection}
-${featuredSection}
 <section class="home-agent" aria-labelledby="home-agent-heading">
   <div class="home-agent-card">${agentPortrait('(max-width: 460px) 85vw, (max-width: 760px) 420px, (max-width: 1300px) 38vw, 465px')}
     <div class="home-agent-copy">
@@ -181,6 +179,8 @@ ${featuredSection}
     </div>
   </div>
 </section>
+${fishingHomeSection}
+${featuredSection}
 ${sellerHomepage()}
 <section class="section areas" aria-labelledby="home-areas-heading">
   <div class="home-section-heading">
