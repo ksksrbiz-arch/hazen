@@ -11,7 +11,7 @@ Live at **https://bradhazen.com/** for Brad Hazen, Realty Pro, Inc. Built and op
 - Private Cloudflare Access-protected `/studio/` uses D1/R2 for legacy/manual listing pages. It does not control the Ylopo gallery or update RMLS.
 - Blog infrastructure exists, but the three draft posts are unapproved and unpublished. No empty blog is exposed.
 
-**Lead routing is not certified.** Custom-site forms prepare an email draft that the visitor must send. They do not deliver to a server or create Follow Up Boss leads. Ylopo/FUB assignment, provider approval/setup details and fees still need confirmation; see [current state](context/STATE.md). Working search and Brad-branded URLs do not prove lead ownership.
+**Inquiries are delivered, but lead routing is not certified.** Custom-site forms POST to `/api/inquiry`, which stores each inquiry in D1 and emails Brad through Cloudflare Email Service; if sending is unavailable, visitors get an email draft to send themselves, and the page claims "sent" only on server confirmation. No Follow Up Boss lead is created. See [inquiry delivery](context/references/inquiry.md). Ylopo/FUB assignment, provider approval/setup details and fees still need confirmation; see [current state](context/STATE.md). Working search and Brad-branded URLs do not prove lead ownership.
 
 ## Develop and verify
 
@@ -41,6 +41,7 @@ Cloudflare's build command is `npm run verify`, output `dist`; it does not run t
 | Guides and real community images              | `scripts/community-guides.mjs`, `src/community-photos.json`, `src/assets/community-*.webp`                                                                             |
 | Preparation / printable buyer and seller PDFs | `scripts/resources.mjs`, `scripts/conversation-worksheet.mjs`, `scripts/seller-worksheet.mjs`, `scripts/buyer-worksheet.mjs`, `src/resources.css`, `src/seller-pdf.js` |
 | Blog approval gates                           | `scripts/blog.mjs`, `src/posts.json`, `docs/editorial/`                                                                                                                |
+| Inquiry forms and delivery                    | `scripts/inquiry.mjs`, `src/site.js`, `server/inquiry.js`, `functions/api/inquiry/`, `database/newsletter/002_inquiries.sql`                                           |
 | Hostname indexing / security                  | `server/site-domain.js`, `functions/_middleware.js`, `server/response-security.js`                                                                                     |
 | Legacy editor and storage                     | `src/studio.js`, `server/listings.js`, `database/cloudflare/`                                                                                                          |
 

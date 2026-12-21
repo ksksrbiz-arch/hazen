@@ -32,7 +32,16 @@ Missing any of these returns 503 and the draft flow stays in use, so deploying t
 
 ## Current state
 
-2026-12-21: bradhazen.com was onboarded for Email Sending in the Cloudflare account that owns the zone (Keith approved). Cloudflare showed sending Enabled and DNS records Configured. Records added: MX and SPF on `cf-bounce.bradhazen.com`, DKIM on `cf-bounce._domainkey.bradhazen.com`, DMARC `v=DMARC1; p=reject;` on `_dmarc.bradhazen.com`. Sender to use: `website@bradhazen.com`. Later the same day: Brad verified `b.hazen@hotmail.com` as a destination (Cloudflare showed Verified). `002_inquiries.sql` was applied to `hazen-newsletter-production` (the `inquiries` table and `inquiries_created` index exist; the production `NEWSLETTER_DB` binding points at that database). Production Pages variables `CF_ACCOUNT_ID` and `INQUIRY_FROM=website@bradhazen.com` were added (they apply from the next deployment). Still open: the `INQUIRY_EMAIL_TOKEN` secret (Keith creates the token, Email Sending: Edit only), merging PR #49, and one real test send. Until the secret exists the endpoint returns 503 and visitors get the email draft.
+Live since 2026-12-21 (PR #49 merged, `main` at `7a32728`, Cloudflare Pages production deploy completed).
+
+- bradhazen.com is onboarded for Email Sending in the Cloudflare account that owns the zone (Keith approved the DNS changes). Records: MX and SPF on `cf-bounce.bradhazen.com`, DKIM on `cf-bounce._domainkey.bradhazen.com`, DMARC `v=DMARC1; p=reject;` on `_dmarc.bradhazen.com`. Sender: `website@bradhazen.com`.
+- Brad verified `b.hazen@hotmail.com` as a destination (Cloudflare showed Verified).
+- `002_inquiries.sql` is applied to `hazen-newsletter-production` (the production `NEWSLETTER_DB`).
+- Pages production variables `CF_ACCOUNT_ID` and `INQUIRY_FROM` are set. Keith created the API token `hazen-inquiry-email` (Email Sending: Edit only, scoped to that account, no expiry) and saved it as the `INQUIRY_EMAIL_TOKEN` secret himself; its value is not held anywhere in this repo or its tooling.
+- One labelled test inquiry went through the live form: the page said "Your message was sent to Brad", and its production row has `delivery = 'sent'` with no `delivery_detail`. Whether it reached Brad's inbox (or junk) has not been confirmed by a person.
+- GTM container `GTM-WG4QVGN8` Version 3 (`docs/analytics/gtm-container.json`) publishes the `inquiry_submitted` GA4 event; the live `gtm.js` contains it and the browser's `collect` request returned 204. Marking it a GA4 key event is still open: GA lists an event in Admin only after it has been processed (the list lags, possibly up to a day), and only listed events can be starred.
+
+Rotate the token by creating a new one, replacing the Pages secret and then deleting the old token.
 
 A 200 from the API is only treated as sent when the recipient is in `delivered` or `queued`; bounces, suppressions and unconfirmed bodies mark the row `failed` and return 503.
 
