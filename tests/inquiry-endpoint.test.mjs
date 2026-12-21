@@ -296,3 +296,94 @@ test('INQUIRY_TO overrides the default recipient; credentials are read only from
   for (const file of ['server/inquiry.js', 'src/site.js', 'scripts/inquiry.mjs'])
     assert.doesNotMatch(readFileSync(file, 'utf8'), /Bearer [A-Za-z0-9_-]{20,}/);
 });
+
+// Turnstile: enforced only when both TURNSTILE_SECRET and TURNSTILE_SITE_KEY are set.
+const turnstileEnv = extra => env({TURNSTILE_SECRET: 'secret-xyz', TURNSTILE_SITE_KEY: '0x4AAAAAAAtest0000', ...extra});
+const verifyFetch = (verdict, mail = okFetch()) => {
+  const verifies = [];
+  const fetcher = async (url, init) => {
+    if (String(url).includes('/turnstile/v0/siteverify')) {
+      verifies.push({url, body: new URLSearchParams(init.body)});
+      if (verdict instanceof Error) throw verdict;
+      return verdict instanceof Response ? verdict : Response.json(verdict);
+    }
+    return mail.fetcher(url, init);
+  };
+  return {verifies, mail, fetcher};
+};
+const good = {success: true, action: 'inquiry', hostname: 'bradhazen.com'};
+const withToken = (extra = {}) => post({...valid, 'cf-turnstile-response': 'tok-1', ...extra}, {'CF-Connecting-IP': '203.0.113.9'});
+
+test('Turnstile is not enforced until both the secret and the site key are configured', async () => {
+  for (const partial of [{TURNSTILE_SECRET: 'only-secret'}, {TURNSTILE_SITE_KEY: '0x4AAAAAAAtest0000'}, {}]) {
+    const {verifies, fetcher, mail} = verifyFetch(good);
+    const response = await inquiryRequest({request: post(valid), env: env(partial)}, fetcher);
+    assert.equal(response.status, 200);
+    assert.equal(verifies.length, 0);
+    assert.equal(mail.calls.length, 1);
+  }
+});
+
+test('A verified Turnstile token lets the inquiry through, and siteverify gets the secret, token and visitor IP', async () => {
+  const {verifies, fetcher, mail} = verifyFetch(good);
+  const response = await inquiryRequest({request: withToken(), env: turnstileEnv()}, fetcher);
+  assert.equal(response.status, 200);
+  assert.equal(verifies.length, 1);
+  assert.equal(verifies[0].url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+  assert.equal(verifies[0].body.get('secret'), 'secret-xyz');
+  assert.equal(verifies[0].body.get('response'), 'tok-1');
+  assert.equal(verifies[0].body.get('remoteip'), '203.0.113.9');
+  assert.equal(mail.calls.length, 1);
+});
+
+test('A missing, rejected, mis-scoped or unverifiable Turnstile token stores and sends nothing', async () => {
+  const cases = [
+    ['missing token', post(valid), good],
+    ['rejected', withToken(), {success: false, 'error-codes': ['invalid-input-response']}],
+    ['wrong action', withToken(), {...good, action: 'newsletter'}],
+    ['wrong hostname', withToken(), {...good, hostname: 'evil.example'}],
+    ['siteverify HTTP error', withToken(), new Response('nope', {status: 500})],
+    ['siteverify unreachable', withToken(), new Error('network')],
+    ['oversized token', withToken({'cf-turnstile-response': 'x'.repeat(2049)}), good]
+  ];
+  for (const [label, request, verdict] of cases) {
+    const e = turnstileEnv(),
+      {fetcher, mail} = verifyFetch(verdict);
+    const response = await inquiryRequest({request, env: e}, fetcher);
+    assert.equal(response.status, 403, label);
+    assert.match((await response.json()).message, /could not verify/i, label);
+    assert.equal(mail.calls.length, 0, label);
+    assert.equal(e.NEWSLETTER_DB.sqlite.prepare('SELECT COUNT(*) AS n FROM inquiries').get().n, 0, label);
+  }
+});
+
+test('Honeypot and validation still answer before Turnstile is consulted', async () => {
+  const {verifies, fetcher} = verifyFetch(good);
+  const trapped = await inquiryRequest({request: post({...valid, company_url: 'spam.example'}), env: turnstileEnv()}, fetcher);
+  assert.equal(trapped.status, 200);
+  const invalid = await inquiryRequest({request: post({...valid, email: 'bad'}), env: turnstileEnv()}, fetcher);
+  assert.equal(invalid.status, 400);
+  assert.equal(verifies.length, 0);
+});
+
+test('The middleware adds the site key to inquiry pages and widens the CSP only when Turnstile is configured', async () => {
+  const {withSiteKey} = await import('../server/turnstile.js');
+  const {withTurnstileCsp, securityHeaders, secureResponse} = await import('../server/response-security.js');
+  const page = () =>
+    new Response('<main><form class="inquiry-form" data-inquiry="contact"></form></main>', {
+      headers: {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '999'}
+    });
+  const keyed = await (await withSiteKey(page(), '0x4AAAAAAAtest0000')).text();
+  assert.match(keyed, /<form class="inquiry-form" data-turnstile-sitekey="0x4AAAAAAAtest0000" data-inquiry="contact">/);
+  const other = new Response('<p>no form</p>', {headers: {'Content-Type': 'text/html'}});
+  assert.equal(await (await withSiteKey(other, '0x4AAAAAAAtest0000')).text(), '<p>no form</p>');
+  const json = new Response('{"a":1}', {headers: {'Content-Type': 'application/json'}});
+  assert.equal(await (await withSiteKey(json, '0x4AAAAAAAtest0000')).text(), '{"a":1}');
+  const plain = secureResponse(page()).headers.get('Content-Security-Policy');
+  assert.doesNotMatch(plain, /challenges\.cloudflare\.com/);
+  const widened = secureResponse(page(), {turnstile: true}).headers.get('Content-Security-Policy');
+  assert.match(widened, /script-src 'self' https:\/\/challenges\.cloudflare\.com/);
+  assert.match(widened, /frame-src https:\/\/challenges\.cloudflare\.com/);
+  assert.doesNotMatch(widened, /unsafe-inline|unsafe-eval/);
+  assert.equal(withTurnstileCsp(securityHeaders['Content-Security-Policy']), widened);
+});

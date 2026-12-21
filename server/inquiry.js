@@ -8,13 +8,16 @@ import {
   sellerPropertyTypes
 } from '../src/inquiry-model.js';
 import {noStore, readFields, withinLimit} from './newsletter.js';
+import {turnstileConfig, turnstileField, verifyTurnstile} from './turnstile.js';
 
-const maxBody = 8192;
+// Room for the longest valid message (percent-encoded) plus a Turnstile token (up to 2 KB).
+const maxBody = 12288;
 const messages = {
   sent: 'Thanks. Your message was sent to Brad.',
   invalid: 'Check the highlighted details and try again.',
   busy: 'Too many requests. Please try again later.',
-  unavailable: 'Sending is temporarily unavailable.'
+  unavailable: 'Sending is temporarily unavailable.',
+  challenge: 'We could not verify this request. Please try again.'
 };
 const multiline = new Set(['message', 'propertyFeatures']);
 // Control characters never reach a header, a subject or the stored record. Single-line fields lose line breaks too.
@@ -106,6 +109,21 @@ export async function inquiryRequest({request, env}, fetcher = fetch) {
     if (fields.get('company_url')) return reply('sent');
     const parsed = validateInquiry(fields);
     if (parsed.errors) return reply('invalid', 400, {fields: parsed.errors});
+    // Spam check, when configured. A failed check stores nothing and the page offers the email-draft fallback.
+    const challenge = turnstileConfig(env);
+    if (
+      challenge &&
+      !(await verifyTurnstile(
+        challenge,
+        {
+          token: fields.get(turnstileField),
+          ip: request.headers.get('CF-Connecting-IP'),
+          hostname: new URL(request.url).hostname
+        },
+        fetcher
+      ))
+    )
+      return reply('challenge', 403);
     if (!(await withinLimit(db, request, 'inquiry', 5))) return reply('busy', 429);
     const id = crypto.randomUUID(),
       {values, kind, body} = parsed;
