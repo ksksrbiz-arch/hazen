@@ -22,12 +22,15 @@ async function localProduction(page) {
   );
 }
 
-test('analytics waits for consent, strips query and personal values, and can be disabled', async ({page}) => {
+test('analytics starts by default with a notice, strips query and personal values, and can be disabled', async ({
+  page
+}) => {
   await localProduction(page);
   await page.goto('https://bradhazen.com/contact/?email=private@example.com&message=private-message');
-  expect(await page.locator('script[src*="googletagmanager"]').count()).toBe(0);
-  await page.getByRole('button', {name: 'Allow analytics', exact: true}).click();
   await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(1);
+  await expect(page.getByRole('region', {name: 'Analytics cookie choice'})).toBeVisible();
+  await page.getByRole('button', {name: 'OK', exact: true}).click();
+  await expect(page.getByRole('region', {name: 'Analytics cookie choice'})).toBeHidden();
   const initial = await page.evaluate(() => window.dataLayer.filter(e => e.event));
   expect(initial.filter(e => e.event === 'page_view')).toHaveLength(1);
   expect(initial.find(e => e.event === 'page_view').page_location).toBe('https://bradhazen.com/contact/');
@@ -64,7 +67,7 @@ test('only trusted result frames can report listing activity and missing attribu
     })
   );
   await page.goto('https://bradhazen.com/search/');
-  await page.getByRole('button', {name: 'Allow analytics', exact: true}).click();
+  await page.getByRole('button', {name: 'OK', exact: true}).click();
   await page.evaluate(() =>
     window.postMessage({type: 'brad-analytics', event: 'listing_click', listing_owner: 'brad'}, '*')
   );
@@ -103,30 +106,36 @@ test('Global Privacy Control stays authoritative when cookie choices are reopene
   await page.goto('https://bradhazen.com/contact/');
   await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0);
   await page.getByRole('button', {name: 'Cookie choices', exact: true}).click();
-  await expect(
-    page.getByText('Your browser’s Global Privacy Control is on, so optional analytics stays off.')
-  ).toBeVisible();
-  await expect(page.getByRole('button', {name: 'Allow analytics', exact: true})).toBeDisabled();
+  await expect(page.getByText('Your browser’s Global Privacy Control is on, so analytics stays off.')).toBeVisible();
+  await expect(page.getByRole('button', {name: 'OK', exact: true})).toBeDisabled();
   await expect(page.getByRole('button', {name: 'No thanks', exact: true})).toBeFocused();
   await page.getByRole('button', {name: 'No thanks', exact: true}).click();
   await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0);
   expect(await page.evaluate(() => window.dataLayer.filter(event => event.event))).toEqual([]);
 });
 
-test('only a recent explicit boolean consent choice can start analytics automatically', async ({page}) => {
+test('a recent No thanks keeps analytics off; an invalid or stale choice falls back to the default notice', async ({
+  page
+}) => {
   await localProduction(page);
   await page.goto('https://bradhazen.com/contact/');
   for (const choice of [
     {allowed: 'false', at: Date.now()},
-    {allowed: true, at: Date.now() + 86400000},
-    {allowed: true, at: Date.now() - 181 * 86400000},
-    {allowed: true, at: String(Date.now())}
+    {allowed: false, at: Date.now() + 86400000},
+    {allowed: false, at: Date.now() - 181 * 86400000},
+    {allowed: false, at: String(Date.now())}
   ]) {
     await page.evaluate(value => localStorage.setItem('brad-analytics-choice-v1', JSON.stringify(value)), choice);
     await page.reload();
-    await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0);
+    await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(1);
     await expect(page.getByRole('region', {name: 'Analytics cookie choice'})).toBeVisible();
   }
+  await page.evaluate(() =>
+    localStorage.setItem('brad-analytics-choice-v1', JSON.stringify({allowed: false, at: Date.now()}))
+  );
+  await page.reload();
+  await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0);
+  await expect(page.getByRole('region', {name: 'Analytics cookie choice'})).toBeHidden();
   await page.evaluate(() =>
     localStorage.setItem('brad-analytics-choice-v1', JSON.stringify({allowed: true, at: Date.now()}))
   );
@@ -138,7 +147,7 @@ test('only a recent explicit boolean consent choice can start analytics automati
 test('download measurement retains the public filename without query values', async ({page}) => {
   await localProduction(page);
   await page.goto('https://bradhazen.com/resources/');
-  await page.getByRole('button', {name: 'Allow analytics', exact: true}).click();
+  await page.getByRole('button', {name: 'OK', exact: true}).click();
   await page.evaluate(() => {
     const link = document.createElement('a');
     link.href = '/assets/seller-conversation-checklist.pdf?email=private@example.com';
@@ -155,7 +164,7 @@ test('download measurement retains the public filename without query values', as
 test('inquiry measurement preserves form context without sending answers', async ({page}) => {
   await localProduction(page);
   await page.goto('https://bradhazen.com/buy/');
-  await page.getByRole('button', {name: 'Allow analytics', exact: true}).click();
+  await page.getByRole('button', {name: 'OK', exact: true}).click();
   const form = page.locator('[data-inquiry="buy"]');
   await form.locator('button[type="submit"]').click();
   await form.locator('#inquiry-name').fill('Private Visitor');
@@ -170,7 +179,7 @@ test('inquiry measurement preserves form context without sending answers', async
   expect(measured.every(e => e.form_type === 'buy')).toBe(true);
   expect(JSON.stringify(measured)).not.toMatch(/Private Visitor|private@example/);
   await page.getByRole('button', {name: 'Cookie choices', exact: true}).click();
-  await page.getByRole('button', {name: 'Allow analytics', exact: true}).click();
+  await page.getByRole('button', {name: 'OK', exact: true}).click();
   await expect(page.getByRole('button', {name: 'Cookie choices', exact: true})).toBeFocused();
 });
 

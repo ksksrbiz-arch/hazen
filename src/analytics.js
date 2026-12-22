@@ -139,11 +139,11 @@
   panel.hidden = true;
   panel.setAttribute('aria-label', 'Analytics cookie choice');
   panel.innerHTML =
-    '<p><strong>A little insight helps us improve.</strong> Allow optional analytics cookies to help Brad understand which pages and tools are useful. Your form answers and notes are not included. <a href="/privacy/">Privacy details</a></p><div><button data-choice="yes">Allow analytics</button><button data-choice="no">No thanks</button></div>';
+    '<p><strong>This site uses analytics cookies.</strong> Google Analytics helps Brad understand which pages and tools are useful. Your form answers and notes are not included. Choose No thanks to turn it off. <a href="/privacy/">Privacy details</a></p><div><button data-choice="yes">OK</button><button data-choice="no">No thanks</button></div>';
   if (privacyControl) {
     panel.querySelector('[data-choice="yes"]').disabled = true;
     const explanation = document.createElement('p');
-    explanation.textContent = 'Your browser’s Global Privacy Control is on, so optional analytics stays off.';
+    explanation.textContent = 'Your browser’s Global Privacy Control is on, so analytics stays off.';
     panel.prepend(explanation);
   }
   document.body.append(panel);
@@ -207,10 +207,15 @@
     choice = JSON.parse(localStorage.getItem(key));
   } catch {}
   const age = Date.now() - choice?.at;
+  // Analytics is on by default (decided 2026-12-22). A recent explicit "No thanks" or Global Privacy Control turns it off;
+  // without a valid remembered choice, analytics starts and the notice stays visible until the visitor answers.
   if (privacyControl) choose(false);
   else if (typeof choice?.allowed === 'boolean' && Number.isFinite(choice?.at) && age >= 0 && age < 180 * 86400000) {
     if (choice.allowed) start();
-  } else panel.hidden = false;
+  } else {
+    start();
+    panel.hidden = false;
+  }
   const placement = el =>
     el.closest('header')
       ? 'header'

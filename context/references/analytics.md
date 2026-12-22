@@ -11,7 +11,7 @@
 
 ## What is measured
 
-`src/analytics.js` loads GTM only after optional analytics consent on the exact production origin. Preview, widgets, Studio, API, media and legacy property pages do not initialize analytics. Global Privacy Control disables optional analytics, including when Cookie choices is reopened. Remembered choices require an explicit boolean and a valid timestamp within the previous 180 days. Footer Cookie choices allows changes; choice expires after 180 days.
+`src/analytics.js` loads GTM by default on the exact production origin (Keith's decision, 2026-12-22; before that GA was opt-in and recorded almost nothing). First-time visitors see a notice with OK and No thanks; No thanks clears `_ga` cookies, reloads and keeps GA off for 180 days. Preview, widgets, Studio, API, media and legacy property pages do not initialize analytics. Global Privacy Control keeps GA off, including when Cookie choices is reopened. Remembered choices require an explicit boolean and a valid timestamp within the previous 180 days; anything else falls back to the default (on, notice shown). Footer Cookie choices allows changes; choice expires after 180 days.
 
 Events cover page views, scroll milestones, visible engagement time, navigation, phone/email clicks, inquiry starts/validation/draft preparation/copy/edit, downloads/printing, guided steps, checklists, photo plans, community comparisons, FAQs and property search/results/detail clicks. Email draft preparation is never reported as a submitted lead. No visitor form values or worksheet notes enter the data layer. Page URLs use canonical paths without queries; referrers use origins only. Google advertising and automatic user-data detection are disabled.
 
@@ -21,7 +21,7 @@ Search dimensions are independent:
 - `listing_owner`: `brad`, `other_agent`, or `unknown`. The search callback uses the current record's `listingAgent.id`, matching Brad's verified numeric ID 24820243. Missing identity is unknown. This field was verified in a live provider response October 30. This identifies the primary listing agent, not a secondary co-agent or CRM lead owner.
 - `listing_id`: public numeric Ylopo property ID, including separate IDs for the grouped land/commercial links.
 
-Widget measurement uses the existing provider callback and bounded postMessage events; no additional inventory request, scraping or synchronization. Parent code accepts messages only from the actual current widget iframe windows. Prior-to-consent interactions are not retrospectively recorded.
+Widget measurement uses the existing provider callback and bounded postMessage events; no additional inventory request, scraping or synchronization. Parent code accepts messages only from the actual current widget iframe windows. Interactions after a visitor chooses No thanks are not recorded.
 
 ## GTM configuration
 
@@ -33,7 +33,7 @@ Analytics CSP allowances apply only to production public responses; private/edit
 
 ## Cloudflare Web Analytics
 
-Cloudflare injects its cookieless Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) into production HTML; it reports to `https://cloudflareinsights.com/cdn-cgi/rum` (checked in the browser network log on 2026-12-22). Until that date the site CSP blocked the beacon on every page, so Cloudflare recorded no visits. `analyticsCsp` (public production pages only) now adds the beacon host to `script-src` and the report host to `connect-src`. Private pages keep the strict policy, so the beacon stays blocked there. This count needs no consent and is the closest number to total visits; GA4 counts only visitors who allow analytics.
+Cloudflare injects its cookieless Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) into production HTML; it reports to `https://cloudflareinsights.com/cdn-cgi/rum` (checked in the browser network log on 2026-12-22). Until that date the site CSP blocked the beacon on every page, so Cloudflare recorded no visits. `analyticsCsp` (public production pages only) now adds the beacon host to `script-src` and the report host to `connect-src`. Private pages keep the strict policy, so the beacon stays blocked there. This count needs no consent and is the closest number to total visits; GA4 counts visitors who have not chosen No thanks and do not send Global Privacy Control.
 
 ## Realty Pro boundary
 
