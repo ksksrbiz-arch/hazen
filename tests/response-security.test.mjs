@@ -16,3 +16,13 @@ test('Security headers retain private caching, referrer restrictions, status and
   assert.ok(response.headers.get('content-security-policy').includes("img-src 'self' blob:"));
   assert.ok(!response.headers.get('content-security-policy').includes('unsafe-inline'));
 });
+test('Public analytics policy allows the Cloudflare Web Analytics beacon; private pages do not', async () => {
+  const {analyticsCsp, securityHeaders} = await import('../server/response-security.js');
+  assert.match(analyticsCsp, /script-src 'self' [^;]*https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(analyticsCsp, /connect-src 'self'/);
+  assert.ok(!securityHeaders['Content-Security-Policy'].includes('cloudflareinsights'));
+  const pub = secureResponse(new Response('ok'), {analytics: true}).headers.get('content-security-policy');
+  assert.ok(pub.includes('https://static.cloudflareinsights.com'));
+  const priv = secureResponse(new Response('ok')).headers.get('content-security-policy');
+  assert.ok(!priv.includes('cloudflareinsights'));
+});
