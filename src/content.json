@@ -202,7 +202,7 @@
         ],
         [
           "Hosting",
-          "Cloudflare hosts this website and may process request information to operate and secure the website. The listing gallery also requests content, images and fonts from Ylopo and its service providers. Those requests share technical information such as your IP address and browser details with the providers."
+          "Cloudflare hosts this website and may process request information to operate and secure the website. On public pages, Cloudflare Web Analytics counts page views and page-load speed without cookies and without identifying individual visitors. The listing gallery also requests content, images and fonts from Ylopo and its service providers. Those requests share technical information such as your IP address and browser details with the providers."
         ],
         [
           "Optional website analytics",

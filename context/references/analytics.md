@@ -31,6 +31,10 @@ Reviewed import: `docs/analytics/gtm-container.json`; generator: `scripts/analyt
 
 Analytics CSP allowances apply only to production public responses; private/editor responses keep the strict original policy. No inline executable JavaScript or eval allowance was added.
 
+## Cloudflare Web Analytics
+
+Cloudflare injects its cookieless Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) into production HTML; it reports to this domain's `/cdn-cgi/rum`. Until 2026-12-22 the site CSP blocked the beacon on every page, so Cloudflare recorded no visits. `analyticsCsp` (public production pages only) now adds the beacon host to `script-src`; `connect-src 'self'` already covers the report path. Private pages keep the strict policy, so the beacon stays blocked there. This count needs no consent and is the closest number to total visits; GA4 counts only visitors who allow analytics.
+
 ## Realty Pro boundary
 
 Cross-domain configuration includes exactly bradhazen.com and bradhazen.realtypronw.net. This is preparation, not proof that the provider website is tagged. Brad's available Stars account exposes marketing and profile tools, but no search-subdomain code setting. The branded website edit link opens Realty Pro's Squarespace/Okta login, not an accessible search-subdomain editor. Do not alter brokerage-wide tracking or claim subdomain events are live.
