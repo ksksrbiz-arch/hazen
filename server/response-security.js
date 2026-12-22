@@ -7,7 +7,7 @@ export const securityHeaders = {
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 };
 // Public pages also allow Cloudflare Web Analytics: Cloudflare injects its cookieless beacon from
-// static.cloudflareinsights.com and it reports to this domain's /cdn-cgi/rum, which 'self' already covers
+// static.cloudflareinsights.com and it reports to https://cloudflareinsights.com/cdn-cgi/rum (seen live on 2026-12-22)
 // (developers.cloudflare.com/web-analytics/faq/#what-do-i-need-to-add-to-my-content-security-policy-csp).
 export const analyticsCsp = securityHeaders['Content-Security-Policy']
   .replace(
@@ -16,7 +16,7 @@ export const analyticsCsp = securityHeaders['Content-Security-Policy']
   )
   .replace(
     "connect-src 'self'",
-    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com"
+    "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com"
   )
   .replace(
     "img-src 'self' blob:",
