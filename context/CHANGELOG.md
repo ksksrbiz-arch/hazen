@@ -445,3 +445,5 @@ Brad asked for his exact wording on the site: "With every closed transaction, I 
 
 ## Analytics visit count check — December 22, 2026
 GA4 was not broken: a consented visit from Keith's Chrome sent `page_view` (HTTP 204) and appeared in Realtime; GTM version 3 targets `G-QSEE7DZFHP`. GA showed no views Dec 14–20 because GA loads only after Allow analytics and the site had no consenting visitors that week (4 users in the prior 28 days). Found Cloudflare Web Analytics' auto-injected beacon blocked by CSP (`blocked (csp)` in the browser network log); allowed `https://static.cloudflareinsights.com` in the public-page CSP, added a privacy-page sentence and a policy test. `npm run verify` passed (189 tests). `check:runtime` could not run here (Playwright browser download blocked).
+
+Follow-up the same day: after PR #55 the beacon loaded but its report to `https://cloudflareinsights.com/cdn-cgi/rum` was still `blocked (csp)`; added that host to the public-page `connect-src`.

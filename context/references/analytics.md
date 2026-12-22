@@ -33,7 +33,7 @@ Analytics CSP allowances apply only to production public responses; private/edit
 
 ## Cloudflare Web Analytics
 
-Cloudflare injects its cookieless Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) into production HTML; it reports to this domain's `/cdn-cgi/rum`. Until 2026-12-22 the site CSP blocked the beacon on every page, so Cloudflare recorded no visits. `analyticsCsp` (public production pages only) now adds the beacon host to `script-src`; `connect-src 'self'` already covers the report path. Private pages keep the strict policy, so the beacon stays blocked there. This count needs no consent and is the closest number to total visits; GA4 counts only visitors who allow analytics.
+Cloudflare injects its cookieless Web Analytics beacon (`static.cloudflareinsights.com/beacon.min.js`) into production HTML; it reports to `https://cloudflareinsights.com/cdn-cgi/rum` (checked in the browser network log on 2026-12-22). Until that date the site CSP blocked the beacon on every page, so Cloudflare recorded no visits. `analyticsCsp` (public production pages only) now adds the beacon host to `script-src` and the report host to `connect-src`. Private pages keep the strict policy, so the beacon stays blocked there. This count needs no consent and is the closest number to total visits; GA4 counts only visitors who allow analytics.
 
 ## Realty Pro boundary
 
