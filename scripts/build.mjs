@@ -1,5 +1,5 @@
 import {communitySpotlight, regionalImage} from './community-photos.mjs';
-import {closingOffer} from '../src/closing-offer.js';
+import {closingOffer, closingOfferTitle} from '../src/closing-offer.js';
 import {bradPhoto} from './brad-photos.mjs';
 import {brokerageMark, experienceHighlights, licenseLookup, listingSourceNote} from './broker-sources.mjs';
 import {homeownerPage} from './homeowner-guide.mjs';
@@ -111,7 +111,7 @@ const areaGrid = `<div class="area-grid">${areas
 )
   .map(photo => `<p>${photoCredit(photo)}</p>`)
   .join('')}</details>`;
-const tripOffer = `<aside class="trip-offer" aria-label="Closing offer"><p class="trip-offer-kicker">From Brad</p><p class="trip-offer-text">${e(closingOffer)}</p></aside>`;
+const tripOffer = `<aside class="trip-offer" aria-label="Closing offer"><figure class="trip-offer-photo"><img src="/assets/brad-boat-salmon.webp" width="450" height="600" alt="Brad aboard a fishing boat holding up two salmon" loading="lazy" decoding="async"></figure><div class="trip-offer-copy"><p class="trip-offer-kicker">A thank you from Brad</p><p class="trip-offer-text">${e(closingOffer)}</p><a class="trip-offer-link" href="/contact/#inquiry">Ask about the trip <span aria-hidden="true">→</span></a></div></aside>`;
 const contact = `<section class="contact-banner"><div><h2>Still Have Questions?</h2><p>Talk with Brad about buying, selling, or planning your next move.</p>${button('/contact/', 'Contact Brad')}</div></section>`;
 const footer = `<footer><div class="footer-grid"><div><h3>Brad Hazen</h3><p>Real Estate Broker</p>${brokerageMark}<div class="contact-links">${contactLinks}</div></div><div class="footer-destinations"><h3>Popular Pages</h3>${navigation.map(([slug, label]) => `<a href="/${slug}/">${label}</a>`).join('')}</div><div><h3>Your Next Move</h3><a href="/resources/">Guides and Preparation Tools →</a><p>Personal guidance for your buying and selling decisions.</p>${button('/home-valuation/', 'Home Assessment')}<a class="footer-credentials" href="/about/#broker-details">Brokerage &amp; license lookup <span aria-hidden="true">→</span></a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Brad Hazen · Realty Pro, Inc.</span><div class="footer-account-links"><a href="/newsletter/">Brad’s newsletter</a><a href="/privacy/">Privacy</a><button class="analytics-settings" data-analytics-settings hidden>Cookie choices</button><a href="/agent-login/">Agent Sign In</a><a class="builder-credit" href="https://1commercesolutions.com" target="_blank" rel="noopener noreferrer" aria-label="Built by 1commerce (opens in a new tab)"><span>Built by</span> <strong>1commerce</strong><span aria-hidden="true">↗</span></a></div></div><p class="footer-offer">${e(closingOffer)}</p><p class="preview-note">Inquiry forms send your message to Brad; if sending is unavailable you get an email draft to send yourself.</p><p class="imagery-note">Photos of Brad, his boat and his home are his own. Community and scenic photographs come from public-domain and openly licensed sources and do not show Brad’s listings.</p></footer>`;
 const mobileContact = `<nav class="mobile-contact" aria-label="Quick contact"><a href="${agentContact.phoneHref}">Call Brad</a><a href="/contact/#inquiry">Start an Inquiry</a></nav>`;
@@ -156,6 +156,7 @@ const home = `<section class="hero outdoor-hero">
     <p class="outdoor-hero-kicker">Southwest Washington real estate</p>
     <h1>Find your home.<br><em>Live your adventure.</em></h1>
     <p class="outdoor-hero-intro">Explore homes, acreage and the waters I fish in Southwest Washington and across the Pacific Northwest.</p>
+    <div class="hero-offer"><p class="hero-offer-title">${e(closingOfferTitle)}</p><p class="hero-offer-text">${e(closingOffer)}</p><a class="hero-offer-link" href="/contact/#inquiry">Ask about the trip <span aria-hidden="true">→</span></a></div>
     <div class="outdoor-hero-actions">
       <a class="outdoor-hero-primary" href="/search/">Search Properties <span aria-hidden="true">→</span></a>
       <a class="outdoor-hero-secondary" href="#fishing-guides">Explore Fishing Guides <span aria-hidden="true">↓</span></a>
