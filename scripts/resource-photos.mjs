@@ -28,7 +28,7 @@ export const resourcePhotos = {
   },
   '/resources/battle-ground-homeowner-guide/': {
     file: 'brad-battle-ground-home.webp',
-    size: [600, 450],
+    size: [1200, 900],
     alt: 'The home Brad built in Battle Ground, seen from the front lawn',
     credit: 'Supplied by Brad Hazen'
   },
@@ -56,7 +56,7 @@ export const resourcePhotos = {
   },
   '/homes-with-boat-storage/': {
     file: 'brad-duckworth.webp',
-    size: [600, 450],
+    size: [1200, 900],
     alt: 'Brad’s Duckworth on its trailer, with the outboard motor and cabin equipment in view',
     credit: 'Supplied by Brad Hazen'
   },

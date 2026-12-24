@@ -460,3 +460,7 @@ Added a lead card for Brad's 27 years as a real estate broker (supplied by Keith
 ## December 24, 2026 — visual refresh
 
 Upgraded typography and photography presentation site-wide (see STATE). Replaced the Montserrat browser test with one for the new self-hosted fonts. Verified with `npm run verify`, the browser suite (132 pass; `/search/` and `/search-widget/` fail only because the listing provider is unreachable from the build container) and screenshots at 1440, 1180 and 390px, plus overflow checks from 320 to 1920px. Keyboard, screen-reader and real-device review not done.
+
+## December 23, 2026 — sharper versions of Brad's photos
+
+Replaced 11 of Brad's low-resolution photos with 2x versions upscaled locally with Real-ESRGAN (70% blend with a plain resize) and updated their width and height attributes. Method and limits are in `context/references/image-assets.md`. Compared face and detail crops side by side before export.

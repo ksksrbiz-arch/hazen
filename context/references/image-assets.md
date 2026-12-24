@@ -112,3 +112,7 @@ The property guide reuses the existing credited Washougal Harbor photo. Its clea
 ## Full-bleed service page photographs
 
 The buyer page uses [a Columbia River Gorge sunset by the Forest Service Pacific Northwest Region](https://commons.wikimedia.org/wiki/File:Columbia_River_Gorge_NSA,_sunset_Columbia_Gorge.jpg). The seller page uses [Bonnie Moreland’s Washougal Harbor photograph](https://commons.wikimedia.org/wiki/File:Washougal_Harbor,_Washington_-_Flickr_-_Bonnie_Moreland_(free_images).jpg). Both sources mark their work as public domain. The valuation page uses [Grant House on Officers Row by Visitor7](https://commons.wikimedia.org/wiki/File:The_Grant_House-3.jpg) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The Grant House derivatives keep that license. Images are real regional scenes. None is presented as Brad’s home, a listing or a comparable sale. Desktop and mobile WebP derivatives use distinct crops from the source photographs. The location, linked photographer credit, license and crop notice are available with the image on each page.
+
+## Brad's photos upscaled — December 23, 2026
+
+Eleven of Brad's photos (all but `brad-buoy-10-marina.webp`) arrived at 450 × 600 or 600 × 450. They ship at twice that size, made with Real-ESRGAN `realesrgan-x4plus` run locally, scaled from 4x to 2x and blended 70/30 with a plain Lanczos resize to keep faces and texture natural. Framing is unchanged. The detail added is reconstructed by the model, not recovered from the camera; if Brad sends full-size originals, use those instead.
