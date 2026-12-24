@@ -28,7 +28,7 @@
 .service-label,.newsletter-label {font-size:.77rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 0 .75rem;color:#526247;}
 .service-hero .service-label {display:flex;align-items:center;gap:10px;color:#fff6de;font-size:.8rem;letter-spacing:.13em;margin:0 0 15px;}
 .service-hero .service-label::before {content:"";width:2.3em;height:2px;background:#f0cf8a;}
-.service-page h1,.service-page h2,.newsletter h2 {font-family:var(--home-display),Georgia,serif;letter-spacing:-.03em;text-wrap:balance;}
+.service-page h1,.service-page h2,.newsletter h2 {font-family:var(--home-display);letter-spacing:-.03em;text-wrap:balance;}
 .service-page .service-hero h1 {font-size:clamp(3.1rem,6.25vw,6.25rem);line-height:.99;font-weight:400;max-width:13ch;color:inherit;margin:0;}
 .service-hero .service-lead {text-wrap:pretty;font-size:clamp(1rem,1.32vw,1.19rem);line-height:1.49;max-width:45ch;margin:17px 0 23px;color:#fffefa;}
 .service-page .service-actions .button,.newsletter button {display:inline-flex;align-items:center;justify-content:center;min-height:46px;font:inherit;font-weight:650;text-transform:none;letter-spacing:0;background:#214d3e;color:white;border-radius:999px;border:1px solid #214d3e;padding:9px 20px;text-decoration:none;cursor:pointer;}
@@ -89,7 +89,7 @@
   .service-actions .button:is(:hover,:focus-visible) span {transform:translateX(3px);}
 }
 .newsletter {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,65px);max-width:1080px;margin:clamp(22px,4vw,50px) auto;padding:clamp(22px,4vw,50px);border:1px solid #b9cbbb;border-radius:20px;color:#183a30;background:#eaf0e4;text-align:left;}
-.newsletter h2,.newsletter h1 {margin:0;font-family:var(--home-display),Georgia,serif;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.1;}
+.newsletter h2,.newsletter h1 {margin:0;font-family:var(--home-display);font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.1;}
 .newsletter h2+p,.newsletter h1+p {margin:12px 0 0;line-height:1.55;}
 .newsletter label:not([hidden]) {display:block;font-weight:650;}
 .newsletter-input {display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;}

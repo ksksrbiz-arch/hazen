@@ -1,0 +1,235 @@
+/* Visual refresh (December 2026): larger photography, calmer surfaces, one button style.
+   Loaded last; selectors start at .realty-site so they win over the page stylesheets. */
+.realty-site .button,
+.realty-site .home-page main .button,
+.realty-site .home-page .outdoor-hero-actions a,
+.realty-site .inquiry-form button[type='submit'],
+.realty-site .trip-offer-link,
+.realty-site .brad-story .brad-call {
+  border-radius: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+}
+
+.realty-site .desktop-nav a {
+  font-size: 15px;
+}
+
+@media (max-width: 1280px) {
+  .realty-site .desktop-nav {
+    gap: 10px;
+  }
+
+  .realty-site .desktop-nav a {
+    font-size: 14px;
+  }
+}
+
+.realty-site .inner-hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* The wider heading face needs a smaller size to keep the greeting on one line. */
+.realty-site .brad-story h1 {
+  font-size: clamp(38px, 4.4vw, 62px);
+}
+
+/* Full-width closing offer. The boat photo is never cropped: Brad and both fish stay in frame. */
+.realty-site .trip-offer {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 450px) minmax(0, 620px);
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #193b33;
+  box-shadow: none;
+}
+
+.realty-site .trip-offer-photo {
+  aspect-ratio: 3 / 4;
+  align-self: center;
+  border-radius: 0;
+}
+
+.realty-site .trip-offer-photo img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.realty-site .trip-offer-copy {
+  align-self: center;
+  max-width: 620px;
+  padding: 36px clamp(24px, 6vw, 96px);
+}
+
+.realty-site .trip-offer-text {
+  font-size: clamp(27px, 2.9vw, 42px);
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+@media (max-width: 760px) {
+  .realty-site .trip-offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .realty-site .trip-offer-photo {
+    width: 100%;
+    max-width: 450px;
+    justify-self: center;
+  }
+}
+
+/* Homepage */
+.realty-site .home-page {
+  --home-radius: 14px;
+}
+
+.realty-site .home-page .eyebrow,
+.realty-site .home-page .footer-offer {
+  display: none;
+}
+
+.realty-site .home-page main .outdoor-hero {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: clamp(620px, 54vw, 780px);
+  margin: 0;
+  padding-bottom: 130px;
+  border-radius: 0;
+}
+
+.realty-site .home-page main .outdoor-hero h1 {
+  font-weight: 600;
+  font-size: clamp(44px, 6.4vw, 94px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.realty-site .home-page .outdoor-photo-credit {
+  top: 14px;
+  bottom: auto;
+}
+
+.realty-site .home-page .home-paths {
+  position: relative;
+  z-index: 3;
+  gap: 18px;
+  margin-top: -96px;
+  padding-block: 0 8px;
+}
+
+.realty-site .home-page .home-paths a {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--home-radius);
+  background: #fff;
+  box-shadow: 0 20px 40px #0c251f33;
+}
+
+.realty-site .home-page .home-paths img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.realty-site .home-page .home-paths a > div {
+  padding: 18px 22px 22px;
+}
+
+.realty-site .home-page .home-paths strong {
+  font-weight: 600;
+  font-size: clamp(23px, 2.1vw, 29px);
+}
+
+.realty-site .home-page .home-paths a div span {
+  font-size: 1rem;
+}
+
+.realty-site .home-page .home-paths small {
+  display: block;
+  margin-top: 8px;
+  color: var(--home-muted);
+  font-size: 0.8rem;
+}
+
+.realty-site .home-page .home-paths a:hover img {
+  filter: brightness(1.08);
+}
+
+.realty-site .home-page .home-paths a:hover {
+  background: #f4f7f0;
+}
+
+.realty-site .home-page .home-agent {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+
+.realty-site .home-page .home-agent-card {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.realty-site .home-page .home-agent .agent-portrait {
+  aspect-ratio: 1;
+  box-shadow: 18px 18px 0 #dfe8da;
+}
+
+.realty-site .home-page .home-outdoors {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(44px, 6vw, 80px) max(var(--home-gutter), calc((100% - 1200px) / 2));
+  border-radius: 0;
+}
+
+.realty-site .home-page .home-paths-credit {
+  margin: 8px 0 0;
+  color: var(--home-muted);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 760px) {
+  .realty-site .home-page main .outdoor-hero {
+    min-height: 0;
+    padding-bottom: 92px;
+  }
+
+  .realty-site .home-page .home-paths {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: -60px;
+  }
+
+  .realty-site .home-page .home-agent-card {
+    padding-inline: 18px;
+  }
+
+  .realty-site .home-page .home-agent .agent-portrait {
+    box-shadow: 12px 12px 0 #dfe8da;
+  }
+
+  .realty-site .home-page main .outdoor-hero {
+    padding-top: 52px;
+  }
+}

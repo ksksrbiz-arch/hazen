@@ -456,3 +456,7 @@ Also December 22, on Keith's choice: Google Analytics is on by default instead o
 ## December 24, 2026 — experience cards
 
 Added a lead card for Brad's 27 years as a real estate broker (supplied by Keith), replacing the "Real Estate Broker · Realty Pro, Inc." line on the homepage and About page, and restyled the three experience cards. On About the cards moved up into the intro. Verified with `npm run verify` and desktop and phone screenshots of the local build.
+
+## December 24, 2026 — visual refresh
+
+Upgraded typography and photography presentation site-wide (see STATE). Replaced the Montserrat browser test with one for the new self-hosted fonts. Verified with `npm run verify`, the browser suite (132 pass; `/search/` and `/search-widget/` fail only because the listing provider is unreachable from the build container) and screenshots at 1440, 1180 and 390px, plus overflow checks from 320 to 1920px. Keyboard, screen-reader and real-device review not done.

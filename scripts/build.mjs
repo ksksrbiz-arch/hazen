@@ -1,4 +1,4 @@
-import {communitySpotlight, regionalImage} from './community-photos.mjs';
+import {communitySpotlight, regionalImage, localPhotos} from './community-photos.mjs';
 import {closingOffer, closingOfferTitle} from '../src/closing-offer.js';
 import {bradPhoto} from './brad-photos.mjs';
 import {brokerageMark, experienceHighlights, licenseLookup, listingSourceNote} from './broker-sources.mjs';
@@ -111,7 +111,7 @@ const areaGrid = `<div class="area-grid">${areas
 )
   .map(photo => `<p>${photoCredit(photo)}</p>`)
   .join('')}</details>`;
-const tripOffer = `<aside class="trip-offer" aria-label="Closing offer"><figure class="trip-offer-photo"><img src="/assets/brad-boat-salmon.webp" width="450" height="600" alt="Brad aboard a fishing boat holding up two salmon" loading="lazy" decoding="async"></figure><div class="trip-offer-copy"><p class="trip-offer-kicker">A thank you from Brad</p><p class="trip-offer-text">${e(closingOffer)}</p><a class="trip-offer-link" href="/contact/#inquiry">Ask about the trip <span aria-hidden="true">→</span></a></div></aside>`;
+const tripOffer = `<aside class="trip-offer" aria-label="Closing offer"><figure class="trip-offer-photo"><img src="/assets/brad-boat-salmon.webp" width="450" height="600" alt="Brad aboard a fishing boat holding up two salmon" loading="lazy" decoding="async"></figure><div class="trip-offer-copy"><p class="trip-offer-text">${e(closingOffer)}</p><a class="trip-offer-link" href="/contact/#inquiry">Ask about the trip <span aria-hidden="true">→</span></a></div></aside>`;
 const contact = `<section class="contact-banner"><div><h2>Still Have Questions?</h2><p>Talk with Brad about buying, selling, or planning your next move.</p>${button('/contact/', 'Contact Brad')}</div></section>`;
 const footer = `<footer><div class="footer-grid"><div><h3>Brad Hazen</h3><p>Real Estate Broker</p>${brokerageMark}<div class="contact-links">${contactLinks}</div></div><div class="footer-destinations"><h3>Popular Pages</h3>${navigation.map(([slug, label]) => `<a href="/${slug}/">${label}</a>`).join('')}</div><div><h3>Your Next Move</h3><a href="/resources/">Guides and Preparation Tools →</a><p>Personal guidance for your buying and selling decisions.</p>${button('/home-valuation/', 'Home Assessment')}<a class="footer-credentials" href="/about/#broker-details">Brokerage &amp; license lookup <span aria-hidden="true">→</span></a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Brad Hazen · Realty Pro, Inc.</span><div class="footer-account-links"><a href="/newsletter/">Brad’s newsletter</a><a href="/privacy/">Privacy</a><button class="analytics-settings" data-analytics-settings hidden>Cookie choices</button><a href="/agent-login/">Agent Sign In</a><a class="builder-credit" href="https://1commercesolutions.com" target="_blank" rel="noopener noreferrer" aria-label="Built by 1commerce (opens in a new tab)"><span>Built by</span> <strong>1commerce</strong><span aria-hidden="true">↗</span></a></div></div><p class="footer-offer">${e(closingOffer)}</p><p class="preview-note">Inquiry forms send your message to Brad; if sending is unavailable you get an email draft to send yourself.</p><p class="imagery-note">Photos of Brad, his boat and his home are his own. Community and scenic photographs come from public-domain and openly licensed sources and do not show Brad’s listings.</p></footer>`;
 const mobileContact = `<nav class="mobile-contact" aria-label="Quick contact"><a href="${agentContact.phoneHref}">Call Brad</a><a href="/contact/#inquiry">Start an Inquiry</a></nav>`;
@@ -143,17 +143,35 @@ const pageLinks = page =>
     : page.slug.startsWith('communities/')
       ? `<div class="page-actions community-actions"><a class="button" href="/contact/?community=${e(page.slug.split('/')[1])}#inquiry">Talk About This Community</a><a href="/communities/">View All Communities</a></div>`
       : '';
-const featuredSection = `<section class="section featured-listings" id="brad-mls-listings" aria-labelledby="home-listings-heading"><div class="home-section-heading"><div><p class="eyebrow">Presented by Brad Hazen</p><h2 id="home-listings-heading">Brad’s listings</h2></div><a href="/brads-listings/">View All Brad’s Listings <span aria-hidden="true">→</span></a></div>${galleryMarkup}${listingSourceNote}</section>`;
+const featuredSection = `<section class="section featured-listings" id="brad-mls-listings" aria-labelledby="home-listings-heading"><div class="home-section-heading"><div><h2 id="home-listings-heading">Brad’s listings</h2></div><a href="/brads-listings/">View All Brad’s Listings <span aria-hidden="true">→</span></a></div>${galleryMarkup}${listingSourceNote}</section>`;
 const outdoorPhotoCredit = `<a class="outdoor-photo-credit" href="${fishingPhoto.source}">Columbia River sunrise · ${fishingPhoto.author}</a>`;
 const homeActions = [
-  ['/buy/', 'Buy a home', 'Find a place that fits your daily drive, your land and your plans.'],
-  ['/sell/', 'Sell your property', 'Decide what to show, what to fix and what to leave for the next owner.'],
-  ['/home-valuation/', 'Find your home’s value', 'Ask Brad for a personal property assessment.']
+  {
+    href: '/buy/',
+    title: 'Buy a home',
+    detail: 'Find a place that fits your daily drive, your land and your plans.',
+    image: 'community-camas-640.webp',
+    alt: 'A tree-lined street in downtown Camas'
+  },
+  {
+    href: '/sell/',
+    title: 'Sell your property',
+    detail: 'Decide what to show, what to fix and what to leave for the next owner.',
+    image: 'brad-battle-ground-home.webp',
+    alt: 'The home Brad built in Battle Ground',
+    note: 'Brad’s own home, not a current listing'
+  },
+  {
+    href: '/home-valuation/',
+    title: 'Find your home’s value',
+    detail: 'Ask Brad for a personal property assessment.',
+    image: 'local-lacamas-trail-640.webp',
+    alt: 'A walker on a footbridge along the Lacamas Lake trail'
+  }
 ];
 const home = `<section class="hero outdoor-hero">
   <picture class="hero-image"><source media="(max-width: 600px)" srcset="/assets/columbia-sunrise-mobile.webp"><img src="/assets/${fishingPhoto.file}" alt="" width="1700" height="1000" fetchpriority="high" decoding="async"></picture>
   <div class="hero-content">
-    <p class="outdoor-hero-kicker">Southwest Washington real estate</p>
     <h1>Find your home.<br><em>Live your adventure.</em></h1>
     <p class="outdoor-hero-intro">Explore homes, acreage and the waters I fish in Southwest Washington and across the Pacific Northwest.</p>
     <div class="hero-offer"><p class="hero-offer-title">${e(closingOfferTitle)}</p><p class="hero-offer-text">${e(closingOffer)}</p><a class="hero-offer-link" href="/contact/#inquiry">Ask about the trip <span aria-hidden="true">→</span></a></div>
@@ -166,15 +184,15 @@ const home = `<section class="hero outdoor-hero">
 <nav class="home-paths home-wrap" aria-label="Real estate services">
   ${homeActions
     .map(
-      ([href, title, detail]) =>
-        `<a href="${href}"><div><strong>${title}</strong><span>${detail}</span></div><span class="home-path-arrow" aria-hidden="true">→</span></a>`
+      ({href, title, detail, image, alt, note}) =>
+        `<a href="${href}"><img src="/assets/${image}" alt="${alt}" width="640" height="427" decoding="async"><div><strong>${title}</strong><span>${detail}</span>${note ? `<small>${note}</small>` : ''}</div></a>`
     )
     .join('')}
 </nav>
 <section class="home-agent" aria-labelledby="home-agent-heading">
   <div class="home-agent-card">${agentPortrait('(max-width: 460px) 85vw, (max-width: 760px) 420px, (max-width: 1300px) 38vw, 465px')}
     <div class="home-agent-copy">
-      <p class="eyebrow">Meet your broker</p><h2 id="home-agent-heading">Brad Hazen</h2>
+      <h2 id="home-agent-heading">Brad Hazen</h2>
       ${experienceHighlights}
       <p>When we tour acreage, I’ll help you look at the usable ground, access and utility records with your plans in mind. If you’re selling, we can document the improvements buyers will ask about before the home goes on the market.</p>
       <div class="home-agent-actions">${button('/about/', 'Get to Know Brad')}<a href="/contact/#inquiry">Connect With Brad <span aria-hidden="true">→</span></a></div>
@@ -187,10 +205,11 @@ ${featuredSection}
 ${sellerHomepage()}
 <section class="section areas" aria-labelledby="home-areas-heading">
   <div class="home-section-heading">
-    <div><p class="eyebrow">Southwest Washington</p><h2 id="home-areas-heading">Explore local communities</h2></div>
+    <div><h2 id="home-areas-heading">Explore local communities</h2></div>
     <a href="/communities/">All Community Guides <span aria-hidden="true">→</span></a>
   </div>
   ${areaGrid}
+  <p class="home-paths-credit">Home value photo: ${photoCredit(localPhotos.lacamas)}</p>
 </section>
 ${latestNotes(posts)}
 ${resourceOverview()}
@@ -232,7 +251,9 @@ const css = fingerprint(
     '\n' +
     (await readFile(path.join(root, 'src/motion.css'), 'utf8')) +
     '\n' +
-    (await readFile(path.join(root, 'src/service-pages.css'), 'utf8'))
+    (await readFile(path.join(root, 'src/service-pages.css'), 'utf8')) +
+    '\n' +
+    (await readFile(path.join(root, 'src/refresh.css'), 'utf8'))
 );
 const cssName = 'styles.' + createHash('sha256').update(css).digest('hex').slice(0, 12) + '.css';
 await writeFile(path.join(root, 'dist', cssName), css);
@@ -355,7 +376,7 @@ for (const page of pages) {
               : page.guide
                 ? editorialGuide(page, {escape: e, breadcrumb: breadcrumbs(page), credit: photoCredit})
                 : `<section class="inner-hero outdoor-inner-hero"><h1>${e(page.title)}</h1>${outdoorPhotoCredit}</section><section class="section inner-content ${page.slug === 'contact' ? 'contact-page' : ''}">${breadcrumbs(page)}<p class="section-lead">${e(page.slug === 'properties' && properties.length ? 'Explore Brad’s featured properties. Contact him to confirm details or ask about a showing.' : page.slug === 'testimonials' && testimonials.length ? 'Read experiences shared by Brad’s clients.' : page.intro)}</p>${pageLinks(page)}${page.slug === 'listing-marketing' ? `<div class="page-actions">${button('#inquiry', 'Discuss My Listing Plan')}<a href="/home-valuation/">Request a Home Assessment</a></div>` : ''}${page.slug === 'communities' ? '<div class="page-actions"><a href="#compare" data-compare-jump hidden>Compare Communities →</a></div>' + areaGrid + communityCompare(content.communities) + '<p class="collection-note">Not sure where to start? Compare the places you visit every day, your preferred home features, and your moving timeline.</p>' : ''}${page.slug === 'properties' && properties.length ? propertyCards(properties) : ''}${page.property ? propertyDetail(page.property) : ''}${page.slug === 'properties' && !properties.length ? `<div class="empty-state"><p class="eyebrow">Your property search</p><h2>Let’s talk about the homes on your mind</h2><p>Share a property address or listing link with Brad, or tell him what you are looking for.</p>${button('/contact/#inquiry', 'Ask About a Property')}<a href="/communities/">Explore Local Communities</a></div>` : ''}${page.slug === 'testimonials' && testimonials.length ? reviewCards(testimonials) : ''}${page.slug === 'testimonials' && !testimonials.length ? `<div class="empty-state"><p class="eyebrow">Get to know Brad</p><h2>A conversation is a good place to start</h2><p>Read Brad’s introduction and bring your questions about your next move.</p>${button('/about/', 'Meet Brad')}</div>` : ''}${page.photo ? `<figure class="community-figure">${regionalImage(page.photo, {sizes: '(max-width: 700px) calc(100vw - 48px), 850px', className: 'community-hero'})}<figcaption class="imagery-note">${photoCredit(page.photo)}</figcaption></figure>` : ''}${page.slug === 'listing-marketing' ? sellerConversationChoices() : ''}${page.slug === 'seller-checklist' ? sellerWorksheet() : page.slug === 'buyer-checklist' ? buyerWorksheet() : ''}${page.slug === 'listing-photos' ? photoGuide() : ''}${page.slug === 'resources' ? resourceHub() : ''}${page.customBody || ''}${page.reviewedOn ? `<div class="community-guide-tools"><p>Local resources reviewed <time datetime="${page.reviewedOn}">October 29, 2026</time></p><nav aria-label="In this community guide">${page.sections.map(([title], i) => `<a href="#guide-section-${i + 1}">${e(title)}</a>`).join('')}</nav></div>` : ''}${pageSections(page)}${communitySpotlight(page.slug, photoCredit)}${page.reviewedOn ? '<aside class="community-next-step"><h2>Put your community research to work</h2><p>Compare your shortlisted areas, organize your questions, and explore current properties.</p><div class="page-actions"><a class="button" href="/search/">Open Property Search</a><a href="/buyer-checklist/">Use the buyer checklist</a><a href="/communities/">Compare communities</a></div></aside>' : ''}${page.slug === 'listing-marketing' ? sellerMarketingPage() : ''}${page.sources ? `<aside class="community-resources"><h2>Explore official local resources</h2>${page.sources.map(([label, url]) => `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label)} ↗</a>`).join('')}<p>Community information is a starting point. Check official sources for current access and amenities.</p></aside>` : ''}${communityLinks(page)}${faqs(page)}${relatedResources(page)}${['seller-checklist', 'buyer-checklist', 'listing-photos', 'resources'].includes(page.slug) ? '' : page.property ? inquiry('property', page.property) : ['contact', 'listing-marketing'].includes(page.slug) ? inquiry(page.slug === 'listing-marketing' ? 'sell' : page.slug) : button('/contact/', 'Talk With Brad')}</section>${['contact', 'seller-checklist', 'buyer-checklist', 'listing-photos', 'resources'].includes(page.slug) ? '' : tripOffer + contact}`;
-  let html = `<!doctype html><html lang="en-US" class="realty-site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">${structuredData(seoPage, seo)}<title>${e(seo.title)}</title><link rel="canonical" href="${e(seo.url)}"><meta name="description" content="${e(seo.description)}"><link rel="preload" href="/assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#182b40"><meta property="og:type" content="${e(seo.openGraphType)}"><meta property="og:url" content="${e(seo.url)}"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="${e(seo.title)}"><meta property="og:description" content="${e(seo.description)}"><meta property="og:site_name" content="Brad Hazen Real Estate"><meta property="og:locale" content="en_US"><meta property="og:image" content="${e(seo.image)}"><meta property="og:image:alt" content="${e(seo.imageAlt)}"><meta name="twitter:image" content="${e(seo.image)}"><meta name="twitter:image:alt" content="${e(seo.imageAlt)}"><link rel="stylesheet" href="/${cssName}"></head><body${page.slug === '' ? ' class="home-page"' : ['seller-checklist', 'buyer-checklist'].includes(page.slug) ? ' class="worksheet-page"' : page.slug === 'listing-photos' ? ' class="photo-guide-page"' : ''}>${header(page.slug)}<main id="main" tabindex="-1">${body}${source && page.slug !== newsletterPage.slug ? signup(source) : ''}</main>${footer}${mobileAction}<script src="/${jsName}" defer></script></body></html>`;
+  let html = `<!doctype html><html lang="en-US" class="realty-site"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">${structuredData(seoPage, seo)}<title>${e(seo.title)}</title><link rel="canonical" href="${e(seo.url)}"><meta name="description" content="${e(seo.description)}"><link rel="preload" href="/assets/source-serif-4-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#182b40"><meta property="og:type" content="${e(seo.openGraphType)}"><meta property="og:url" content="${e(seo.url)}"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="${e(seo.title)}"><meta property="og:description" content="${e(seo.description)}"><meta property="og:site_name" content="Brad Hazen Real Estate"><meta property="og:locale" content="en_US"><meta property="og:image" content="${e(seo.image)}"><meta property="og:image:alt" content="${e(seo.imageAlt)}"><meta name="twitter:image" content="${e(seo.image)}"><meta name="twitter:image:alt" content="${e(seo.imageAlt)}"><link rel="stylesheet" href="/${cssName}"></head><body${page.slug === '' ? ' class="home-page"' : ['seller-checklist', 'buyer-checklist'].includes(page.slug) ? ' class="worksheet-page"' : page.slug === 'listing-photos' ? ' class="photo-guide-page"' : ''}>${header(page.slug)}<main id="main" tabindex="-1">${body}${source && page.slug !== newsletterPage.slug ? signup(source) : ''}</main>${footer}${mobileAction}<script src="/${jsName}" defer></script></body></html>`;
   const dir = path.join(root, 'dist', page.slug);
   await mkdir(dir, {recursive: true});
   await writeFile(path.join(dir, 'index.html'), fingerprint(html));

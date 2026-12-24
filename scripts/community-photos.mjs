@@ -1,6 +1,6 @@
 import {escapeHTML as e} from './collections.mjs';
 
-const localPhotos = {
+export const localPhotos = {
   marshall: {
     file: 'local-marshall-house.webp',
     width: 1440,

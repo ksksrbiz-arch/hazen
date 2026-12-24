@@ -221,7 +221,7 @@
 
 .broker-experience b {
   margin-right: 2px;
-  font-family: var(--home-display, Georgia, serif);
+  font-family: var(--home-display, var(--font-heading));
   font-size: 2.6rem;
   font-weight: 400;
   letter-spacing: -.02em;
