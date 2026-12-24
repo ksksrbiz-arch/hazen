@@ -7,6 +7,7 @@ export const listingSourceNote =
   '<p class="listing-source-note">Listing cards identify the listing brokerage and MLS source. <a href="https://rmlscentral.com/our-story/">About RMLS</a></p>';
 
 export const experienceHighlights = `<ul class="broker-experience" aria-label="Brad’s professional experience">
-  <li><strong>22+ years</strong><span>Clark County review engineering</span></li>
-  <li><strong>22+ years</strong><span>Land surveying experience</span></li>
+  <li class="broker-experience-lead"><strong><b>27</b> years</strong><span>Real estate broker · <a href="/about/#broker-details">Realty Pro, Inc.</a></span></li>
+  <li><strong><b>22+</b> years</strong><span>Clark County review engineering</span></li>
+  <li><strong><b>22+</b> years</strong><span>Land surveying experience</span></li>
 </ul>`;

@@ -452,3 +452,7 @@ GA4 was not broken: a consented visit from Keith's Chrome sent `page_view` (HTTP
 Follow-up the same day: after PR #55 the beacon loaded but its report to `https://cloudflareinsights.com/cdn-cgi/rum` was still `blocked (csp)`; added that host to the public-page `connect-src`.
 
 Also December 22, on Keith's choice: Google Analytics is on by default instead of opt-in. First-time visitors see a notice (OK / No thanks); No thanks or Global Privacy Control keeps GA off; invalid or stale stored choices fall back to the default. Privacy page and browser tests updated. Browser tests could not run in the cloud sandbox (no Chromium); behaviour verified on the preview and live site instead.
+
+## December 24, 2026 — experience cards
+
+Added a lead card for Brad's 27 years as a real estate broker (supplied by Keith), replacing the "Real Estate Broker · Realty Pro, Inc." line on the homepage and About page, and restyled the three experience cards. On About the cards moved up into the intro. Verified with `npm run verify` and desktop and phone screenshots of the local build.
