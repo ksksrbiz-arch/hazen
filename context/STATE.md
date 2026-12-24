@@ -3,6 +3,10 @@
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
 
+## Visual refresh — December 24
+
+Keith picked the middle-ground mockup. Built: self-hosted Source Serif 4 and Source Sans 3 (Montserrat and Georgia retired), square-cornered buttons, a full-width homepage hero, photo cards for Buy, Sell and Home value, an unboxed broker section, a full-width closing offer that shows Brad's boat photo uncropped, and full-width inner-page headers. Overrides live in `src/refresh.css`, loaded last. Open: larger originals of Brad's photos would sharpen the big placements. The Sell card shows Brad's own home, labeled as not a listing.
+
 ## Experience cards — December 24
 
 The homepage and About page show three profile cards from `scripts/broker-sources.mjs`: 27 years as a real estate broker (supplied by Keith; carries the Realty Pro, Inc. link), then 22+ years each of Clark County review engineering and land surveying. The cards replace the separate "Real Estate Broker · Realty Pro, Inc." line. The 27 is a fixed figure and will not advance on its own.

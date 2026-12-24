@@ -6,7 +6,7 @@
   --home-accent: #f7d591;
   --home-gutter: clamp(14px, 4vw, 56px);
   --home-radius: clamp(16px, 2.1vw, 30px);
-  --home-display: Georgia, 'Times New Roman', serif;
+  --home-display: var(--font-heading);
 }
 
 .home-page {

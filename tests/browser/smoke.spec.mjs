@@ -388,7 +388,7 @@ test('Listing Studio script loads and renders the editor with a mocked API', asy
   expect(problems).toEqual([]);
 });
 
-test('heading font loads as a small WOFF2 and is preloaded with the matching URL', async ({page}) => {
+test('self-hosted fonts load as small WOFF2 and the heading face is preloaded', async ({page}) => {
   const fonts = [];
   page.on('response', response => {
     if (response.frame() === page.mainFrame() && /\.(woff2?|ttf)$/.test(new URL(response.url()).pathname))
@@ -396,13 +396,16 @@ test('heading font loads as a small WOFF2 and is preloaded with the matching URL
   });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.fonts.check('500 20px Montserrat'))).toBe(true);
-  expect(fonts.length).toBe(1);
-  expect(fonts[0].status()).toBe(200);
-  expect(new URL(fonts[0].url()).pathname).toMatch(/montserrat-latin\.woff2$/);
-  expect((await fonts[0].body()).length).toBeLessThan(40000);
+  for (const face of ["600 20px 'Source Serif 4'", "400 16px 'Source Sans 3'"])
+    expect(await page.evaluate(value => document.fonts.check(value), face)).toBe(true);
+  expect(fonts.length).toBeGreaterThan(0);
+  for (const font of fonts) {
+    expect(font.status()).toBe(200);
+    expect(new URL(font.url()).pathname).toMatch(/source-(serif-4|sans-3)-.*\.woff2$/);
+    expect((await font.body()).length).toBeLessThan(40000);
+  }
   const preload = await page.locator('link[rel="preload"][as="font"]').getAttribute('href');
-  expect(new URL(fonts[0].url()).pathname).toBe(preload);
+  expect(fonts.map(font => new URL(font.url()).pathname)).toContain(preload);
 });
 
 test('search separates full market from Brad listings and no empty blog is exposed', async ({page}) => {
