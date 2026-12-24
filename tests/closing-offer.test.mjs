@@ -26,7 +26,10 @@ test('every page template renders the offer from the single source', () => {
 
 test('the homepage hero shows the offer above the buttons and keeps its existing text', () => {
   const build = readFileSync('scripts/build.mjs', 'utf8');
-  const hero = build.slice(build.indexOf('<section class="hero outdoor-hero">'), build.indexOf('<nav class="home-paths'));
+  const hero = build.slice(
+    build.indexOf('<section class="hero outdoor-hero">'),
+    build.indexOf('<nav class="home-paths')
+  );
   assert.match(hero, /class="hero-offer"/);
   assert.match(hero, /\$\{e\(closingOfferTitle\)\}/);
   assert.match(hero, /\$\{e\(closingOffer\)\}/);

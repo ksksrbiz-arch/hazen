@@ -1,7 +1,11 @@
-# State — updated December 21, 2026
+# State — updated December 24, 2026
 
 Current implementation and last verified release facts. Historical passes belong in `CHANGELOG.md`, not as competing instructions here. External account status below is the last verified state, not a live mailbox or dashboard check.
 
+
+## Experience cards — December 24
+
+The homepage and About page show three profile cards from `scripts/broker-sources.mjs`: 27 years as a real estate broker (supplied by Keith; carries the Realty Pro, Inc. link), then 22+ years each of Clark County review engineering and land surveying. The cards replace the separate "Real Estate Broker · Realty Pro, Inc." line. The 27 is a fixed figure and will not advance on its own.
 
 ## No AI scenery on public pages — December 12
 
@@ -19,7 +23,7 @@ Featured listing photos now fill each card on desktop, using the same provider i
 
 The homepage and About page highlight the two independently confirmed experience durations and link to the brokerage and public license lookup. The two featured listing embeds rendered East Yacolt Road and NE Hazen Avenue in a live browser. The review branch also puts a direct link to Brad’s Realty Pro site outside both embeds so it is available during loading or provider outages.
 
-The review branch uses Brad’s Battle Ground home photo in the homepage seller section, clarifies how Brad’s county review and surveying experience informs his real estate work, and adds a Buy page section on boat access, shop clearance, storage and launch access. The homepage already has adjacent Search Properties and Explore Fishing Guides actions. Closed sales, client stories, testimonials, transaction count, exact real estate tenure and the license number still need confirmed inputs. (Inquiry forms prepared email drafts at this point; direct delivery went live on December 21, see below.)
+The review branch uses Brad’s Battle Ground home photo in the homepage seller section, clarifies how Brad’s county review and surveying experience informs his real estate work, and adds a Buy page section on boat access, shop clearance, storage and launch access. The homepage already has adjacent Search Properties and Explore Fishing Guides actions. Closed sales, client stories, testimonials, transaction count and the license number still need confirmed inputs. (Inquiry forms prepared email drafts at this point; direct delivery went live on December 21, see below.)
 
 ## Community guide photography
 

@@ -62,13 +62,6 @@
   justify-self: center;
 }
 
-.brad-story .brad-role {
-  margin: 0 0 10px;
-  color: #405c51;
-  font-weight: 650;
-  font-size: .9rem;
-}
-
 .brad-lead {
   font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.5;
@@ -191,26 +184,90 @@
 
 .broker-experience {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-  gap: 8px 18px;
-  margin: 14px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
   padding: 0;
   list-style: none;
 }
 
+@media (max-width: 480px) {
+  .broker-experience {
+    grid-template-columns: 1fr;
+  }
+}
+
 .broker-experience li {
   display: grid;
-  gap: 1px;
-  padding: 8px 12px;
-  border-inline-start: 2px solid #8ba293;
-  background: #edf2eb;
-  color: #274438;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid #dbe2d6;
+  border-top: 3px solid #bf902e;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 22px #183e4512;
+  color: #193b33;
+  line-height: 1.35;
 }
 
 .broker-experience strong {
-  font-size: 1.13rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #52665c;
+}
+
+.broker-experience b {
+  margin-right: 2px;
+  font-family: var(--home-display, Georgia, serif);
+  font-size: 2.6rem;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  line-height: 1;
+  text-transform: none;
+  color: #193b33;
 }
 
 .broker-experience span {
   font-size: .9rem;
+}
+
+.broker-experience .broker-experience-lead {
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 20px;
+  padding: 18px 22px;
+  border-color: #193b33;
+  border-top-color: #bf902e;
+  background: #193b33;
+  color: #fff;
+}
+
+.broker-experience-lead strong,
+.broker-experience-lead b {
+  color: #f6d68f;
+}
+
+.broker-experience-lead b {
+  font-size: 3.6rem;
+}
+
+.broker-experience-lead span {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.broker-experience-lead a {
+  display: inline-block;
+  padding-block: 4px;
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.broker-experience-lead a:focus-visible {
+  outline: 3px solid #f6d68f;
+  outline-offset: 3px;
 }

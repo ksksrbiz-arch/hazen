@@ -8,8 +8,8 @@ export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark
     ${breadcrumb}
     <div class="brad-intro">
       <div class="brad-intro-copy">
-        <p class="brad-role">Real Estate Broker · Realty Pro, Inc.</p>
         <h1>Hi, I’m Brad Hazen.</h1>
+        ${experienceHighlights}
         <p class="brad-lead">${e(intro)}</p>
         <p>I built my home in Battle Ground, and I still fish the Columbia. When we talk about where you want to live, I’ll start with what you need from the property and where you spend your time.</p>
         <a class="brad-call" href="${contact.phoneHref}">Call me at ${contact.phone}</a>
@@ -20,7 +20,6 @@ export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark
       ${brokerageMark}
       <div><h2 id="broker-details-heading">My brokerage and credentials</h2>
       <p>I work with Realty Pro, Inc. You can find my real estate license by searching for Brad Hazen in Washington’s public records.</p>
-      ${experienceHighlights}
       <a href="${licenseLookup}">Look up my Washington license</a></div>
     </section>
     <div class="brad-walk">

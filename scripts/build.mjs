@@ -175,7 +175,6 @@ const home = `<section class="hero outdoor-hero">
   <div class="home-agent-card">${agentPortrait('(max-width: 460px) 85vw, (max-width: 760px) 420px, (max-width: 1300px) 38vw, 465px')}
     <div class="home-agent-copy">
       <p class="eyebrow">Meet your broker</p><h2 id="home-agent-heading">Brad Hazen</h2>
-      <p class="home-agent-role">Real Estate Broker · <a href="/about/#broker-details">Realty Pro, Inc.</a></p>
       ${experienceHighlights}
       <p>When we tour acreage, I’ll help you look at the usable ground, access and utility records with your plans in mind. If you’re selling, we can document the improvements buyers will ask about before the home goes on the market.</p>
       <div class="home-agent-actions">${button('/about/', 'Get to Know Brad')}<a href="/contact/#inquiry">Connect With Brad <span aria-hidden="true">→</span></a></div>

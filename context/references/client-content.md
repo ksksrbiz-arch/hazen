@@ -9,7 +9,7 @@ Source: card photo provided by user, October 10, 2026. Transcribed from the visi
 - Brokerage shown: Realty Pro, Inc.
 - Card claim: Clark County Review Engineer over 22 Years
 - Card claim: Land Survey Experience in Clark County over 22 Years
-- Card claim: Licensed Realtor Over 22 Years
+- Card claim: Licensed Realtor Over 22 Years (superseded on the site by 27 years as a real estate broker, supplied by Keith December 24, 2026)
 
 Confirm current brokerage, role, license number, Realtor designation, and experience dates before launch. Do not add these overlapping periods together. Clark County is a stated experience location, not a confirmed complete service-area list.
 
