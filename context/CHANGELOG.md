@@ -452,3 +452,7 @@ GA4 was not broken: a consented visit from Keith's Chrome sent `page_view` (HTTP
 Follow-up the same day: after PR #55 the beacon loaded but its report to `https://cloudflareinsights.com/cdn-cgi/rum` was still `blocked (csp)`; added that host to the public-page `connect-src`.
 
 Also December 22, on Keith's choice: Google Analytics is on by default instead of opt-in. First-time visitors see a notice (OK / No thanks); No thanks or Global Privacy Control keeps GA off; invalid or stale stored choices fall back to the default. Privacy page and browser tests updated. Browser tests could not run in the cloud sandbox (no Chromium); behaviour verified on the preview and live site instead.
+
+## December 23, 2026 — sharper versions of Brad's photos
+
+Replaced 11 of Brad's low-resolution photos with 2x versions upscaled locally with Real-ESRGAN (70% blend with a plain resize) and updated their width and height attributes. Method and limits are in `context/references/image-assets.md`. Compared face and detail crops side by side before export.
