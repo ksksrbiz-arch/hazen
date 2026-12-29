@@ -33,7 +33,7 @@ Six listed: Building lot sales, Buying agent services, Commercial property buyin
 
 ## Photos (2026-12-29)
 
-Five uploaded, all already published on the site: portrait, three boat and catch photos, and the home Brad built in Battle Ground. Some were still pending Google review. The home photo appears to be a photo of a screen; ask Brad for the original. Still wanted from Brad: yard signs, open houses, closings or keys, walking land. No AI-generated or stock images of Brad, no storefront photo, and no MLS listing photos without permission.
+Four on the profile, all already published on the site: portrait and three boat and catch photos. Some were still pending Google review. The home photo was uploaded, then removed the same day at Keith’s request because it looks poor (a photo of a screen). A web and email search found no better copy; Keith is asking Brad for one. Still wanted from Brad: yard signs, open houses, closings or keys, walking land. No AI-generated or stock images of Brad, no storefront photo, and no MLS listing photos without permission.
 
 ## Open
 
