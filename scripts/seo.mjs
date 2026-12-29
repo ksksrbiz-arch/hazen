@@ -73,6 +73,9 @@ export function pageSeo(page, description) {
   };
 }
 
+// Brad's public Google Business Profile (context/references/gbp.md).
+export const googleProfileUrl = 'https://www.google.com/maps?cid=9992115003806857439';
+
 export function structuredData(page, seo) {
   const origin = siteOrigin;
   // RealEstateAgent is an Organization subtype, so existing publisher references stay valid.
@@ -84,6 +87,7 @@ export function structuredData(page, seo) {
     url: origin + '/',
     image: origin + '/assets/' + portrait.file,
     telephone: '+1-360-921-9484',
+    sameAs: [googleProfileUrl],
     // Same areas as Brad's Google Business Profile; keep both in step (context/references/gbp.md).
     areaServed: [
       {'@type': 'AdministrativeArea', name: 'Clark County, Washington'},

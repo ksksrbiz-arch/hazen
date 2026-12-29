@@ -464,3 +464,6 @@ Upgraded typography and photography presentation site-wide (see STATE). Replaced
 ## December 23, 2026 — sharper versions of Brad's photos
 
 Replaced 11 of Brad's low-resolution photos with 2x versions upscaled locally with Real-ESRGAN (70% blend with a plain resize) and updated their width and height attributes. Method and limits are in `context/references/image-assets.md`. Compared face and detail crops side by side before export.
+
+## Google Business Profile follow-up: December 29, 2026
+Profile confirmed verified. Added the appointment link, tagged the website link, uploaded five of Brad's published photos and removed four accidental services. Linked the profile from the site footer and `RealEstateAgent` `sameAs`, with a test. Emailed Ramey Gardner about service area versus office address. `npm run verify` passed (191 tests, 2 skipped; build, routes and ICM).

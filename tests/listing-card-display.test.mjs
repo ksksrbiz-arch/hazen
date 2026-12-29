@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {listingCardClient} from '../src/listing-card-client.js';
 import {widgetStyle} from '../server/ylopo-gallery.js';
 import {pageSeo, structuredData} from '../scripts/seo.mjs';
@@ -62,6 +63,12 @@ test('Site structured data identifies Brad’s real estate business using publis
   assert.ok(agent);
   assert.equal(agent.telephone.replace(/\D/g, ''), contact.phoneHref.replace(/\D/g, ''));
   assert.equal(agent.parentOrganization.name, 'Realty Pro, Inc.');
+  assert.deepEqual(agent.sameAs, ['https://www.google.com/maps?cid=9992115003806857439']);
+  assert.match(
+    readFileSync(new URL('../scripts/build.mjs', import.meta.url), 'utf8'),
+    /href="\$\{googleProfileUrl\}"/,
+    'the footer links to the Google Business Profile'
+  );
   assert.equal(agent.founder, undefined, 'no founding claim until confirmed');
   assert.deepEqual(
     agent.areaServed.map(area => area.name),
