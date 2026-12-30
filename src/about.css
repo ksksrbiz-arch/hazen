@@ -271,3 +271,7 @@
   outline: 3px solid #f6d68f;
   outline-offset: 3px;
 }
+
+.brad-home-gallery .brad-field-pair {
+  margin: clamp(16px, 3vw, 32px) 0;
+}

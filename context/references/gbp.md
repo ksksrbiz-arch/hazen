@@ -32,8 +32,9 @@ Description (public text, 397 of 750 characters): "Brad Hazen is a Realty Pro br
 Six listed: Building lot sales, Buying agent services, Commercial property buying & sales, Land leasing & sales, Luxury property buying & sales, Seller's agent services. Keith approved removing First-time home buyer services, Real estate sales management, Relocation assistance and Warehouse property sales, checked during setup by accident. Luxury stays because the site lists it as a specialty.
 
 ## Photos (2026-12-29)
-
-Four on the profile, all already published on the site: portrait and three boat and catch photos. Some were still pending Google review. The home photo was uploaded, then removed the same day at Keith’s request because it looks poor (a photo of a screen). A web and email search found no better copy; Keith is asking Brad for one. Still wanted from Brad: yard signs, open houses, closings or keys, walking land. No AI-generated or stock images of Brad, no storefront photo, and no MLS listing photos without permission.
+Seven on the profile: portrait, three boat and catch photos, and three of the Battle Ground home (front, back porch, shop). Some may still be pending Google review.
+The home photos come from a public Realtor.com listing of the property (stamped 2018). On 2026-12-29 Keith relayed Brad's OK to use them on the site and the profile. They replaced a photo of a screen. Keep the stamp, and never publish the street address with them.
+Still wanted from Brad: yard signs, open houses, closings or keys, walking land. No AI-generated or stock images of Brad, no storefront photo, and no other MLS listing photos without permission.
 
 ## Open
 

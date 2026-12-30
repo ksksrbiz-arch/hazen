@@ -5,7 +5,22 @@ const images = {
     1200,
     900,
     'The gabled home Brad built, viewed from the front lawn',
-    'The home I built on two acres in Battle Ground about 30 years ago.'
+    'The home I built on two acres in Battle Ground about 30 years ago.',
+    'Photo used with Brad Hazen’s permission'
+  ],
+  'battle-ground-back': [
+    1200,
+    900,
+    'The back of the Battle Ground home, with its covered porch facing the lawn',
+    'The covered porch and back yard.',
+    'Photo used with Brad Hazen’s permission'
+  ],
+  'battle-ground-shop': [
+    1200,
+    900,
+    'A metal shop with tall roll-up doors, a white pickup parked beside it',
+    'The shop and its tall roll-up doors.',
+    'Photo used with Brad Hazen’s permission'
   ],
   'boat-salmon': [
     900,
@@ -76,10 +91,10 @@ const images = {
 };
 
 export function bradPhoto(key) {
-  const [width, height, alt, caption] = images[key];
+  const [width, height, alt, caption, credit = 'Photo supplied by Brad Hazen'] = images[key];
   return `<figure class="brad-field-photo">
     <img src="/assets/brad-${e(key)}.webp" width="${width}" height="${height}" alt="${e(alt)}" loading="lazy" decoding="async">
-    <figcaption>${e(caption)} <span>Photo supplied by Brad Hazen</span></figcaption>
+    <figcaption>${e(caption)} <span>${e(credit)}</span></figcaption>
   </figure>`;
 }
 

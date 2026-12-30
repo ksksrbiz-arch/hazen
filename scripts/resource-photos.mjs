@@ -30,7 +30,7 @@ export const resourcePhotos = {
     file: 'brad-battle-ground-home.webp',
     size: [1200, 900],
     alt: 'The home Brad built in Battle Ground, seen from the front lawn',
-    credit: 'Supplied by Brad Hazen'
+    credit: 'Used with Brad Hazen’s permission'
   },
   '/buyer-checklist/': {
     file: 'resource-buyer-checklist.webp',
@@ -58,7 +58,7 @@ export const resourcePhotos = {
     file: 'brad-duckworth.webp',
     size: [1200, 900],
     alt: 'Brad’s Duckworth on its trailer, with the outboard motor and cabin equipment in view',
-    credit: 'Supplied by Brad Hazen'
+    credit: 'Used with Brad Hazen’s permission'
   },
   '/brads-listings/': {
     file: 'resource-featured-property.webp',

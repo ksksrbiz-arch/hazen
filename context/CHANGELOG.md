@@ -467,3 +467,6 @@ Replaced 11 of Brad's low-resolution photos with 2x versions upscaled locally wi
 
 ## Google Business Profile follow-up: December 29, 2026
 Profile confirmed verified. Added the appointment link, tagged the website link, uploaded five of Brad's published photos (the home photo was later removed at Keith's request for poor quality, leaving four) and removed four accidental services. Linked the profile from the site footer and `RealEstateAgent` `sameAs`, with a test. Emailed Ramey Gardner about service area versus office address. `npm run verify` passed (191 tests, 2 skipped; build, routes and ICM).
+
+## Battle Ground home photos: December 29, 2026
+Brad OK'd (relayed by Keith) using photos from an old public listing of his home. Replaced the blurry home photo on the site with the front view and added the back porch and shop to the About page. Added the same three to the Google profile.

@@ -1,6 +1,6 @@
 import {homeownerPath} from './homeowner-guide.mjs';
 import {contact} from '../src/contact.js';
-import {bradPhoto} from './brad-photos.mjs';
+import {bradPhoto, bradPhotos} from './brad-photos.mjs';
 import {experienceHighlights} from './broker-sources.mjs';
 
 export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark, licenseLookup, escape: e}) {
@@ -37,6 +37,9 @@ export function aboutStory({intro, portrait, breadcrumb, profiles, brokerageMark
     <section class="brad-photo-story brad-home-story">
       ${bradPhoto('battle-ground-home')}
       <div><h2>The home I built in Battle Ground</h2><p>Building on acreage gave me a first-hand look at how much access, utilities and where you place a house matter. When we tour land, bring your plans for how you want to use it and we’ll look at those details together.</p><a href="/communities/battle-ground/#guide-section-4">Compare property details in Battle Ground →</a></div>
+    </section>
+    <section class="brad-home-gallery" aria-label="More of the Battle Ground home">
+      ${bradPhotos(['battle-ground-back', 'battle-ground-shop'])}
     </section>
     <section class="brad-river">
       ${bradPhoto('salmon-closeup')}
